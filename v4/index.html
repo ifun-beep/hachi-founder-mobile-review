@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Your Takoyaki V4 — Hachi Takoyaki Craft Studio</title>
+  <style>
+    :root {
+      --bg: #FFF9F2;
+      --bg-dot-1: rgba(47, 25, 20, 0.028);
+      --bg-dot-2: rgba(225, 70, 102, 0.024);
+      --surface: #FFFFFF;
+      --surface-soft: #FFF5EA;
+      --surface-warm: #FBEFE3;
+      --ink: #2F1914;
+      --muted: #6A4C44;
+      --muted-2: #876C65;
+      --border: rgba(47, 25, 20, 0.11);
+      --pink: #E14666;
+      --pink-dark: #C22F50;
+      --pink-soft: #FCE8EC;
+      --gold: #DF8A20;
+      --ticket-bg: #2E1B16;
+      --ticket-ink: #FCF4EC;
+      --shadow: 0 18px 46px rgba(47, 25, 20, 0.08);
+    }
+
+    body.theme-night {
+      --bg: #1B110E;
+      --bg-dot-1: rgba(252, 244, 236, 0.03);
+      --bg-dot-2: rgba(242, 184, 75, 0.028);
+      --surface: #271915;
+      --surface-soft: #311F1A;
+      --surface-warm: #3A251F;
+      --ink: #FCF4EC;
+      --muted: #D5C0B2;
+      --muted-2: #B3998B;
+      --border: rgba(252, 244, 236, 0.12);
+      --pink-soft: rgba(225, 70, 102, 0.18);
+      --ticket-bg: #140B08;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    html { background: #FFF9F2; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(var(--bg-dot-1) 1px, transparent 0),
+        radial-gradient(var(--bg-dot-2) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    h1, h2, h3, h4 {
+      font-family: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    img, svg, canvas { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .topbar__inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.05rem; }
+    .brand__logo {
+      width: 44px; height: 44px; object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(47, 25, 20, 0.16));
+      flex-shrink: 0;
+    }
+    .brand__stack { display: flex; flex-direction: column; gap: 2px; }
+    .brand__name { font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; font-size: 1.08rem; font-weight: 800; line-height: 1.05; }
+    .brand__sub { font-size: 0.74rem; color: var(--muted-2); font-weight: 700; }
+    .version-chip {
+      background: var(--pink-soft); color: var(--pink); padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    .topbar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .top-btn {
+      padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--ink);
+      font-size: 0.8rem; font-weight: 750; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .top-btn:hover { border-color: var(--pink); transform: translateY(-1px); }
+    .top-btn[aria-pressed="true"] { background: #2E1B16; color: #FCF4EC; border-color: #2E1B16; }
+    body.theme-night .top-btn[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #FFF; }
+    .top-btn--cook {
+      background: linear-gradient(135deg, #DF8A20, #E14666);
+      color: #FFF; border-color: transparent;
+      box-shadow: 0 4px 14px rgba(225, 70, 102, 0.28);
+    }
+    .top-btn--cook:hover { filter: brightness(1.06); }
+    .top-btn--primary {
+      background: var(--pink); color: #FFF; border-color: var(--pink);
+    }
+
+    /* Hero Banner with Official Hachi Logo Medallion */
+    .hero-banner {
+      margin: 22px 0 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 20px 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 50%, rgba(225, 70, 102, 0.11), transparent 58%);
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      background: var(--surface-warm); color: var(--ink);
+    }
+    .pill-tag--pink { background: var(--pink-soft); color: var(--pink); }
+    .hero-copy h1 { font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; }
+    .hero-copy p { color: var(--muted); font-size: 0.94rem; max-width: 56ch; }
+    .hero-logo-wrap {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; border-radius: 24px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .hero-logo-img {
+      width: 136px;
+      height: 136px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(225, 70, 102, 0.24));
+      transition: transform 0.3s ease;
+    }
+    .hero-logo-img:hover { transform: scale(1.04); }
+
+    /* Main Builder Grid */
+    .workspace { padding: 0 0 56px; }
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.24fr 0.88fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .builder-layout > * { min-width: 0; }
+
+    /* Left Interactive Physics Stage Card */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Mode Selector Bar */
+    .mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .mode-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px; border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      padding: 7px 12px; border-radius: 10px; border: 0;
+      background: transparent; color: var(--muted);
+      font-size: 0.8rem; font-weight: 800;
+      transition: all 0.18s ease;
+    }
+    .mode-btn:hover { color: var(--ink); }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--pink); color: #FFF;
+      box-shadow: 0 4px 12px rgba(225, 70, 102, 0.28);
+    }
+
+    .xray-toggle {
+      padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--pink);
+      background: var(--surface); color: var(--pink); font-size: 0.79rem; font-weight: 800;
+      transition: all 0.18s ease;
+    }
+    .xray-toggle[aria-pressed="true"] {
+      background: var(--pink); color: #FFF; box-shadow: 0 4px 14px rgba(225, 70, 102, 0.3);
+    }
+
+    /* Canvas Viewport */
+    .canvas-viewport {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #FBEFE3;
+      aspect-ratio: 820 / 515;
+      width: 100%;
+      touch-action: none;
+      user-select: none;
+    }
+    .canvas-viewport.mode-drizzle { cursor: none; }
+    .canvas-viewport.mode-fill { cursor: crosshair; }
+    .canvas-viewport.mode-inspect { cursor: pointer; }
+    #takoyaki-canvas {
+      width: 100%; height: 100%;
+    }
+    .hud-top {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.9);
+      color: #2F1914;
+      backdrop-filter: blur(8px);
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(47, 25, 20, 0.12);
+    }
+    body.theme-night .hud-pill {
+      background: rgba(24, 14, 12, 0.84);
+      color: #FCF4EC;
+      border: 1px solid rgba(252, 244, 236, 0.14);
+    }
+    .stage-hint {
+      position: absolute; bottom: 10px; left: 12px; right: 12px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .stage-hint span {
+      display: inline-block;
+      background: rgba(47, 25, 20, 0.84);
+      color: #FFF9F2;
+      padding: 5px 13px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Stage Action Bar */
+    .stage-actions {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .mini-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-btn {
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+      font-size: 0.76rem; font-weight: 750;
+      transition: all 0.16s ease;
+    }
+    .mini-btn:hover { border-color: var(--pink); }
+    .mini-btn--gold { background: rgba(223, 138, 32, 0.15); border-color: rgba(223, 138, 32, 0.45); color: #A65E08; }
+    body.theme-night .mini-btn--gold { color: #F7C86B; }
+
+    /* Presets Strip */
+    .presets-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      padding: 10px 13px; border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .presets-label {
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted-2); margin-right: 4px;
+    }
+    .preset-pill {
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      font-size: 0.76rem; font-weight: 750;
+      transition: all 0.16s ease;
+    }
+    .preset-pill:hover { border-color: var(--pink); background: var(--pink-soft); color: var(--pink-dark); }
+    body.theme-night .preset-pill:hover { color: #FFF; }
+
+    /* V2 Flavor Meters + Radar + Drink Pairing Row */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 14px;
+    }
+    .insight-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 16px;
+    }
+    .insight-box h3 {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--muted-2); margin-bottom: 10px;
+    }
+    .flavor-combo {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .meter-row { display: flex; flex-direction: column; gap: 7px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 750; color: var(--ink); }
+    .meter-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .pairing-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      background: linear-gradient(145deg, #FCE8EC 0%, #F4ECFB 100%);
+      border: 1px solid rgba(225, 70, 102, 0.18);
+      color: #2F1914;
+    }
+    body.theme-night .pairing-card {
+      background: linear-gradient(145deg, rgba(225, 70, 102, 0.18), rgba(140, 82, 200, 0.2));
+      border-color: rgba(245, 140, 162, 0.25);
+      color: #FCF4EC;
+    }
+    .pairing-drink { font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; font-size: 1.08rem; font-weight: 800; }
+    .pairing-why { font-size: 0.8rem; opacity: 0.86; line-height: 1.45; margin-top: 4px; }
+    .pairing-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pairing-tag {
+      background: #FFF; color: #7C44A8; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800;
+    }
+    .drink-toggle-btn {
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid rgba(47, 25, 20, 0.2);
+      background: rgba(255, 255, 255, 0.85); color: #2F1914;
+      font-size: 0.74rem; font-weight: 800;
+    }
+
+    /* Order Slip Ticket */
+    .ticket {
+      background: var(--ticket-bg);
+      color: var(--ticket-ink);
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ticket__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ticket__eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #F58CA2;
+    }
+    .ticket__eyebrow img { width: 24px; height: 24px; object-fit: contain; }
+    .ticket__right-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ticket__diet {
+      font-size: 0.72rem; font-weight: 750; padding: 3px 9px; border-radius: 999px;
+      background: rgba(252, 244, 236, 0.12); color: #FCF4EC;
+    }
+    .ticket__price {
+      font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #F2B84B; color: #24130E;
+    }
+    .ticket__summary {
+      font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+      font-size: 0.98rem; font-weight: 700; line-height: 1.4;
+    }
+    .ticket__price-note {
+      font-size: 0.72rem; color: rgba(252, 244, 236, 0.65);
+    }
+    .ticket__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ticket-btn {
+      padding: 8px 14px; border-radius: 999px; font-size: 0.79rem; font-weight: 750;
+      border: 1px solid rgba(252, 244, 236, 0.24); background: rgba(252, 244, 236, 0.09); color: #FCF4EC;
+      transition: all 0.18s ease;
+    }
+    .ticket-btn:hover { background: var(--pink); border-color: var(--pink); }
+    .ticket-btn--export {
+      background: var(--pink); border-color: var(--pink); color: #FFF;
+      box-shadow: 0 4px 14px rgba(225, 70, 102, 0.35);
+    }
+
+    /* Right Controls Card */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ctrl-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px;
+    }
+    .ctrl-title {
+      font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted-2);
+    }
+    .ctrl-sub { font-size: 0.75rem; color: var(--pink); font-weight: 750; }
+
+    .pill-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft); color: var(--ink);
+      font-weight: 750; font-size: 0.82rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .pill:hover { border-color: var(--pink); background: var(--pink-soft); }
+    .pill[aria-pressed="true"] {
+      background: var(--pink); color: #FFF; border-color: var(--pink);
+      box-shadow: 0 4px 12px rgba(225, 70, 102, 0.25);
+    }
+    .pill small { opacity: 0.78; font-weight: 700; font-size: 0.72rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.22); }
+
+    /* Half & Half Split Sauce Box (Signature V2 feature!) */
+    .split-toggle-row {
+      margin-top: 9px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .split-check {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.82rem; font-weight: 750; color: var(--ink);
+    }
+    .switch-btn {
+      padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--surface); font-size: 0.74rem; font-weight: 800; color: var(--muted);
+    }
+    .switch-btn[aria-pressed="true"] { background: var(--pink); color: #FFF; border-color: var(--pink); }
+
+    /* Physics Topping Drop Grid (Signature V3+ feature!) */
+    .drop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .drop-btn {
+      padding: 8px 11px; border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft); color: var(--ink);
+      font-size: 0.8rem; font-weight: 750;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .drop-btn:hover { border-color: var(--pink); background: var(--pink-soft); }
+    .drop-count {
+      min-width: 22px; height: 22px; padding: 0 6px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.72rem; font-weight: 800; color: var(--pink);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Brand Assets Quick Card inside Right Column */
+    .brand-assets-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .brand-assets-box strong { color: var(--ink); display: block; font-size: 0.8rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #2E1B16; color: #FCF4EC;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 90;
+    }
+    .toast.is-shown { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-banner { grid-template-columns: 1fr; text-align: left; }
+      .builder-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .insights-grid { grid-template-columns: 1fr; }
+      .drop-grid { grid-template-columns: 1fr; }
+      .stage-card, .controls-card, .hero-banner { padding: 16px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <img class="brand__logo" id="brand-logo-img" src="../assets/images/brand/hachi-logo-transparent.png" alt="Hachi Takoyaki Official Logo">
+        <div class="brand__stack">
+          <span class="brand__name">Hachi Takoyaki Craft Studio</span>
+          <span class="brand__sub">Made with Love by Chef Lineth · Edmonton, AB</span>
+        </div>
+        <span class="version-chip">Version 4</span>
+      </div>
+      <div class="topbar__actions">
+        <button class="top-btn" id="btn-scene" type="button" aria-pressed="false">☀️ Sunlit V2</button>
+        <button class="top-btn" id="btn-audio" type="button" aria-pressed="false">🔇 Foley FX: Off</button>
+        <button class="top-btn top-btn--cook" id="btn-cook" type="button">🔥 Cook Fresh Batch</button>
+        <button class="top-btn top-btn--primary" id="btn-download-top" type="button">⬇ Order Card</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="container">
+      <!-- Official Brand Showcase Header -->
+      <section class="hero-banner" aria-label="Hachi Takoyaki Craft Studio Banner">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="pill-tag pill-tag--pink">V2 Kawaii Soul + V3+ Physics Engine</span>
+            <span class="pill-tag">Official Hachi Logo · Pick &amp; Bite Default</span>
+          </div>
+          <h1>Build Your Takoyaki Boat — Version 4</h1>
+          <p>
+            Fuses Version 2's warm daylight look, <strong>4 to 32-piece layouts</strong>, <strong>Half-and-Half Split Sauce</strong>, and <strong>X-Ray Peek Inside</strong> with Version 3+'s 60fps culinary physics: freehand squeeze bottle, per-ball filling painter, stretchy chopstick cheese pull, fresh griddle sizzle drop, silky dancing bonito, and tappable Cloud Drinks.
+          </p>
+        </div>
+        <div class="hero-logo-wrap">
+          <img class="hero-logo-img" id="hero-logo-img" src="../assets/images/brand/hachi-logo-transparent.png" alt="Hachi Takoyaki Official Logo">
+        </div>
+      </section>
+
+      <div class="builder-layout">
+        <!-- LEFT: INTERACTIVE PHYSICS CANVAS + FLAVOR INSIGHTS + TICKET -->
+        <section class="stage-card" aria-label="Interactive Takoyaki Physics Stage">
+          <div class="mode-bar">
+            <div class="mode-tabs" role="group" aria-label="Canvas interaction mode">
+              <button class="mode-btn" type="button" data-mode="inspect" aria-pressed="true">🥢 Pick &amp; Bite</button>
+              <button class="mode-btn" type="button" data-mode="drizzle" aria-pressed="false">🧴 Squeeze Bottle</button>
+              <button class="mode-btn" type="button" data-mode="fill" aria-pressed="false">🎨 Mix Fillings</button>
+              <button class="mode-btn" type="button" data-mode="auto" aria-pressed="false">✨ Auto-Chef</button>
+            </div>
+            <button class="xray-toggle" id="btn-xray" type="button" aria-pressed="false">🔍 X-Ray Peek Inside</button>
+          </div>
+
+          <div class="canvas-viewport mode-inspect" id="canvas-viewport">
+            <canvas id="takoyaki-canvas" width="820" height="515"></canvas>
+            <div class="hud-top">
+              <span class="hud-pill" id="hud-box">8-Piece Classic Boat</span>
+              <span class="hud-pill" id="hud-filling">🐙 Original Octopus</span>
+            </div>
+            <div class="stage-hint">
+              <span id="stage-hint"><strong>Pick &amp; Bite:</strong> Click any ball to lift with chopsticks &amp; stretch molten cheese, or tap the Cloud Drink cup!</span>
+            </div>
+          </div>
+
+          <div class="stage-actions">
+            <div class="mini-group">
+              <button class="mini-btn" id="btn-undo-stroke" type="button" style="display:none;">↶ Undo Sauce</button>
+              <button class="mini-btn" id="btn-clear-strokes" type="button" style="display:none;">✕ Clear Hand Sauce</button>
+              <button class="mini-btn mini-btn--gold" id="btn-replay-auto" type="button">▶ Replay Drizzle</button>
+            </div>
+            <div class="mini-group">
+              <button class="mini-btn" id="btn-clear-toppings" type="button">🧹 Clear Toppings</button>
+            </div>
+          </div>
+
+          <!-- One-Click Chef Presets -->
+          <div class="presets-strip" aria-label="Chef signature combos">
+            <span class="presets-label">Chef Combos:</span>
+            <button class="preset-pill" type="button" data-preset="osaka">🐙 Osaka Classic</button>
+            <button class="preset-pill" type="button" data-preset="cheese">🧀 Garlic Cheese Bomb</button>
+            <button class="preset-pill" type="button" data-preset="split">🔥 Spicy × Wasabi Split</button>
+            <button class="preset-pill" type="button" data-preset="garden">🌱 100% Veggie Garden</button>
+            <button class="preset-pill" type="button" data-preset="party">🎉 32-Pc Party Sampler</button>
+          </div>
+
+          <!-- Flavor Radar + V2 Progress Bars + Companion Drink Pairing -->
+          <div class="insights-grid">
+            <div class="insight-box">
+              <h3>Live Flavor Profile</h3>
+              <div class="flavor-combo">
+                <svg width="96" height="96" viewBox="0 0 130 130" aria-label="Flavor radar">
+                  <polygon points="65,16 114,65 65,114 16,65" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
+                  <polygon points="65,34 96,65 65,96 34,65" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+                  <line x1="65" y1="16" x2="65" y2="114" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
+                  <line x1="16" y1="65" x2="114" y2="65" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
+                  <polygon id="radar-poly" points="65,24 102,65 65,84 28,65" fill="rgba(225,70,102,0.34)" stroke="#E14666" stroke-width="2.2" stroke-linejoin="round"/>
+                  <text x="65" y="11" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9" font-weight="800">UMAMI</text>
+                  <text x="125" y="68" text-anchor="end" fill="currentColor" opacity="0.72" font-size="9" font-weight="800">RICH</text>
+                  <text x="65" y="127" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9" font-weight="800">HEAT</text>
+                  <text x="5" y="68" text-anchor="start" fill="currentColor" opacity="0.72" font-size="9" font-weight="800">FRESH</text>
+                </svg>
+                <div class="meter-row">
+                  <div>
+                    <div class="meter-head"><span>Savory Umami</span><span id="val-umami">88%</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="bar-umami" style="width:88%;background:#DF8A20;"></div></div>
+                  </div>
+                  <div>
+                    <div class="meter-head"><span>Creamy Richness</span><span id="val-creamy">74%</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="bar-creamy" style="width:74%;background:#E14666;"></div></div>
+                  </div>
+                  <div>
+                    <div class="meter-head"><span>Heat / Kick</span><span id="val-heat">15%</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="bar-heat" style="width:15%;background:#D64526;"></div></div>
+                  </div>
+                  <div>
+                    <div class="meter-head"><span>Fresh Crunch</span><span id="val-fresh">80%</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="bar-fresh" style="width:80%;background:#4C8056;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="insight-box pairing-card">
+              <div>
+                <h3 style="color:inherit;opacity:0.75;">Live Paired Hachi Drink</h3>
+                <div class="pairing-drink" id="pair-name">Strawberry Ube Cloud</div>
+                <p class="pairing-why" id="pair-desc">Velvety sweet purple ube foam balances savory takoyaki glaze &amp; smoky bonito.</p>
+              </div>
+              <div class="pairing-foot">
+                <span class="pairing-tag" id="pair-price">Tap Cup to Cycle</span>
+                <button class="drink-toggle-btn" id="btn-show-drink" type="button" aria-pressed="true">🥤 Cup On Table</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Window Order Slip -->
+          <div class="ticket">
+            <div class="ticket__top">
+              <span class="ticket__eyebrow">
+                <img src="../assets/images/brand/hachi-logo-transparent.png" alt=""> Show This at the Hachi Truck Window
+              </span>
+              <div class="ticket__right-badges">
+                <span class="ticket__diet" id="ticket-diet">Seafood · Classic</span>
+                <span class="ticket__price" id="ticket-price">Est. $14.94</span>
+              </div>
+            </div>
+            <div class="ticket__summary" id="ticket-line"></div>
+            <div class="ticket__price-note" id="ticket-price-note">
+              Box estimate reflects live Uber Eats Edmonton pricing ($9.18 / $12.64 / $14.94 / $59.75); in-person truck window prices may be lower.
+            </div>
+            <div class="ticket__actions">
+              <button class="ticket-btn ticket-btn--export" id="btn-download" type="button">⬇ Download Order Card PNG</button>
+              <button class="ticket-btn" id="btn-surprise" type="button">🎲 Surprise Me</button>
+              <button class="ticket-btn" id="btn-copy" type="button">📋 Copy Order</button>
+              <button class="ticket-btn" id="btn-share" type="button">🔗 Share Link</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: FULL V2 + V3+ CUSTOMIZATION CONTROLS -->
+        <aside class="controls-card" aria-label="Takoyaki customization controls">
+          <div>
+            <div class="ctrl-head"><span class="ctrl-title">1. Box Size &amp; Layout</span><span class="ctrl-sub">4 to 32-Pc Trays!</span></div>
+            <div class="pill-grid">
+              <button class="pill" type="button" data-size="4" aria-pressed="false">4 pcs <small>$9.18</small></button>
+              <button class="pill" type="button" data-size="6" aria-pressed="false">6 pcs <small>$12.64</small></button>
+              <button class="pill" type="button" data-size="8" aria-pressed="true">8 pcs Boat <small>$14.94</small></button>
+              <button class="pill" type="button" data-size="15" aria-pressed="false">15 pcs Tray</button>
+              <button class="pill" type="button" data-size="32" aria-pressed="false">32 pcs Party <small>$59.75</small></button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-head"><span class="ctrl-title">2. Filling Inside</span><span class="ctrl-sub" id="filling-mode-note">Applies to Whole Box</span></div>
+            <div class="pill-grid">
+              <button class="pill" type="button" data-filling="original" aria-pressed="true">🐙 Original Octopus</button>
+              <button class="pill" type="button" data-filling="chizuyaki" aria-pressed="false">🧀 Chizuyaki</button>
+              <button class="pill" type="button" data-filling="kaniyaki" aria-pressed="false">🦀 Kaniyaki</button>
+              <button class="pill" type="button" data-filling="veggieyaki" aria-pressed="false">🍄 Veggieyaki</button>
+              <button class="pill" type="button" data-filling="loaded" aria-pressed="false">✨ Loaded All-In</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-head"><span class="ctrl-title">3. Sauce &amp; Squeeze Bottle</span><span class="ctrl-sub" id="sauce-mode-note">3D Dome-Drape Nozzle</span></div>
+            <div class="pill-grid">
+              <button class="pill" type="button" data-sauce="classic" aria-pressed="true"><span class="dot" style="background:#5A2616;"></span>Classic + Mayo</button>
+              <button class="pill" type="button" data-sauce="mild" aria-pressed="false"><span class="dot" style="background:#9C4B21;"></span>Mild Glaze</button>
+              <button class="pill" type="button" data-sauce="spicy" aria-pressed="false"><span class="dot" style="background:#E64B28;"></span>Spicy Mayo</button>
+              <button class="pill" type="button" data-sauce="wasabi" aria-pressed="false"><span class="dot" style="background:#8DC468;"></span>Creamy Wasabi</button>
+              <button class="pill" type="button" data-sauce="garlic" aria-pressed="false"><span class="dot" style="background:#F7E0A3;"></span>Garlic Mayo</button>
+              <button class="pill" type="button" data-sauce="cheese" aria-pressed="false"><span class="dot" style="background:#F7BF2C;"></span>Melted Cheese</button>
+            </div>
+
+            <!-- V2 Signature Half-and-Half Split Sauce Upgrade -->
+            <div class="split-toggle-row">
+              <div class="split-check">
+                <span>🎨 Half-and-Half Split Second Sauce?</span>
+                <button class="switch-btn" id="btn-split" type="button" aria-pressed="false">Off</button>
+              </div>
+              <div class="pill-grid" id="split-sauce-row" style="display:none;">
+                <button class="pill" type="button" data-sauce2="spicy" aria-pressed="true"><span class="dot" style="background:#E64B28;"></span>Spicy</button>
+                <button class="pill" type="button" data-sauce2="wasabi" aria-pressed="false"><span class="dot" style="background:#8DC468;"></span>Wasabi</button>
+                <button class="pill" type="button" data-sauce2="garlic" aria-pressed="false"><span class="dot" style="background:#F7E0A3;"></span>Garlic</button>
+                <button class="pill" type="button" data-sauce2="cheese" aria-pressed="false"><span class="dot" style="background:#F7BF2C;"></span>Cheese</button>
+                <button class="pill" type="button" data-sauce2="classic" aria-pressed="false"><span class="dot" style="background:#5A2616;"></span>Classic</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-head"><span class="ctrl-title">4. Physics Toppings</span><span class="ctrl-sub">Tap to Drop &amp; Layer!</span></div>
+            <div class="drop-grid">
+              <button class="drop-btn" type="button" data-drop="bonito"><span>✨ Dancing Bonito</span><span class="drop-count" id="cnt-bonito">0</span></button>
+              <button class="drop-btn" type="button" data-drop="onion"><span>🧅 Green Onions</span><span class="drop-count" id="cnt-onion">0</span></button>
+              <button class="drop-btn" type="button" data-drop="seaweed"><span>🌿 Aonori Seaweed</span><span class="drop-count" id="cnt-seaweed">0</span></button>
+              <button class="drop-btn" type="button" data-drop="ginger"><span>🌸 Pickled Ginger</span><span class="drop-count" id="cnt-ginger">0</span></button>
+              <button class="drop-btn" type="button" data-drop="chili"><span>🌶 Chili Threads</span><span class="drop-count" id="cnt-chili">0</span></button>
+              <button class="drop-btn" type="button" data-drop="sesame"><span>🤍 Toasted Sesame</span><span class="drop-count" id="cnt-sesame">0</span></button>
+            </div>
+          </div>
+
+          <div class="brand-assets-box">
+            <div>
+              <strong>Official Hachi Brand Logo Active</strong>
+              Official transparent octopus logo is live in the studio header and stamped onto exported Order Cards.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CULINARY DATA, REAL UBER EATS PRICE ESTIMATES & DRINKS
+         ====================================================================== */
+      const BOX_META = {
+        4:  { label: '4-Piece Mini Boat',   price: 9.18,  priceTag: 'Est. $9.18',  note: '4 pcs Uber Eats price: $9.18 (truck window may be ~$8)' },
+        6:  { label: '6-Piece Street Boat', price: 12.64, priceTag: 'Est. $12.64', note: '6 pcs Uber Eats price: $12.64 (truck window may be ~$11)' },
+        8:  { label: '8-Piece Classic Boat',price: 14.94, priceTag: 'Est. $14.94', note: '8 pcs Uber Eats price: $14.94 (truck window may be ~$13)' },
+        15: { label: 'Solo 15-Piece Tray',  price: null,  priceTag: 'Window Price',note: '15-piece tray not listed on Uber Eats — confirm current truck window price' },
+        32: { label: '32-Piece Party Box',  price: 59.75, priceTag: 'Est. $59.75', note: '32 pcs Uber Eats price: $59.75 (great for groups & catering!)' }
+      };
+
+      const FILLINGS = {
+        original:   { short: '🐙', name: 'Original Octopus', diet: 'Seafood · Classic',   umami: 90, rich: 66, heat: 12, fresh: 72, coreLabel: 'Tender Diced Octopus',        badgeBg: '#D64C6C' },
+        chizuyaki:  { short: '🧀', name: 'Chizuyaki',        diet: 'No Seafood · Cheesy', umami: 72, rich: 95, heat: 8,  fresh: 60, coreLabel: 'Molten Stretchy Cheese',      badgeBg: '#E6A119' },
+        kaniyaki:   { short: '🦀', name: 'Kaniyaki',         diet: 'Seafood · Sweet Crab',umami: 82, rich: 74, heat: 10, fresh: 70, coreLabel: 'Sweet Japanese Crab',         badgeBg: '#E25949' },
+        veggieyaki: { short: '🍄', name: 'Veggieyaki',       diet: 'Vegetarian Friendly', umami: 78, rich: 62, heat: 10, fresh: 92, coreLabel: 'Mushroom & Sweet Corn',       badgeBg: '#588B4E' },
+        loaded:     { short: '✨', name: 'Loaded All-In',    diet: 'All-In House Special',umami: 98, rich: 94, heat: 18, fresh: 84, coreLabel: 'Octopus, Crab, Cheese & Corn',badgeBg: '#8652B8' }
+      };
+
+      const SAUCES = {
+        classic: { name: 'Classic + Mayo', glaze: '#4B1E10', ribbon: '#FFF7DF', highlight: '#FFFFFF', bottleBody: '#FFF6DC', cap: '#E14666', umami: 12, rich: 10, heat: 0,  fresh: 0 },
+        mild:    { name: 'Mild Glaze',     glaze: '#7A3818', ribbon: '#FBECC4', highlight: '#FFFFFF', bottleBody: '#F8E3B4', cap: '#C9662B', umami: 8,  rich: 8,  heat: 18, fresh: 0 },
+        spicy:   { name: 'Spicy Mayo',     glaze: '#7B1E13', ribbon: '#F2602E', highlight: '#FFB494', bottleBody: '#F2602E', cap: '#9E1C10', umami: 10, rich: 10, heat: 72, fresh: 4 },
+        wasabi:  { name: 'Creamy Wasabi',  glaze: '#4B1E10', ribbon: '#93C76B', highlight: '#E1F7CE', bottleBody: '#93C76B', cap: '#3B6D26', umami: 8,  rich: 14, heat: 50, fresh: 22 },
+        garlic:  { name: 'Garlic Mayo',    glaze: '#5E2B18', ribbon: '#FBE4A8', highlight: '#FFFDF4', bottleBody: '#FBE4A8', cap: '#B38028', umami: 16, rich: 22, heat: 8,  fresh: 2 },
+        cheese:  { name: 'Melted Cheese',  glaze: '#5E2B18', ribbon: '#F9C22B', highlight: '#FFF3B8', bottleBody: '#F9C22B', cap: '#D97214', umami: 10, rich: 28, heat: 5,  fresh: 0 }
+      };
+
+      const DRINK_ORDER = ['ube', 'matcha', 'peach', 'honeydew'];
+      const DRINKS = {
+        ube: {
+          name: 'Strawberry Ube Cloud',
+          priceLabel: 'Cloud Star · Tap Cup',
+          desc: 'Velvety purple ube foam balances savory takoyaki glaze & smoky bonito.',
+          baseTop: '#F9C2CE', baseBot: '#F28FA5', foamTop: '#9A69C7', foamBot: '#7B4BA8', straw: '#FCE8EC', garnish: 'strawberry'
+        },
+        matcha: {
+          name: 'Strawberry Matcha Cloud',
+          priceLabel: 'Cloud Star · Tap Cup',
+          desc: 'Cooling strawberry milk + ceremonial matcha cloud foam tames spicy heat.',
+          baseTop: '#F9C2CE', baseBot: '#F28FA5', foamTop: '#76A659', foamBot: '#4E7D38', straw: '#E2F2D8', garnish: 'strawberry'
+        },
+        peach: {
+          name: 'Iced Peach Refresher',
+          priceLabel: 'Uber Eats $8.25 · Tap Cup',
+          desc: 'Bright, juicy iced peach cuts cleanly through melty cheese & rich mayo.',
+          baseTop: '#FFE3B3', baseBot: '#F79A5E', foamTop: '#FFF2D6', foamBot: '#FFD199', straw: '#FFF5E4', garnish: 'peach'
+        },
+        honeydew: {
+          name: 'Honeydew Refresher',
+          priceLabel: 'Uber Eats $8.25 · Tap Cup',
+          desc: 'Crisp, garden-fresh chilled honeydew complements sweet corn & mushroom.',
+          baseTop: '#E2F7C8', baseBot: '#9BD674', foamTop: '#F4FDE8', foamBot: '#C7ECAB', straw: '#F2FCE8', garnish: 'melon'
+        }
+      };
+
+      /* Preload Official Logo for Canvas + Export Card */
+      const logoImg = new Image();
+      logoImg.src = '../assets/images/brand/hachi-logo-transparent.png';
+
+      /* ======================================================================
+         2. PROCEDURAL WEB AUDIO FOLEY + AMBIENT SIZZLE ENGINE
+         ====================================================================== */
+      let audioCtx = null;
+      let sizzleGain = null;
+      let audioEnabled = false;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const len = audioCtx.sampleRate * 2;
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = Math.random() > 0.992 ? (Math.random() * 2 - 1) * 2.3 : (Math.random() * 2 - 1) * 0.24;
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buf;
+          noise.loop = true;
+          const hp = audioCtx.createBiquadFilter();
+          hp.type = 'bandpass'; hp.frequency.value = 3400; hp.Q.value = 0.8;
+          sizzleGain = audioCtx.createGain();
+          sizzleGain.gain.value = 0;
+          noise.connect(hp); hp.connect(sizzleGain); sizzleGain.connect(audioCtx.destination);
+          noise.start();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function setSizzleLevel(v) {
+        if (!audioEnabled || !sizzleGain || !audioCtx) return;
+        sizzleGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.08);
+      }
+
+      function foley(kind) {
+        if (!audioEnabled) return;
+        try {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          if (kind === 'drop') {
+            const bufSize = Math.floor(audioCtx.sampleRate * 0.085);
+            const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < bufSize; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+            const src = audioCtx.createBufferSource(); src.buffer = buf;
+            const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 2800;
+            const g = audioCtx.createGain(); g.gain.value = 0.08;
+            src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+            src.start(now);
+          } else if (kind === 'squeeze') {
+            const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(185, now);
+            osc.frequency.exponentialRampToValueAtTime(365, now + 0.14);
+            g.gain.setValueAtTime(0.055, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 0.18);
+          } else if (kind === 'thump') {
+            const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.exponentialRampToValueAtTime(62, now + 0.09);
+            g.gain.setValueAtTime(0.095, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 0.11);
+          } else {
+            const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(680, now);
+            osc.frequency.exponentialRampToValueAtTime(260, now + 0.055);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(now); osc.stop(now + 0.07);
+          }
+        } catch (_) {}
+      }
+
+      /* ======================================================================
+         3. V4 UNIFIED STUDIO STATE (V2 DAYLIGHT + SPLIT + XRAY + V3+ PHYSICS)
+         ====================================================================== */
+      const state = {
+        size: 8,
+        filling: 'original',
+        mixedFillings: false,
+        sauce: 'classic',
+        splitSauce: false,
+        sauce2: 'spicy',
+        xrayAll: false,
+        scene: 'day',            // Default to V2 warm sunlit kawaii cream!
+        showDrink: true,
+        currentDrinkKey: 'ube',
+        prevDrinkKey: 'ube',
+        drinkFade: 1,
+        drinkLocked: false,
+        mode: 'inspect',         // 'auto' | 'drizzle' | 'fill' | 'inspect'
+        autoProgress: 0,
+        inspectedIndex: -1,
+        inspectSpring: { y: 0, vy: 0 },
+        pointer: { x: 0.5, y: 0.5, vx: 0, vy: 0, px: 0, py: 0, inside: false, down: false },
+        handStrokes: [],
+        activeStroke: null,
+        splats: [],
+        particles: [],
+        bonitos: [],
+        steam: [],
+        counts: { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 }
+      };
+
+      const canvas = document.getElementById('takoyaki-canvas');
+      const viewport = document.getElementById('canvas-viewport');
+      const ctx = canvas.getContext('2d');
+      let W = 820, H = 515, DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let balls = [];
+      let drinkBounds = { x: 0, y: 0, w: 0, h: 0 };
+      let lastTime = 0;
+
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const easeInOut = (t) => t * t * (3 - 2 * t);
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-shown');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('is-shown'), 2300);
+      }
+
+      function seededRand(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      }
+
+      function getBallSauceKey(b) {
+        if (!state.splitSauce) return state.sauce;
+        const maxCol = Math.max(...balls.map((x) => x.col), 1);
+        return b.col >= (maxCol + 1) / 2 ? state.sauce2 : state.sauce;
+      }
+
+      function computeBalls(preserveFillings) {
+        const prevFillings = preserveFillings ? balls.map((b) => b.filling) : [];
+        const hasCup = state.showDrink && W > 520;
+        const centerRatio = hasCup ? 0.43 : 0.5;
+        const cx = W * centerRatio;
+        const cy = H * 0.57;
+        const scale = Math.min((W * (hasCup ? 0.85 : 0.96)) / 760, H / 515);
+
+        const layouts = {
+          4:  { cols: 2, rows: 2, r: 56 * scale, gapX: 120 * scale, gapY: 84 * scale },
+          6:  { cols: 3, rows: 2, r: 50 * scale, gapX: 106 * scale, gapY: 78 * scale },
+          8:  { cols: 4, rows: 2, r: 44 * scale, gapX: 92 * scale,  gapY: 72 * scale },
+          15: { cols: 5, rows: 3, r: 33 * scale, gapX: 73 * scale,  gapY: 54 * scale },
+          32: { cols: 8, rows: 4, r: 22.5 * scale, gapX: 50 * scale, gapY: 39 * scale }
+        };
+        const cfg = layouts[state.size] || layouts[8];
+        balls = [];
+        let id = 0;
+        for (let row = 0; row < cfg.rows; row++) {
+          for (let col = 0; col < cfg.cols; col++) {
+            const persp = 1 + (row - (cfg.rows - 1) / 2) * (state.size >= 15 ? 0.025 : 0.04);
+            const x = cx + (col - (cfg.cols - 1) / 2) * cfg.gapX * persp;
+            const y = cy + (row - (cfg.rows - 1) / 2) * cfg.gapY - 6 * scale;
+            const rand = seededRand(200 + id * 41);
+            const freckles = [];
+            for (let k = 0; k < 12; k++) {
+              const ang = rand() * Math.PI * 2;
+              const dist = Math.sqrt(rand()) * cfg.r * 0.78;
+              freckles.push({
+                dx: Math.cos(ang) * dist,
+                dy: Math.sin(ang) * dist,
+                rad: (1.2 + rand() * 2.4) * scale,
+                alpha: 0.14 + rand() * 0.22
+              });
+            }
+            balls.push({
+              id, x, y,
+              r: cfg.r * persp,
+              row, col,
+              filling: prevFillings[id] || state.filling,
+              dropY: 0, dropVy: 0, squash: 1,
+              freckles
+            });
+            id++;
+          }
+        }
+      }
+
+      /* Fresh Off the Griddle Sequence */
+      function triggerCookSequence() {
+        state.inspectedIndex = -1;
+        state.handStrokes = [];
+        state.splats = [];
+        state.autoProgress = 0;
+        balls.forEach((b, idx) => {
+          b.dropY = -260 - Math.min(idx, 12) * 38;
+          b.dropVy = 0;
+          b.squash = 1;
+        });
+
+        const savedCounts = { ...state.counts };
+        state.particles = [];
+        state.bonitos = [];
+        state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 };
+
+        setSizzleLevel(0.036);
+        setTimeout(() => {
+          state.autoProgress = 0.01;
+          foley('squeeze');
+        }, 620);
+
+        setTimeout(() => {
+          Object.entries(savedCounts).forEach(([k, cnt]) => {
+            for (let c = 0; c < cnt; c++) spawnTopping(k);
+          });
+          setSizzleLevel(0.012);
+        }, 1050);
+      }
+
+      function spawnTopping(type, burstCount) {
+        if (!balls.length) return;
+        const sizeScale = state.size >= 32 ? 1.5 : state.size >= 15 ? 1.25 : 1;
+        const baseCount = burstCount || (type === 'bonito' ? 12 : type === 'seaweed' || type === 'sesame' ? 26 : 14);
+        const count = Math.round(baseCount * sizeScale);
+        state.counts[type] = (state.counts[type] || 0) + 1;
+
+        for (let i = 0; i < count; i++) {
+          const b = balls[Math.floor(Math.random() * balls.length)];
+          const ang = Math.random() * Math.PI * 2;
+          const dist = Math.sqrt(Math.random()) * b.r * 0.72;
+          const ox = Math.cos(ang) * dist;
+          const oy = Math.sin(ang) * dist * 0.68 - b.r * 0.16;
+          if (type === 'bonito') {
+            const fallDist = 175 + Math.random() * 140;
+            state.bonitos.push({
+              ballId: b.id, ox, oy,
+              x: b.x + ox + (Math.random() - 0.5) * 44,
+              y: b.y + oy - fallDist,
+              vy: 28 + Math.random() * 25,
+              fallDist,
+              fallPh: Math.random() * Math.PI * 2,
+              fallSpd: 3.4 + Math.random() * 2.0,
+              remain: 1,
+              settled: false,
+              len: (10 + Math.random() * 8) * Math.max(0.68, b.r / 42),
+              wid: (4.4 + Math.random() * 3.4) * Math.max(0.68, b.r / 42),
+              rot: Math.random() * Math.PI * 2,
+              flip: Math.random() > 0.5 ? 1 : -1,
+              crinkle: 0.72 + Math.random() * 0.55,
+              bandPos: 0.34 + Math.random() * 0.3,
+              curlPh: Math.random() * Math.PI * 2,
+              curlRate: (Math.PI * 2) / (5.5 + Math.random() * 3.0),
+              torPh: Math.random() * Math.PI * 2,
+              torRate: (Math.PI * 2) / (9.0 + Math.random() * 5.0),
+              windX: 0, windVx: 0
+            });
+          } else {
+            state.particles.push({
+              type, ballId: b.id, ox, oy,
+              x: b.x + ox + (Math.random() - 0.5) * 52,
+              y: b.y + oy - 160 - Math.random() * 150,
+              vy: 1.5 + Math.random() * 2.5,
+              settled: false,
+              rot: Math.random() * Math.PI * 2,
+              size: (type === 'onion' ? 5.6 : type === 'ginger' ? 8.2 : type === 'chili' ? 9.5 : 3.1) * Math.max(0.68, b.r / 42)
+            });
+          }
+        }
+        foley('drop');
+        updateUI();
+      }
+
+      function seedDefaultToppings() {
+        state.particles = [];
+        state.bonitos = [];
+        state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 };
+        spawnTopping('bonito', 14);
+        spawnTopping('onion', 15);
+        spawnTopping('seaweed', 24);
+        spawnTopping('ginger', 10);
+        state.particles.forEach((p) => { p.settled = true; });
+        state.bonitos.forEach((f) => { f.settled = true; f.remain = 0; });
+      }
+
+      function initSteam() {
+        state.steam = [];
+        for (let i = 0; i < 16; i++) {
+          state.steam.push({
+            x: W * (0.18 + Math.random() * 0.48),
+            y: H * (0.14 + Math.random() * 0.42),
+            r: 22 + Math.random() * 34,
+            vy: 0.28 + Math.random() * 0.32,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      /* ======================================================================
+         4. CANVAS RENDERING (ENVIRONMENT + TRUCK BACKDROP + BOAT + DRINK + BALLS)
+         ====================================================================== */
+      function drawEnvironment(px, py, time) {
+        const isNight = state.scene === 'night';
+        const bg = ctx.createRadialGradient(
+          W * (0.45 + px * 0.04), H * (0.28 + py * 0.03), 30,
+          W * 0.5, H * 0.55, W * 0.78
+        );
+        if (isNight) {
+          bg.addColorStop(0, '#36211B');
+          bg.addColorStop(0.55, '#211410');
+          bg.addColorStop(1, '#120A08');
+        } else {
+          bg.addColorStop(0, '#FFFDF9');
+          bg.addColorStop(0.62, '#FBEFE3');
+          bg.addColorStop(1, '#F9DFE6');
+        }
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Warm wooden serving counter surface at lower half
+        const tableY = H * 0.38;
+        const tableG = ctx.createLinearGradient(0, tableY, 0, H);
+        if (isNight) {
+          tableG.addColorStop(0, 'rgba(34, 20, 15, 0.45)');
+          tableG.addColorStop(0.32, '#2B1913');
+          tableG.addColorStop(1, '#190E0B');
+        } else {
+          tableG.addColorStop(0, 'rgba(246, 224, 198, 0.35)');
+          tableG.addColorStop(0.32, '#F4DFC7');
+          tableG.addColorStop(1, '#E7C8A6');
+        }
+        ctx.fillStyle = tableG;
+        ctx.fillRect(0, tableY, W, H - tableY);
+
+        // Subtle counter grain lines
+        ctx.strokeStyle = isNight ? 'rgba(255, 220, 180, 0.045)' : 'rgba(130, 82, 42, 0.065)';
+        ctx.lineWidth = 1;
+        for (let y = tableY + 26; y < H; y += 34) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+
+        // Subtle corner official logo watermark inside canvas
+        if (logoImg.complete && logoImg.naturalWidth > 0) {
+          ctx.save();
+          ctx.globalAlpha = isNight ? 0.16 : 0.14;
+          ctx.drawImage(logoImg, W - 76, H - 76, 62, 62);
+          ctx.restore();
+        }
+      }
+
+      function getBoatBounds() {
+        if (!balls.length) return { minX: 200, maxX: 600, minY: 200, maxY: 360, padX: 46, padY: 34 };
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        balls.forEach((b) => {
+          minX = Math.min(minX, b.x - b.r);
+          maxX = Math.max(maxX, b.x + b.r);
+          minY = Math.min(minY, b.y - b.r);
+          maxY = Math.max(maxY, b.y + b.r);
+        });
+        const padX = state.size >= 32 ? 26 : 38;
+        const padY = state.size >= 32 ? 22 : 30;
+        return { minX, maxX, minY, maxY, padX, padY };
+      }
+
+      function drawPaperBoat(px, py, layer) {
+        const b = getBoatBounds();
+        const x1 = b.minX - b.padX, x2 = b.maxX + b.padX;
+        const y1 = b.minY - b.padY * 0.85, y2 = b.maxY + b.padY;
+        const cx = (x1 + x2) / 2, w = x2 - x1;
+        const isParty = state.size >= 15;
+
+        ctx.save();
+        if (layer === 'back') {
+          // Soft ambient shadow on wooden table
+          ctx.fillStyle = state.scene === 'night' ? 'rgba(0, 0, 0, 0.5)' : 'rgba(92, 52, 24, 0.2)';
+          ctx.beginPath();
+          ctx.ellipse(cx - px * 6, y2 + 12, w * 0.52, 24, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Kraft Paper Boat / Party Tray Back Wall
+          const kraft = ctx.createLinearGradient(x1, y1, x2, y2);
+          kraft.addColorStop(0, '#E8C597');
+          kraft.addColorStop(0.5, '#D7AB74');
+          kraft.addColorStop(1, '#BA884E');
+          ctx.fillStyle = kraft;
+          ctx.strokeStyle = '#7D5126';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          if (isParty) {
+            ctx.roundRect(x1 - 8, y1 - 8, w + 16, (y2 - y1) + 18, 20);
+          } else {
+            ctx.moveTo(x1 - 24, y1 + 14);
+            ctx.quadraticCurveTo(cx, y1 - 20, x2 + 24, y1 + 14);
+            ctx.lineTo(x2 - 8, y2 + 4);
+            ctx.quadraticCurveTo(cx, y2 + 22, x1 + 8, y2 + 4);
+            ctx.closePath();
+          }
+          ctx.fill();
+          ctx.stroke();
+
+          // Iconic Red-and-White Checkered Liner Sheet inside boat
+          ctx.save();
+          ctx.beginPath();
+          if (isParty) {
+            ctx.roundRect(x1, y1, w, y2 - y1 + 2, 14);
+          } else {
+            ctx.moveTo(x1 - 12, y1 + 16);
+            ctx.quadraticCurveTo(cx, y1 - 10, x2 + 12, y1 + 16);
+            ctx.lineTo(x2 - 12, y2 - 2);
+            ctx.quadraticCurveTo(cx, y2 + 12, x1 + 12, y2 - 2);
+            ctx.closePath();
+          }
+          ctx.clip();
+          ctx.fillStyle = '#FFFDF9';
+          ctx.fillRect(x1 - 24, y1 - 24, w + 48, (y2 - y1) + 48);
+          ctx.fillStyle = 'rgba(225, 70, 102, 0.24)';
+          const sq = 16;
+          for (let yy = y1 - 24; yy < y2 + 24; yy += sq) {
+            for (let xx = x1 - 24; xx < x2 + 24; xx += sq) {
+              if ((Math.floor((xx - x1) / sq) + Math.floor((yy - y1) / sq)) % 2 === 0) {
+                ctx.fillRect(xx, yy, sq, sq);
+              }
+            }
+          }
+          ctx.restore();
+
+          // Subtle Split-Sauce Center Divider Guide when Half & Half is ON
+          if (state.splitSauce) {
+            ctx.strokeStyle = 'rgba(225, 70, 102, 0.55)';
+            ctx.setLineDash([5, 5]);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, y1 + 4);
+            ctx.lineTo(cx, y2 - 4);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        } else {
+          // Front Lip of Kraft Boat (creates true 2.5D depth around front balls!)
+          const lipG = ctx.createLinearGradient(0, y2 - 26, 0, y2 + 22);
+          lipG.addColorStop(0, '#DFB57F');
+          lipG.addColorStop(1, '#B38148');
+          ctx.fillStyle = lipG;
+          ctx.strokeStyle = '#7D5126';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (isParty) {
+            ctx.moveTo(x1 - 6, y2 - 6);
+            ctx.lineTo(x2 + 6, y2 - 6);
+            ctx.lineTo(x2 + 2, y2 + 14);
+            ctx.quadraticCurveTo(cx, y2 + 20, x1 - 2, y2 + 14);
+            ctx.closePath();
+          } else {
+            ctx.moveTo(x1 - 14, y2 - 14);
+            ctx.quadraticCurveTo(cx, y2 + 2, x2 + 14, y2 - 14);
+            ctx.lineTo(x2 - 6, y2 + 12);
+            ctx.quadraticCurveTo(cx, y2 + 28, x1 + 6, y2 + 12);
+            ctx.closePath();
+          }
+          ctx.fill();
+          ctx.stroke();
+
+          // Cute stamped Hachi label on front boat lip
+          ctx.fillStyle = 'rgba(84, 48, 22, 0.62)';
+          ctx.font = '800 9.5px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('HACHI TAKOYAKI · YEG', cx, y2 + 10);
+        }
+        ctx.restore();
+      }
+
+      /* V4 Cross-Fading Companion Cloud Drink / Refresher Cup (Tap to Cycle!) */
+      function cupPath(cx, yTop, yBot, topW, botW) {
+        ctx.beginPath();
+        ctx.moveTo(cx - topW, yTop);
+        ctx.lineTo(cx + topW, yTop);
+        ctx.lineTo(cx + botW, yBot);
+        ctx.quadraticCurveTo(cx, yBot + 8, cx - botW, yBot);
+        ctx.closePath();
+      }
+
+      function drawCupContents(drink, g, time, alpha) {
+        const { cx, yTop, yBot, yFoam, topW, botW, cupH } = g;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        cupPath(cx, yTop, yBot, topW, botW);
+        ctx.clip();
+
+        const baseG = ctx.createLinearGradient(0, yFoam, 0, yBot);
+        baseG.addColorStop(0, drink.baseTop);
+        baseG.addColorStop(1, drink.baseBot);
+        ctx.fillStyle = baseG;
+        ctx.fillRect(cx - topW - 4, yFoam - 6, (topW + 4) * 2, cupH);
+
+        // Marbled swirl ribbons
+        ctx.strokeStyle = drink.foamBot;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i++) {
+          const yy = yFoam + 14 + i * 20;
+          const s = Math.sin(time * 0.001 + i * 1.9) * 5;
+          ctx.globalAlpha = alpha * (0.28 - i * 0.07);
+          ctx.lineWidth = 5.5 - i * 1.4;
+          ctx.beginPath();
+          ctx.moveTo(cx - topW, yy);
+          ctx.bezierCurveTo(cx - 18, yy - 7 + s, cx + 10, yy + 9 - s, cx + topW, yy - 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = alpha;
+
+        // Floating ice cubes
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.68)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 3; i++) {
+          const ix = cx - 16 + i * 16;
+          const iy = yFoam + 22 + Math.sin(time * 0.0018 + i * 1.7) * 2.5;
+          ctx.save();
+          ctx.translate(ix, iy);
+          ctx.rotate(0.25 + i * 0.4);
+          ctx.beginPath(); ctx.roundRect(-7.5, -7.5, 15, 14, 3.5); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Whipped Cloud Foam Cap
+        const foamG = ctx.createLinearGradient(0, yTop - 8, 0, yFoam + 12);
+        foamG.addColorStop(0, drink.foamTop);
+        foamG.addColorStop(1, drink.foamBot);
+        ctx.fillStyle = foamG;
+        ctx.beginPath();
+        ctx.moveTo(cx - topW - 4, yTop - 8);
+        ctx.lineTo(cx + topW + 4, yTop - 8);
+        ctx.lineTo(cx + topW + 4, yFoam);
+        const w1 = Math.sin(time * 0.002) * 3;
+        ctx.bezierCurveTo(cx + 16, yFoam + 8 + w1, cx + 3, yFoam - 5 - w1, cx - 12, yFoam + 6 + w1);
+        ctx.quadraticCurveTo(cx - 28, yFoam + 10, cx - topW - 4, yFoam + 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Glass specular strip
+        const gloss = ctx.createLinearGradient(cx - topW, 0, cx - topW + 18, 0);
+        gloss.addColorStop(0, 'rgba(255,255,255,0.42)');
+        gloss.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gloss;
+        ctx.fillRect(cx - topW + 4, yTop, 15, cupH);
+        ctx.restore();
+      }
+
+      function drawDrinkCompanion(px, py, time) {
+        if (!state.showDrink || W <= 520) {
+          drinkBounds = { x: 0, y: 0, w: 0, h: 0 };
+          return;
+        }
+        const cx = W * 0.855;
+        const yBot = H * 0.67;
+        const cupH = Math.min(144, H * 0.28);
+        const yTop = yBot - cupH;
+        const topW = 40;
+        const botW = 29;
+        const yFoam = yTop + cupH * 0.29;
+        const g = { cx, yTop, yBot, yFoam, topW, botW, cupH };
+        drinkBounds = { x: cx - topW - 14, y: yTop - 44, w: (topW + 14) * 2, h: cupH + 84 };
+
+        const cur = DRINKS[state.currentDrinkKey];
+        const prev = DRINKS[state.prevDrinkKey];
+
+        ctx.save();
+        // Coaster shadow + coaster
+        ctx.fillStyle = state.scene === 'night' ? 'rgba(0,0,0,0.45)' : 'rgba(92,52,24,0.18)';
+        ctx.beginPath(); ctx.ellipse(cx - px * 3, yBot + 9, botW + 14, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = state.scene === 'night' ? '#35221B' : '#FFFDF9';
+        ctx.strokeStyle = state.scene === 'night' ? 'rgba(242,184,75,0.35)' : 'rgba(47,25,20,0.16)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.ellipse(cx, yBot + 4, botW + 11, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Boba straw
+        ctx.save();
+        ctx.translate(cx + 11, yTop - 5);
+        ctx.rotate(0.2);
+        ctx.fillStyle = cur.straw;
+        ctx.strokeStyle = 'rgba(47,25,20,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(-5, -38, 10, 50, 3); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        // Cross-fade contents
+        if (state.drinkFade < 1 && prev) {
+          drawCupContents(prev, g, time, 1);
+          drawCupContents(cur, g, time, easeInOut(state.drinkFade));
+        } else {
+          drawCupContents(cur, g, time, 1);
+        }
+
+        // Cup outline & rim
+        ctx.strokeStyle = state.scene === 'night' ? 'rgba(255,255,255,0.55)' : 'rgba(92,54,34,0.35)';
+        ctx.lineWidth = 1.8;
+        cupPath(cx, yTop, yBot, topW, botW);
+        ctx.stroke();
+
+        ctx.fillStyle = state.scene === 'night' ? 'rgba(255,255,255,0.82)' : '#FFFFFF';
+        ctx.beginPath(); ctx.ellipse(cx, yTop, topW + 2, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+        if (cur.garnish === 'strawberry') {
+          ctx.fillStyle = '#E13852';
+          ctx.beginPath(); ctx.arc(cx - 10, yTop - 2, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#4C8B45';
+          ctx.beginPath(); ctx.ellipse(cx - 10, yTop - 8.5, 4.5, 2, 0, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Cute interactive pill label under cup
+        ctx.fillStyle = state.scene === 'night' ? 'rgba(24,14,12,0.82)' : 'rgba(255,255,255,0.92)';
+        ctx.beginPath(); ctx.roundRect(cx - 56, yBot + 16, 112, 21, 10.5); ctx.fill();
+        ctx.fillStyle = state.scene === 'night' ? '#F7B0BF' : '#C22F50';
+        ctx.font = '800 9.8px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Tap Cup to Cycle', cx, yBot + 29.5);
+        ctx.restore();
+      }
+
+      /* Draw 2.5D Takoyaki Sphere (Supports X-Ray Cutaway + Chopstick Cheese Pull + Split Sauce!) */
+      function drawTakoyakiBall(b, px, py, liftY, isChopstickLift, time) {
+        const x = b.x;
+        const y = b.y + b.dropY - liftY;
+        const r = b.r;
+        const sauce = SAUCES[getBallSauceKey(b)];
+        const ballFillKey = b.filling || state.filling;
+        const ballFill = FILLINGS[ballFillKey];
+        const showInside = isChopstickLift || state.xrayAll;
+
+        ctx.save();
+        // Ground shadow inside boat
+        const shadowScale = Math.max(0.35, 1 - Math.abs(b.dropY - liftY) / 260);
+        ctx.fillStyle = showInside ? 'rgba(0,0,0,0.2)' : 'rgba(25, 12, 8, 0.36)';
+        ctx.beginPath();
+        ctx.ellipse(x + 3 - px * 5, b.y + r * 0.72, r * 0.86 * shadowScale, r * 0.34 * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Squash-and-stretch on griddle landing
+        ctx.translate(x, y);
+        ctx.scale(2 - b.squash, b.squash);
+        ctx.translate(-x, -y);
+
+        // Caramelized golden batter sphere
+        const lightX = x - r * 0.3 + px * r * 0.24;
+        const lightY = y - r * 0.34 + py * r * 0.2;
+        const grad = ctx.createRadialGradient(lightX, lightY, r * 0.12, x, y, r);
+        grad.addColorStop(0, '#FCE094');
+        grad.addColorStop(0.38, '#EA9F3D');
+        grad.addColorStop(0.8, '#BD651C');
+        grad.addColorStop(1, '#7A390D');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+
+        // Batter freckles + glossy glaze cap (unless X-Ray / Chopstick cutaway)
+        ctx.save();
+        ctx.beginPath(); ctx.arc(x, y, r - 0.8, 0, Math.PI * 2); ctx.clip();
+        b.freckles.forEach((f) => {
+          ctx.fillStyle = `rgba(110, 46, 12, ${f.alpha})`;
+          ctx.beginPath(); ctx.arc(x + f.dx, y + f.dy, f.rad, 0, Math.PI * 2); ctx.fill();
+        });
+        if (!showInside) {
+          ctx.fillStyle = sauce.glaze;
+          ctx.globalAlpha = 0.88;
+          ctx.beginPath();
+          ctx.moveTo(x - r * 0.92, y - r * 0.1);
+          ctx.quadraticCurveTo(x, y - r * 1.15, x + r * 0.92, y - r * 0.1);
+          ctx.quadraticCurveTo(x + r * 0.45, y + r * 0.25, x, y + r * 0.06);
+          ctx.quadraticCurveTo(x - r * 0.45, y + r * 0.25, x - r * 0.92, y - r * 0.1);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.globalAlpha = 0.44;
+          ctx.fillStyle = '#FFF9EE';
+          ctx.beginPath();
+          ctx.ellipse(x - r * 0.28 + px * 5, y - r * 0.46 + py * 4, r * 0.25, r * 0.11, -0.35, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(42, 18, 10, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+
+        // Per-ball filling indicator badge in Mix Fillings mode or mixed boxes
+        if ((state.mode === 'fill' || state.mixedFillings) && !showInside && r >= 22) {
+          const br = Math.min(11, r * 0.34);
+          ctx.fillStyle = 'rgba(24, 14, 12, 0.84)';
+          ctx.beginPath(); ctx.arc(x + r * 0.54, y + r * 0.54, br, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = ballFill.badgeBg; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.font = `${Math.max(8, br)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(ballFill.short, x + r * 0.54, y + r * 0.55);
+          ctx.textBaseline = 'alphabetic';
+        }
+
+        // X-Ray Peek Inside OR Chopstick Lift Cutaway!
+        if (showInside) {
+          if (isChopstickLift && (ballFillKey === 'chizuyaki' || ballFillKey === 'loaded' || getBallSauceKey(b) === 'cheese') && liftY > 10) {
+            const stretchGrad = ctx.createLinearGradient(0, y + r * 0.4, 0, b.y + 8);
+            stretchGrad.addColorStop(0, '#FFE37A');
+            stretchGrad.addColorStop(1, '#F5B82E');
+            ctx.fillStyle = stretchGrad;
+            const sway = Math.sin(time * 0.005) * 3;
+            ctx.beginPath();
+            ctx.moveTo(x - 8, y + r * 0.45);
+            ctx.bezierCurveTo(x - 3 + sway, y + liftY * 0.55, x - 4, b.y - 6, x - 5, b.y + 8);
+            ctx.lineTo(x + 5, b.y + 8);
+            ctx.bezierCurveTo(x + 4, b.y - 6, x + 3 + sway, y + liftY * 0.55, x + 8, y + r * 0.45);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Molten creamy batter interior
+          const inGrad = ctx.createRadialGradient(x, y + 2, 2, x, y + 2, r * 0.72);
+          inGrad.addColorStop(0, '#FFF8E2');
+          inGrad.addColorStop(0.75, '#F6D896');
+          inGrad.addColorStop(1, '#D89A3F');
+          ctx.fillStyle = inGrad;
+          ctx.beginPath(); ctx.arc(x, y + 1, r * 0.72, 0, Math.PI * 2); ctx.fill();
+
+          const s = r / 44;
+          if (ballFillKey === 'original' || ballFillKey === 'loaded') {
+            ctx.fillStyle = '#D64C6C';
+            ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 8 * s : 0), y + 1, r * 0.32, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFF2F4';
+            ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 11 * s : 4 * s), y - 2 * s, 3.4 * s, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 5 * s : -4 * s), y + 5 * s, 2.8 * s, 0, Math.PI * 2); ctx.fill();
+          }
+          if (ballFillKey === 'chizuyaki' || ballFillKey === 'loaded') {
+            ctx.fillStyle = '#F8C536';
+            ctx.beginPath(); ctx.arc(x + (ballFillKey === 'loaded' ? 9 * s : 0), y + 3 * s, r * 0.34, 0, Math.PI * 2); ctx.fill();
+          }
+          if (ballFillKey === 'kaniyaki') {
+            ctx.fillStyle = '#FFF5F3'; ctx.strokeStyle = '#E14E42'; ctx.lineWidth = Math.max(1.5, 2.6 * s);
+            ctx.beginPath(); ctx.roundRect(x - 14 * s, y - 8 * s, 28 * s, 18 * s, 6 * s); ctx.fill(); ctx.stroke();
+          }
+          if (ballFillKey === 'veggieyaki') {
+            ctx.fillStyle = '#987255';
+            ctx.beginPath(); ctx.arc(x, y + 1, 12 * s, Math.PI, 0); ctx.fill();
+            ctx.fillStyle = '#E8D5C0'; ctx.fillRect(x - 4 * s, y + 1, 8 * s, 8 * s);
+            ctx.fillStyle = '#F5C73A';
+            ctx.beginPath(); ctx.arc(x - 10 * s, y + 8 * s, 4 * s, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x + 10 * s, y + 7 * s, 4 * s, 0, Math.PI * 2); ctx.fill();
+          }
+
+          if (isChopstickLift) {
+            ctx.strokeStyle = '#DEB075'; ctx.lineWidth = 5.2; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(x - r * 0.9, y + 4); ctx.lineTo(x + r * 2.3, y - r * 1.6); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x + r * 0.82, y + 12); ctx.lineTo(x + r * 2.5, y - r * 1.0); ctx.stroke();
+
+            const tagW = 198, tagH = 28;
+            ctx.fillStyle = 'rgba(24, 14, 12, 0.92)';
+            ctx.beginPath(); ctx.roundRect(x - tagW / 2, y - r - 38, tagW, tagH, 14); ctx.fill();
+            ctx.strokeStyle = '#F58CA2'; ctx.lineWidth = 1.4; ctx.stroke();
+            ctx.fillStyle = '#FCF4EC';
+            ctx.font = '700 11px -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(ballFill.coreLabel, x, y - r - 20);
+          }
+        }
+        ctx.restore();
+      }
+
+      /* 3D Dome-Conforming Sauce Projection */
+      function projectOntoDomes(px, py) {
+        let lift = 0;
+        for (let i = 0; i < balls.length; i++) {
+          const b = balls[i];
+          if (b.id === state.inspectedIndex && state.inspectSpring.y > 8) continue;
+          const dx = px - b.x;
+          const dy = py - (b.y + b.dropY);
+          const d2 = dx * dx + dy * dy;
+          if (d2 < b.r * b.r) {
+            const z = Math.sqrt(b.r * b.r - d2);
+            lift = Math.max(lift, (z / b.r) * 10);
+          }
+        }
+        return { x: px, y: py - lift };
+      }
+
+      /* Auto-Drizzle supporting BOTH Single Sauce & V2 Half-and-Half Split Sauce! */
+      function drawAutoDrizzle() {
+        if (!balls.length || state.autoProgress <= 0 || state.xrayAll) return;
+        const rows = {};
+        balls.forEach((b) => { (rows[b.row] = rows[b.row] || []).push(b); });
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        Object.values(rows).forEach((rowBalls) => {
+          const groups = state.splitSauce
+            ? [
+                { sauceKey: state.sauce,  subset: rowBalls.slice(0, Math.ceil(rowBalls.length / 2)) },
+                { sauceKey: state.sauce2, subset: rowBalls.slice(Math.ceil(rowBalls.length / 2)) }
+              ]
+            : [{ sauceKey: state.sauce, subset: rowBalls }];
+
+          groups.forEach(({ sauceKey, subset }) => {
+            if (!subset.length) return;
+            const s = SAUCES[sauceKey] || SAUCES.classic;
+            const first = subset[0], last = subset[subset.length - 1];
+            const startX = first.x - first.r * 0.78;
+            const endX = last.x + last.r * 0.78;
+            const baseRowY = first.y - first.r * 0.14;
+            const samples = Math.max(24, subset.length * 14);
+            const waves = Math.max(2.5, subset.length * 2.5);
+            const pts = [];
+            for (let i = 0; i <= samples; i++) {
+              const t = i / samples;
+              const rx = startX + (endX - startX) * t;
+              const ry = baseRowY + Math.sin(t * Math.PI * waves) * (first.r * 0.34);
+              pts.push(projectOntoDomes(rx, ry));
+            }
+            const count = Math.max(2, Math.floor(pts.length * state.autoProgress));
+            const lw = Math.max(3.6, first.r * 0.14);
+
+            const trace = (yOff) => {
+              ctx.beginPath();
+              ctx.moveTo(pts[0].x, pts[0].y + yOff);
+              for (let i = 1; i < count - 1; i++) {
+                const xc = (pts[i].x + pts[i + 1].x) * 0.5;
+                const yc = (pts[i].y + pts[i + 1].y) * 0.5 + yOff;
+                ctx.quadraticCurveTo(pts[i].x, pts[i].y + yOff, xc, yc);
+              }
+              ctx.lineTo(pts[count - 1].x, pts[count - 1].y + yOff);
+            };
+
+            ctx.strokeStyle = 'rgba(24, 10, 4, 0.26)';
+            ctx.lineWidth = lw + 2.2;
+            trace(2.1); ctx.stroke();
+
+            ctx.strokeStyle = s.ribbon;
+            ctx.lineWidth = lw;
+            trace(0); ctx.stroke();
+
+            ctx.strokeStyle = s.highlight;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = Math.max(1.2, lw * 0.3);
+            trace(-1.2); ctx.stroke();
+            ctx.globalAlpha = 1;
+          });
+        });
+        ctx.restore();
+      }
+
+      function drawHandStrokesAndSplats() {
+        if (state.xrayAll) return;
+        state.splats.forEach((sp) => {
+          ctx.fillStyle = sp.color;
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+        });
+        const list = state.activeStroke ? [...state.handStrokes, state.activeStroke] : state.handStrokes;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        list.forEach((st) => {
+          if (st.points.length < 2) return;
+          const s = SAUCES[st.sauceKey] || SAUCES.classic;
+          for (let i = 1; i < st.points.length; i++) {
+            const p0 = projectOntoDomes(st.points[i - 1].x, st.points[i - 1].y);
+            const p1 = projectOntoDomes(st.points[i].x, st.points[i].y);
+            const w = st.points[i].w || 6;
+            ctx.strokeStyle = 'rgba(20, 8, 4, 0.24)';
+            ctx.lineWidth = w + 2;
+            ctx.beginPath(); ctx.moveTo(p0.x, p0.y + 1.8); ctx.lineTo(p1.x, p1.y + 1.8); ctx.stroke();
+
+            ctx.strokeStyle = s.ribbon;
+            ctx.lineWidth = w;
+            ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+
+            ctx.strokeStyle = s.highlight;
+            ctx.globalAlpha = 0.5;
+            ctx.lineWidth = Math.max(1.1, w * 0.28);
+            ctx.beginPath(); ctx.moveTo(p0.x, p0.y - 1); ctx.lineTo(p1.x, p1.y - 1); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        });
+        ctx.restore();
+      }
+
+      function drawSqueezeBottleTool() {
+        if (state.mode !== 'drizzle' || !state.pointer.inside) return;
+        const s = SAUCES[state.sauce];
+        const x = state.pointer.px, y = state.pointer.py;
+        const tilt = -0.45 + clamp(state.pointer.vx * 0.015, -0.25, 0.25);
+        const squeezeScale = state.pointer.down ? 0.88 : 1.0;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(tilt);
+
+        ctx.fillStyle = s.cap;
+        ctx.strokeStyle = '#2A1510';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-7, -18); ctx.lineTo(7, -18); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(-13, -26, 26, 9, 4); ctx.fill(); ctx.stroke();
+
+        ctx.save();
+        ctx.scale(squeezeScale, 1 + (1 - squeezeScale) * 0.35);
+        ctx.fillStyle = s.bottleBody;
+        ctx.beginPath(); ctx.roundRect(-18, -86, 36, 61, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.fillRect(-17, -64, 34, 16);
+        ctx.fillStyle = '#2F1914';
+        ctx.font = '800 8px -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('HACHI', 0, -53);
+        ctx.restore();
+        ctx.restore();
+      }
+
+      /* V4 Silky Steam-Driven Toppings & Bonito Physics */
+      function updateAndDrawToppings(dtMs) {
+        if (state.xrayAll) return;
+        const dt = Math.min(0.05, dtMs / 1000);
+        const k = dt * 60;
+        const ease = 1 - Math.pow(0.91, k);
+
+        state.particles.forEach((p) => {
+          const b = balls[p.ballId] || balls[0];
+          if (!b) return;
+          const tx = b.x + p.ox, ty = b.y + b.dropY + p.oy;
+          if (!p.settled) {
+            p.vy += 0.45 * k;
+            p.y += p.vy * k;
+            p.x += (tx - p.x) * ease;
+            p.rot += 0.08 * k;
+            if (p.y >= ty) { p.y = ty; p.x = tx; p.settled = true; }
+          } else {
+            p.x = tx; p.y = ty;
+          }
+          if (b.id === state.inspectedIndex && state.inspectSpring.y > 8) return;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          if (p.type === 'seaweed') {
+            ctx.fillStyle = '#336B3B'; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.75);
+          } else if (p.type === 'sesame') {
+            ctx.fillStyle = '#FFF2D6'; ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+          } else if (p.type === 'onion') {
+            ctx.fillStyle = '#53A647'; ctx.strokeStyle = '#2B5B25'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else if (p.type === 'ginger') {
+            ctx.fillStyle = '#E14666'; ctx.beginPath(); ctx.roundRect(-p.size / 2, -1.8, p.size, 3.6, 1.8); ctx.fill();
+          } else if (p.type === 'chili') {
+            ctx.strokeStyle = '#DF2E20'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(-p.size / 2, 0); ctx.quadraticCurveTo(0, -4.5, p.size / 2, 1); ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        // Silky steam-driven Katsuobushi bonito flakes
+        state.bonitos.forEach((f) => {
+          const b = balls[f.ballId] || balls[0];
+          if (!b) return;
+          const tx = b.x + f.ox, ty = b.y + b.dropY + f.oy;
+          if (!f.settled) {
+            f.vy += (240 - 3.4 * f.vy) * dt;
+            f.y += f.vy * dt;
+            f.fallPh += f.fallSpd * dt;
+            f.remain = clamp((ty - f.y) / f.fallDist, 0, 1);
+            f.x = tx + Math.sin(f.fallPh) * 20 * f.remain;
+            if (f.y >= ty) { f.y = ty; f.x = tx; f.settled = true; f.remain = 0; }
+          } else {
+            f.x = tx; f.y = ty;
+          }
+          if (b.id === state.inspectedIndex && state.inspectSpring.y > 8) return;
+
+          if (state.pointer.inside) {
+            const dx = f.x - state.pointer.px, dy = f.y - state.pointer.py;
+            if (dx * dx + dy * dy < 7200) f.windVx += state.pointer.vx * 0.45;
+          }
+          f.windVx += (-18 * f.windX - 7.5 * f.windVx) * dt;
+          f.windX = clamp(f.windX + f.windVx * dt, -14, 14);
+
+          f.curlPh += f.curlRate * dt;
+          f.torPh += f.torRate * dt;
+          const curl = 0.5 - 0.5 * Math.cos(f.curlPh);
+          const torsion = Math.sin(f.torPh);
+          const flex = (curl - 0.5) * 6.8 + f.windX * 0.25;
+          const lift = curl * 3.2;
+          const L = f.len, Wf = f.wid;
+
+          ctx.save();
+          ctx.translate(f.x + f.windX, f.y - lift);
+          ctx.rotate(f.rot + torsion * 0.14 + f.windX * 0.025);
+          ctx.scale(1, f.flip);
+
+          const traceFlake = (yOff) => {
+            const leftY = -flex * 0.82 + yOff;
+            const rightY = -flex * 0.54 + torsion * 1.8 + yOff;
+            ctx.beginPath();
+            ctx.moveTo(-L, leftY);
+            ctx.bezierCurveTo(-L * 0.55, -Wf * 1.15 * f.crinkle + yOff, -L * 0.12, -Wf * 0.35 + yOff, L * 0.25, -Wf * 0.95 + yOff);
+            ctx.bezierCurveTo(L * 0.62, -Wf * 1.2 + yOff, L * 0.88, rightY - Wf * 0.35, L, rightY);
+            ctx.bezierCurveTo(L * 0.72, rightY + Wf * 0.65, L * 0.28, Wf * 0.15 + yOff, -L * 0.08, Wf * 0.75 + yOff);
+            ctx.bezierCurveTo(-L * 0.45, Wf * 0.95 + yOff, -L * 0.78, leftY + Wf * 0.55, -L, leftY);
+            ctx.closePath();
+          };
+
+          ctx.fillStyle = 'rgba(28, 12, 6, 0.2)';
+          traceFlake(3 + lift * 0.35);
+          ctx.fill();
+
+          const grad = ctx.createLinearGradient(0, -Wf, 0, Wf);
+          grad.addColorStop(0, 'rgba(255, 240, 224, 0.9)');
+          grad.addColorStop(f.bandPos, 'rgba(241, 198, 165, 0.92)');
+          grad.addColorStop(Math.min(0.95, f.bandPos + 0.22), 'rgba(176, 98, 66, 0.82)');
+          grad.addColorStop(1, 'rgba(245, 212, 184, 0.86)');
+          traceFlake(0);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(156, 90, 56, 0.48)';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      function updateAndDrawSteam(time) {
+        ctx.save();
+        const tint = state.scene === 'night' ? '255, 245, 232' : '255, 255, 255';
+        const mult = state.scene === 'night' ? 0.09 : 0.15;
+        state.steam.forEach((s) => {
+          s.y -= s.vy;
+          s.x += Math.sin(time * 0.0018 + s.phase) * 0.45 + (state.pointer.inside ? state.pointer.vx * 0.014 : 0);
+          if (s.y < H * 0.06) {
+            s.y = H * (0.45 + Math.random() * 0.14);
+            s.x = W * (0.16 + Math.random() * 0.5);
+          }
+          const life = clamp((s.y - H * 0.06) / (H * 0.42), 0, 1);
+          const alpha = Math.sin(life * Math.PI) * mult;
+          const g = ctx.createRadialGradient(s.x, s.y, 2, s.x, s.y, s.r);
+          g.addColorStop(0, `rgba(${tint}, ${alpha})`);
+          g.addColorStop(1, `rgba(${tint}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         5. MAIN 60FPS PHYSICS & RENDER LOOP
+         ====================================================================== */
+      function renderFrame(time) {
+        const t = time || 0;
+        const dtMs = lastTime ? clamp(t - lastTime, 4, 48) : 16.6;
+        lastTime = t;
+        const px = (state.pointer.x - 0.5) * 2;
+        const py = (state.pointer.y - 0.5) * 2;
+
+        // 1. Griddle drop bounce physics
+        balls.forEach((b) => {
+          if (b.dropY < 0 || Math.abs(b.dropVy) > 0.05) {
+            b.dropVy += 0.95;
+            b.dropY += b.dropVy;
+            if (b.dropY >= 0) {
+              b.dropY = 0;
+              if (Math.abs(b.dropVy) > 2.2) { b.squash = 0.84; foley('thump'); }
+              b.dropVy *= -0.28;
+              if (Math.abs(b.dropVy) < 0.6) b.dropVy = 0;
+            }
+          }
+          b.squash += (1 - b.squash) * 0.18;
+        });
+
+        // 2. Auto drizzle & drink cross-fade
+        if (state.autoProgress > 0 && state.autoProgress < 1) {
+          state.autoProgress = Math.min(1, state.autoProgress + 0.032);
+        }
+        if (state.drinkFade < 1) {
+          state.drinkFade = Math.min(1, state.drinkFade + dtMs / 320);
+        }
+
+        // 3. Spring-damped chopstick lift
+        const targetLift = state.inspectedIndex >= 0 ? 60 : 0;
+        const force = (targetLift - state.inspectSpring.y) * 0.16;
+        state.inspectSpring.vy = (state.inspectSpring.vy + force) * 0.72;
+        state.inspectSpring.y += state.inspectSpring.vy;
+
+        // 4. Layered scene draw
+        drawEnvironment(px, py, t);
+        drawDrinkCompanion(px, py, t);
+        drawPaperBoat(px, py, 'back');
+
+        balls.forEach((b) => {
+          if (b.id !== state.inspectedIndex) drawTakoyakiBall(b, px, py, 0, false, t);
+        });
+
+        drawAutoDrizzle();
+        drawHandStrokesAndSplats();
+        updateAndDrawToppings(dtMs);
+        drawPaperBoat(px, py, 'front');
+
+        if (state.inspectedIndex >= 0 && balls[state.inspectedIndex]) {
+          drawTakoyakiBall(balls[state.inspectedIndex], px, py, state.inspectSpring.y, true, t);
+        }
+
+        updateAndDrawSteam(t);
+        drawSqueezeBottleTool();
+
+        state.pointer.vx *= 0.82;
+        state.pointer.vy *= 0.82;
+        requestAnimationFrame(renderFrame);
+      }
+
+      function resizeCanvas(preserveFillings) {
+        const rect = viewport.getBoundingClientRect();
+        W = Math.max(320, Math.round(rect.width));
+        H = Math.max(260, Math.round(rect.height));
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        computeBalls(preserveFillings);
+      }
+
+      function getCanvasPt(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * W,
+          y: ((e.clientY - rect.top) / rect.height) * H
+        };
+      }
+
+      function hitTestBall(pt) {
+        let best = -1, bestD = Infinity;
+        balls.forEach((b, idx) => {
+          const d = Math.hypot(pt.x - b.x, pt.y - (b.y + b.dropY));
+          if (d <= b.r * 1.15 && d < bestD) { best = idx; bestD = d; }
+        });
+        return best;
+      }
+
+      function hitTestDrink(pt) {
+        return (
+          drinkBounds.w > 0 &&
+          pt.x >= drinkBounds.x && pt.x <= drinkBounds.x + drinkBounds.w &&
+          pt.y >= drinkBounds.y && pt.y <= drinkBounds.y + drinkBounds.h
+        );
+      }
+
+      function cycleDrink() {
+        state.drinkLocked = true;
+        state.prevDrinkKey = state.currentDrinkKey;
+        const idx = DRINK_ORDER.indexOf(state.currentDrinkKey);
+        state.currentDrinkKey = DRINK_ORDER[(idx + 1) % DRINK_ORDER.length];
+        state.drinkFade = 0;
+        foley('clack');
+        updateUI();
+        showToast(`Switched cup to ${DRINKS[state.currentDrinkKey].name}!`);
+      }
+
+      /* Pointer Events on Canvas */
+      canvas.addEventListener('pointerdown', (e) => {
+        const pt = getCanvasPt(e);
+        state.pointer.down = true;
+        state.pointer.inside = true;
+        state.pointer.px = pt.x; state.pointer.py = pt.y;
+
+        if (hitTestDrink(pt)) {
+          cycleDrink();
+          return;
+        }
+
+        if (state.mode === 'drizzle') {
+          canvas.setPointerCapture(e.pointerId);
+          state.activeStroke = { sauceKey: state.sauce, points: [{ x: pt.x, y: pt.y, w: 6.4 }] };
+          foley('squeeze');
+        } else if (state.mode === 'fill') {
+          const idx = hitTestBall(pt);
+          if (idx >= 0) {
+            balls[idx].filling = state.filling;
+            balls[idx].squash = 0.86;
+            const unique = new Set(balls.map((b) => b.filling));
+            state.mixedFillings = unique.size > 1;
+            foley('clack');
+            updateUI();
+          }
+        } else if (state.mode === 'inspect') {
+          const idx = hitTestBall(pt);
+          if (idx >= 0) {
+            state.inspectedIndex = state.inspectedIndex === idx ? -1 : idx;
+            state.inspectSpring.vy = 5;
+            foley('clack');
+          } else if (state.inspectedIndex >= 0) {
+            state.inspectedIndex = -1;
+            foley('clack');
+          }
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const pt = getCanvasPt(e);
+        state.pointer.vx = pt.x - state.pointer.px;
+        state.pointer.vy = pt.y - state.pointer.py;
+        state.pointer.px = pt.x; state.pointer.py = pt.y;
+        state.pointer.x = clamp(pt.x / W, 0, 1);
+        state.pointer.y = clamp(pt.y / H, 0, 1);
+        state.pointer.inside = true;
+
+        if (state.mode === 'drizzle' && state.activeStroke) {
+          const speed = Math.hypot(state.pointer.vx, state.pointer.vy);
+          const w = clamp(8.6 - speed * 0.22, 3.2, 8.6);
+          state.activeStroke.points.push({ x: pt.x, y: pt.y, w });
+          if (speed > 10 && Math.random() < 0.35) {
+            const s = SAUCES[state.sauce];
+            state.splats.push({
+              x: pt.x + (Math.random() - 0.5) * 14,
+              y: pt.y + (Math.random() - 0.5) * 14,
+              r: 1.5 + Math.random() * 2.2,
+              color: s.ribbon
+            });
+          }
+        }
+      });
+
+      const endStroke = () => {
+        state.pointer.down = false;
+        if (state.activeStroke) {
+          if (state.activeStroke.points.length > 1) state.handStrokes.push(state.activeStroke);
+          state.activeStroke = null;
+          updateUI();
+        }
+      };
+      canvas.addEventListener('pointerup', endStroke);
+      canvas.addEventListener('pointercancel', endStroke);
+      canvas.addEventListener('pointerleave', () => { state.pointer.inside = false; endStroke(); });
+
+      /* ======================================================================
+         6. LIVE UI, FLAVOR METERS, RADAR, SMART PAIRING & ORDER CARD EXPORT
+         ====================================================================== */
+      function updateUI() {
+        const box = BOX_META[state.size] || BOX_META[8];
+        const f = FILLINGS[state.filling];
+        const s1 = SAUCES[state.sauce];
+        const s2 = SAUCES[state.sauce2];
+
+        document.getElementById('hud-box').textContent = box.label;
+        document.getElementById('hud-filling').textContent = state.mixedFillings
+          ? '✨ Custom Mixed Fillings'
+          : `${f.short} ${f.name}`;
+
+        // Flavor computation
+        const extraHeat = state.counts.chili > 0 ? 18 : 0;
+        const extraFresh = (state.counts.onion > 0 ? 8 : 0) + (state.counts.ginger > 0 ? 6 : 0);
+        const sUmami = state.splitSauce ? (s1.umami + s2.umami) / 2 : s1.umami;
+        const sRich  = state.splitSauce ? (s1.rich + s2.rich) / 2 : s1.rich;
+        const sHeat  = state.splitSauce ? Math.max(s1.heat, s2.heat) : s1.heat;
+        const sFresh = state.splitSauce ? (s1.fresh + s2.fresh) / 2 : s1.fresh;
+
+        const umami = Math.round(clamp(f.umami + sUmami * 0.4 + (state.counts.bonito > 0 ? 6 : 0), 25, 100));
+        const rich  = Math.round(clamp(f.rich + sRich * 0.55, 25, 100));
+        const heat  = Math.round(clamp(f.heat + sHeat + extraHeat, 5, 100));
+        const fresh = Math.round(clamp(f.fresh + sFresh * 0.5 + extraFresh, 25, 100));
+
+        document.getElementById('val-umami').textContent = `${umami}%`;
+        document.getElementById('bar-umami').style.width = `${umami}%`;
+        document.getElementById('val-creamy').textContent = `${rich}%`;
+        document.getElementById('bar-creamy').style.width = `${rich}%`;
+        document.getElementById('val-heat').textContent = `${heat}%`;
+        document.getElementById('bar-heat').style.width = `${heat}%`;
+        document.getElementById('val-fresh').textContent = `${fresh}%`;
+        document.getElementById('bar-fresh').style.width = `${fresh}%`;
+
+        // Polar radar polygon points
+        const rMax = 48;
+        const pTop = 65 - (umami / 100) * rMax;
+        const pRight = 65 + (rich / 100) * rMax;
+        const pBot = 65 + (heat / 100) * rMax;
+        const pLeft = 65 - (fresh / 100) * rMax;
+        document.getElementById('radar-poly').setAttribute('points', `65,${pTop.toFixed(1)} ${pRight.toFixed(1)},65 65,${pBot.toFixed(1)} ${pLeft.toFixed(1)},65`);
+
+        // Smart drink pairing (unless user manually cycled the cup)
+        if (!state.drinkLocked) {
+          let suggested = 'ube';
+          if (heat >= 48) suggested = 'matcha';
+          else if (state.filling === 'chizuyaki' || state.sauce === 'cheese' || state.sauce === 'garlic') suggested = 'peach';
+          else if (state.filling === 'veggieyaki') suggested = 'honeydew';
+          if (suggested !== state.currentDrinkKey) {
+            state.prevDrinkKey = state.currentDrinkKey;
+            state.currentDrinkKey = suggested;
+            state.drinkFade = 0;
+          }
+        }
+        const dr = DRINKS[state.currentDrinkKey];
+        document.getElementById('pair-name').textContent = dr.name;
+        document.getElementById('pair-desc').textContent = dr.desc;
+        document.getElementById('pair-price').textContent = dr.priceLabel;
+
+        // Topping count chips
+        Object.entries(state.counts).forEach(([k, v]) => {
+          const el = document.getElementById(`cnt-${k}`);
+          if (el) el.textContent = String(v);
+        });
+
+        // Dietary & Price badges + Order summary line
+        const isVeg = !state.mixedFillings && state.filling === 'veggieyaki' && state.counts.bonito === 0;
+        document.getElementById('ticket-diet').textContent = isVeg
+          ? '100% Vegetarian (No Bonito)'
+          : (state.mixedFillings ? 'Custom Mixed Box' : f.diet);
+        document.getElementById('ticket-price').textContent = box.priceTag;
+        document.getElementById('ticket-price-note').textContent = box.note;
+
+        const sauceText = state.splitSauce
+          ? `Half ${s1.name} / Half ${s2.name}`
+          : s1.name;
+        const activeTops = Object.entries(state.counts).filter(([, c]) => c > 0).map(([k]) => ({
+          bonito: 'Bonito', onion: 'Green Onion', seaweed: 'Aonori', ginger: 'Pickled Ginger', chili: 'Chili Threads', sesame: 'Sesame'
+        }[k]));
+        const topText = activeTops.length ? activeTops.join(', ') : 'No toppings';
+        const fillText = state.mixedFillings
+          ? 'Mixed Fillings (' + [...new Set(balls.map((b) => FILLINGS[b.filling].name))].join(' + ') + ')'
+          : f.name;
+        document.getElementById('ticket-line').textContent =
+          `${state.size} pcs ${fillText} · ${sauceText} · ${topText} + ${dr.name}`;
+
+        const showUndo = state.handStrokes.length > 0;
+        document.getElementById('btn-undo-stroke').style.display = showUndo ? 'inline-flex' : 'none';
+        document.getElementById('btn-clear-strokes').style.display = showUndo ? 'inline-flex' : 'none';
+      }
+
+      function setMode(m) {
+        state.mode = m;
+        document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === m)));
+        viewport.classList.toggle('mode-drizzle', m === 'drizzle');
+        viewport.classList.toggle('mode-fill', m === 'fill');
+        viewport.classList.toggle('mode-inspect', m === 'inspect');
+
+        if (m !== 'inspect') state.inspectedIndex = -1;
+        else if (state.inspectedIndex < 0 && balls.length) {
+          state.inspectedIndex = Math.floor(balls.length / 2);
+          state.inspectSpring.vy = 5;
+        }
+
+        const hint = document.getElementById('stage-hint');
+        const fNote = document.getElementById('filling-mode-note');
+        const sNote = document.getElementById('sauce-mode-note');
+        if (m === 'auto') {
+          hint.innerHTML = '<strong>Auto-Chef:</strong> Move cursor to tilt lighting, waft dancing bonito, or tap the Cloud Drink cup!';
+          fNote.textContent = 'Applies to Whole Box'; sNote.textContent = '3D Dome-Drape Nozzle';
+        } else if (m === 'drizzle') {
+          hint.innerHTML = '<strong>Squeeze Bottle:</strong> Drag slowly for thick ribbons or flick fast for fine trails over the domes!';
+          fNote.textContent = 'Applies to Whole Box'; sNote.textContent = 'Active Squeeze Bottle Color';
+        } else if (m === 'fill') {
+          hint.innerHTML = '<strong>Mix Fillings:</strong> Pick a filling on the right, then tap individual balls in the boat!';
+          fNote.textContent = 'Paint Brush Active!'; sNote.textContent = '3D Dome-Drape Nozzle';
+        } else {
+          hint.innerHTML = '<strong>Pick &amp; Bite:</strong> Click any ball to lift with chopsticks &amp; stretch molten cheese!';
+          fNote.textContent = 'Applies to Whole Box'; sNote.textContent = '3D Dome-Drape Nozzle';
+        }
+        foley('clack');
+        updateUI();
+      }
+
+      function applyPreset(key) {
+        state.handStrokes = []; state.splats = []; state.inspectedIndex = -1;
+        state.drinkLocked = false; state.mixedFillings = false;
+        if (key === 'osaka') {
+          state.size = 8; state.filling = 'original'; state.sauce = 'classic'; state.splitSauce = false;
+          computeBalls(false); seedDefaultToppings();
+        } else if (key === 'cheese') {
+          state.size = 8; state.filling = 'chizuyaki'; state.sauce = 'garlic'; state.splitSauce = true; state.sauce2 = 'cheese';
+          computeBalls(false);
+          state.particles = []; state.bonitos = [];
+          state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 };
+          spawnTopping('onion', 15); spawnTopping('seaweed', 20); spawnTopping('sesame', 22);
+          state.particles.forEach((p) => { p.settled = true; });
+        } else if (key === 'split') {
+          state.size = 8; state.filling = 'loaded'; state.sauce = 'spicy'; state.splitSauce = true; state.sauce2 = 'wasabi';
+          computeBalls(false); seedDefaultToppings(); spawnTopping('chili', 16);
+          state.particles.forEach((p) => { p.settled = true; });
+        } else if (key === 'garden') {
+          state.size = 6; state.filling = 'veggieyaki'; state.sauce = 'wasabi'; state.splitSauce = false;
+          computeBalls(false);
+          state.particles = []; state.bonitos = [];
+          state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 };
+          spawnTopping('onion', 16); spawnTopping('seaweed', 24); spawnTopping('ginger', 12); spawnTopping('sesame', 20);
+          state.particles.forEach((p) => { p.settled = true; });
+        } else if (key === 'party') {
+          state.size = 32; state.sauce = 'classic'; state.splitSauce = true; state.sauce2 = 'spicy';
+          computeBalls(false);
+          const cycle = ['original', 'chizuyaki', 'kaniyaki', 'veggieyaki'];
+          balls.forEach((b, i) => { b.filling = cycle[i % 4]; });
+          state.mixedFillings = true;
+          seedDefaultToppings();
+        }
+        syncControlButtons();
+        state.autoProgress = 0.01;
+        foley('squeeze');
+        updateUI();
+        showToast('Loaded Chef Signature Combo!');
+      }
+
+      function syncControlButtons() {
+        document.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.getAttribute('data-size')) === state.size)));
+        document.querySelectorAll('[data-filling]').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-filling') === state.filling)));
+        document.querySelectorAll('[data-sauce]').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-sauce') === state.sauce)));
+        document.querySelectorAll('[data-sauce2]').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-sauce2') === state.sauce2)));
+        const sb = document.getElementById('btn-split');
+        sb.setAttribute('aria-pressed', String(state.splitSauce));
+        sb.textContent = state.splitSauce ? 'On (Half & Half)' : 'Off';
+        document.getElementById('split-sauce-row').style.display = state.splitSauce ? 'flex' : 'none';
+      }
+
+      /* High-Res PNG Export Stamped with Official Hachi Logo */
+      function exportOrderCard() {
+        const exp = document.createElement('canvas');
+        exp.width = 960; exp.height = 1120;
+        const ectx = exp.getContext('2d');
+
+        ectx.fillStyle = '#FFF9F2';
+        ectx.fillRect(0, 0, 960, 1120);
+
+        // Espresso header band with official transparent logo
+        ectx.fillStyle = '#2E1B16';
+        ectx.fillRect(0, 0, 960, 168);
+
+        if (logoImg.complete && logoImg.naturalWidth > 0) {
+          ectx.drawImage(logoImg, 44, 26, 116, 116);
+        }
+
+        ectx.fillStyle = '#F58CA2';
+        ectx.font = '800 16px -apple-system, sans-serif';
+        ectx.fillText('HACHI TAKOYAKI · EDMONTON, ALBERTA', 178, 66);
+        ectx.fillStyle = '#FCF4EC';
+        ectx.font = '800 36px ui-rounded, -apple-system, sans-serif';
+        ectx.fillText('My Custom Order Card', 178, 114);
+
+        // Live rendered boat canvas snapshot
+        ectx.save();
+        ectx.beginPath(); ectx.roundRect(48, 200, 864, 542, 28); ectx.clip();
+        ectx.drawImage(canvas, 0, 0, canvas.width, canvas.height, 48, 200, 864, 542);
+        ectx.restore();
+
+        // Order title + Price tag
+        const box = BOX_META[state.size] || BOX_META[8];
+        ectx.fillStyle = '#2F1914';
+        ectx.font = '800 28px ui-rounded, -apple-system, sans-serif';
+        ectx.fillText(`${state.size}-Piece ${state.mixedFillings ? 'Custom Mixed Box' : FILLINGS[state.filling].name}`, 52, 800);
+
+        ectx.fillStyle = '#F2B84B';
+        ectx.beginPath(); ectx.roundRect(740, 770, 168, 40, 20); ectx.fill();
+        ectx.fillStyle = '#24130E';
+        ectx.font = '800 18px -apple-system, sans-serif';
+        ectx.textAlign = 'center';
+        ectx.fillText(box.priceTag, 824, 796);
+        ectx.textAlign = 'left';
+
+        ectx.fillStyle = '#6A4C44';
+        ectx.font = '600 19px -apple-system, sans-serif';
+        ectx.fillText(document.getElementById('ticket-line').textContent.slice(0, 78), 52, 842);
+
+        // Paired Drink pill box
+        ectx.fillStyle = '#FCE8EC';
+        ectx.beginPath(); ectx.roundRect(52, 878, 856, 92, 22); ectx.fill();
+        ectx.fillStyle = '#E14666';
+        ectx.font = '800 15px -apple-system, sans-serif';
+        ectx.fillText('PAIRED HACHI DRINK', 80, 914);
+        ectx.fillStyle = '#2F1914';
+        ectx.font = '800 25px ui-rounded, -apple-system, sans-serif';
+        ectx.fillText(`${DRINKS[state.currentDrinkKey].name}  ·  hachitakoyaki.ca`, 80, 950);
+
+        ectx.fillStyle = '#876C65';
+        ectx.font = '600 18px -apple-system, sans-serif';
+        ectx.fillText('Show this card at the Hachi Takoyaki truck window · @hachitakoyaki_yeg · 587-990-1391', 52, 1034);
+
+        const a = document.createElement('a');
+        a.download = `hachi-takoyaki-v4-${state.size}pcs.png`;
+        a.href = exp.toDataURL('image/png');
+        a.click();
+        foley('clack');
+        showToast('Saved your official Hachi V4 Order Card PNG!');
+      }
+
+      /* Wire UI Listeners */
+      document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.getAttribute('data-mode'))));
+      document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => applyPreset(b.getAttribute('data-preset'))));
+
+      document.querySelectorAll('[data-size]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.size = Number(b.getAttribute('data-size'));
+          state.inspectedIndex = -1; state.handStrokes = []; state.splats = [];
+          computeBalls(false); seedDefaultToppings(); state.autoProgress = 0.01;
+          syncControlButtons(); foley('clack'); updateUI();
+        });
+      });
+
+      document.querySelectorAll('[data-filling]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.filling = b.getAttribute('data-filling');
+          state.drinkLocked = false;
+          if (state.mode !== 'fill') {
+            balls.forEach((ball) => { ball.filling = state.filling; });
+            state.mixedFillings = false;
+          }
+          syncControlButtons(); foley('clack'); updateUI();
+        });
+      });
+
+      document.querySelectorAll('[data-sauce]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.sauce = b.getAttribute('data-sauce');
+          state.drinkLocked = false;
+          if (state.mode !== 'drizzle') state.autoProgress = 0.01;
+          syncControlButtons(); foley('squeeze'); updateUI();
+        });
+      });
+
+      document.querySelectorAll('[data-sauce2]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.sauce2 = b.getAttribute('data-sauce2');
+          state.autoProgress = 0.01;
+          syncControlButtons(); foley('squeeze'); updateUI();
+        });
+      });
+
+      document.getElementById('btn-split').addEventListener('click', () => {
+        state.splitSauce = !state.splitSauce;
+        state.autoProgress = 0.01;
+        syncControlButtons(); foley('squeeze'); updateUI();
+      });
+
+      document.getElementById('btn-xray').addEventListener('click', (e) => {
+        state.xrayAll = !state.xrayAll;
+        e.currentTarget.setAttribute('aria-pressed', String(state.xrayAll));
+        e.currentTarget.textContent = state.xrayAll ? '🔍 X-Ray Peek: ON' : '🔍 X-Ray Peek Inside';
+        foley('clack');
+      });
+
+      document.querySelectorAll('[data-drop]').forEach((b) => {
+        b.addEventListener('click', () => spawnTopping(b.getAttribute('data-drop')));
+      });
+
+      document.getElementById('btn-scene').addEventListener('click', (e) => {
+        state.scene = state.scene === 'day' ? 'night' : 'day';
+        const isNight = state.scene === 'night';
+        document.body.classList.toggle('theme-night', isNight);
+        e.currentTarget.setAttribute('aria-pressed', String(isNight));
+        e.currentTarget.textContent = isNight ? '🏮 Osaka Night' : '☀️ Sunlit V2';
+        foley('clack');
+      });
+
+      document.getElementById('btn-show-drink').addEventListener('click', (e) => {
+        state.showDrink = !state.showDrink;
+        e.currentTarget.setAttribute('aria-pressed', String(state.showDrink));
+        e.currentTarget.textContent = state.showDrink ? '🥤 Cup On Table' : '🥤 Show Drink Cup';
+        computeBalls(true); foley('clack');
+      });
+
+      document.getElementById('btn-cook').addEventListener('click', () => {
+        triggerCookSequence(); showToast('Fresh batch sizzling off the cast-iron griddle!');
+      });
+      document.getElementById('btn-clear-toppings').addEventListener('click', () => {
+        state.particles = []; state.bonitos = [];
+        state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 };
+        foley('clack'); updateUI();
+      });
+      document.getElementById('btn-undo-stroke').addEventListener('click', () => { state.handStrokes.pop(); foley('clack'); updateUI(); });
+      document.getElementById('btn-clear-strokes').addEventListener('click', () => { state.handStrokes = []; state.splats = []; foley('clack'); updateUI(); });
+      document.getElementById('btn-replay-auto').addEventListener('click', () => { state.autoProgress = 0.01; foley('squeeze'); });
+
+      document.getElementById('btn-audio').addEventListener('click', (e) => {
+        audioEnabled = !audioEnabled;
+        e.currentTarget.setAttribute('aria-pressed', String(audioEnabled));
+        e.currentTarget.textContent = audioEnabled ? '🔊 Foley FX: On' : '🔇 Foley FX: Off';
+        if (audioEnabled) { ensureAudio(); setSizzleLevel(0.012); foley('clack'); }
+        else setSizzleLevel(0);
+      });
+
+      document.getElementById('btn-surprise').addEventListener('click', () => {
+        const presets = ['osaka', 'cheese', 'split', 'garden', 'party'];
+        applyPreset(presets[Math.floor(Math.random() * presets.length)]);
+      });
+      document.getElementById('btn-copy').addEventListener('click', () => {
+        const text = document.getElementById('ticket-line').textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        showToast('Copied custom Hachi order to clipboard!');
+      });
+      document.getElementById('btn-share').addEventListener('click', () => {
+        if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+        showToast('Shareable V4 box link copied!');
+      });
+      document.getElementById('btn-download').addEventListener('click', exportOrderCard);
+      document.getElementById('btn-download-top').addEventListener('click', exportOrderCard);
+
+      /* Boot Studio V4 */
+      resizeCanvas(false);
+      initSteam();
+      seedDefaultToppings();
+      state.autoProgress = 0.01;
+      syncControlButtons();
+      updateUI();
+      window.addEventListener('resize', () => resizeCanvas(true));
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>

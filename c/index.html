@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hachi Takoyaki Edmonton — New Prototype C: Sunlit Yatai Flagship</title>
+  <meta name="description" content="Edmonton's Japanese street-food truck crafting crispy Osaka-style takoyaki, sizzling Quesabirria tacos, velvety ube & matcha cloud drinks, plus Specialty & Catering menus.">
+  <link rel="canonical" href="https://www.hachitakoyaki.ca/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hachi Takoyaki Edmonton">
+  <meta property="og:title" content="Hachi Takoyaki Edmonton — Takoyaki, Quesabirria & Cloud Drinks">
+  <meta property="og:description" content="Crispy Osaka takoyaki, sizzling Quesabirria tacos & velvety cloud drinks served fresh across Edmonton, plus full-service food truck catering & specialty menus.">
+  <meta property="og:url" content="https://www.hachitakoyaki.ca/">
+  <meta property="og:image" content="https://www.hachitakoyaki.ca/assets/images/photos-vibrant/hero-takoyaki.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Hachi Takoyaki",
+    "alternateName": "Hachi Takoyaki Edmonton",
+    "url": "https://www.hachitakoyaki.ca/",
+    "image": "https://www.hachitakoyaki.ca/assets/images/photos-vibrant/hero-takoyaki.jpg",
+    "telephone": "+1-587-990-1391",
+    "email": "talkabouttakoyaki.ltd@gmail.com",
+    "servesCuisine": ["Japanese", "Takoyaki", "Quesabirria", "Street Food", "Bubble Tea"],
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Edmonton",
+      "addressRegion": "AB",
+      "addressCountry": "CA"
+    },
+    "sameAs": [
+      "https://www.instagram.com/hachitakoyaki_yeg/",
+      "https://www.tiktok.com/@HachiTakoyaki",
+      "https://www.facebook.com/talk.about.takoyaki/",
+      "https://streetfoodapp.com/edmonton/hachi-takoyaki"
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../modules/atelier-v3.css">
+  <link rel="stylesheet" href="../modules/widgets.css">
+  <style>
+    :root {
+      /* Research-Backed Color Psychology Palette for Hachi (Appetite + Sunlit Legibility + Kawaii Drink Pops) */
+      --bg-ivory: #FFFBF5;
+      --bg-sand: #F7EDE0;
+      --bg-char: #24140F;
+      --ink: #24140F;
+      --ink-sec: #64473D;
+      --vermilion: #D93848;
+      --vermilion-dark: #B92736;
+      --birria: #C84B24;
+      --gold: #E69A28;
+      --sakura: #FCE6EC;
+      --ube: #EFE7FA;
+      --matcha: #E4F2DA;
+      --font-display: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Shared widget theme tokens */
+      --hw-surface: #FFFFFF;
+      --hw-surface-alt: #F7EDE0;
+      --hw-ink: #24140F;
+      --hw-muted: #64473D;
+      --hw-accent: #D93848;
+      --hw-accent-soft: #FCE6EC;
+      --hw-accent-ink: #FFFFFF;
+      --hw-border: rgba(36, 20, 15, 0.13);
+      --hw-radius: 22px;
+      --hw-shadow: 0 12px 32px rgba(36, 20, 15, 0.08);
+      --hw-pill-bg: #FFFFFF;
+      --hw-pill-active-bg: #24140F;
+      --hw-pill-active-ink: #FFFBF5;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg-ivory); }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg-ivory);
+      line-height: 1.58;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; line-height: 1.1; letter-spacing: -0.02em; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Prototype Switcher Bar */
+    .proto-bar {
+      background: #24140F;
+      color: #F7EDE0;
+      font-size: 0.77rem;
+      padding: 7px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .proto-bar strong { color: #FFD166; }
+    .proto-bar a { color: #F9B4C0; font-weight: 700; text-decoration: none; }
+
+    /* Sticky Header (High-Contrast Outdoor Legibility) */
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 251, 245, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(36, 20, 15, 0.1);
+    }
+    .header-inner { min-height: 70px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; flex-shrink: 0; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 3px 8px rgba(217, 56, 72, 0.22)); }
+    .brand-name { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.16rem; white-space: nowrap; }
+    .brand-sub { display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--birria); white-space: nowrap; }
+
+    .nav { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px; }
+    .nav a {
+      padding: 7px 11px; border-radius: 999px; text-decoration: none;
+      font-size: 0.85rem; font-weight: 700; color: var(--ink-sec); white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav a:hover { background: var(--bg-sand); color: var(--ink); }
+    .nav a.nav-hot { background: var(--sakura); color: var(--vermilion); font-weight: 800; }
+
+    .header-acts { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn-c {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 19px; border-radius: 999px;
+      font-family: var(--font-display); font-weight: 800; font-size: 0.9rem;
+      text-decoration: none; border: 1.5px solid transparent; white-space: nowrap;
+      cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-c:hover { transform: translateY(-2px); }
+    .btn-c--sm { padding: 8px 15px; font-size: 0.82rem; }
+    .btn-c--primary { background: var(--vermilion); color: #FFF; box-shadow: 0 8px 22px rgba(217, 56, 72, 0.28); }
+    .btn-c--primary:hover { background: var(--vermilion-dark); }
+    .btn-c--birria { background: var(--birria); color: #FFF; box-shadow: 0 8px 20px rgba(200, 75, 36, 0.25); }
+    .btn-c--outline { background: #FFF; color: var(--ink); border-color: rgba(36, 20, 15, 0.2); }
+    .btn-c--outline:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+    /* ======================================================================
+       APPETITE-FIRST 3-STAR HERO + 3-DOOR CONVERSION BAR
+       ====================================================================== */
+    .hero-c {
+      padding: 40px 0 54px;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(230, 154, 40, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 82%, rgba(217, 56, 72, 0.10), transparent 42%),
+        var(--bg-ivory);
+    }
+    .hero-c-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 13px; border-radius: 999px;
+      background: #FFF; border: 1px solid rgba(200, 75, 36, 0.26);
+      color: var(--birria); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero-c h1 { font-size: clamp(2.2rem, 4.1vw, 3.35rem); font-weight: 800; margin-bottom: 14px; }
+    .hero-c h1 em { font-style: normal; color: var(--vermilion); }
+    .hero-c-lead { font-size: 1.03rem; color: var(--ink-sec); margin: 0 0 22px; max-width: 50ch; }
+
+    /* 3-Door Instant Food-Truck Action Strip */
+    .three-doors {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .door-card {
+      text-decoration: none;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(36, 20, 15, 0.14);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex; flex-direction: column; gap: 3px;
+      box-shadow: 0 6px 18px rgba(36, 20, 15, 0.06);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .door-card:hover { transform: translateY(-2px); border-color: var(--vermilion); box-shadow: 0 12px 26px rgba(217, 56, 72, 0.14); }
+    .door-card--hot { background: var(--vermilion); color: #FFF; border-color: var(--vermilion); }
+    .door-card--hot small { color: rgba(255, 255, 255, 0.88) !important; }
+    .door-card span { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.85; }
+    .door-card strong { font-family: var(--font-display); font-size: 0.91rem; white-space: nowrap; }
+    .door-card small { font-size: 0.74rem; color: var(--ink-sec); line-height: 1.32; }
+
+    .hero-trust {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+      font-size: 0.82rem; font-weight: 700; color: var(--ink-sec);
+    }
+    .hero-trust strong { color: var(--ink); }
+    .hero-trust-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #FFF; border: 1px solid rgba(36, 20, 15, 0.12);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.78rem;
+    }
+
+    /* 3-Star Vibrant Photo Collage */
+    .trio-collage {
+      display: grid;
+      grid-template-columns: 1.24fr 0.86fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      height: 440px;
+    }
+    .col-shot {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 18px 44px rgba(36, 20, 15, 0.14);
+    }
+    .col-shot--main { grid-row: span 2; }
+    .col-shot img { width: 100%; height: 100%; object-fit: cover; }
+    .col-badge {
+      position: absolute; bottom: 11px; left: 11px;
+      background: rgba(36, 20, 15, 0.86);
+      backdrop-filter: blur(6px);
+      color: #FFFBF5;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800;
+    }
+    .col-badge--gold { background: rgba(230, 154, 40, 0.95); color: #24140F; }
+    .col-badge--ube { background: rgba(114, 66, 168, 0.92); color: #FFF; }
+
+    /* Press & Trust Ribbon */
+    .press-bar {
+      background: #FFFFFF;
+      border-top: 1px solid rgba(36, 20, 15, 0.08);
+      border-bottom: 1px solid rgba(36, 20, 15, 0.08);
+      padding: 15px 0;
+    }
+    .press-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 22px; }
+    .press-lbl { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--birria); }
+    .press-items { display: flex; flex-wrap: wrap; gap: 10px 26px; font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--ink-sec); }
+
+    /* Sections */
+    .section { padding: 72px 0; }
+    .section--sand { background: var(--bg-sand); }
+    .section--char {
+      background:
+        radial-gradient(circle at 16% 18%, rgba(230, 154, 40, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 80%, rgba(217, 56, 72, 0.16), transparent 44%),
+        var(--bg-char);
+      color: #FFFBF5;
+    }
+    .sec-head { max-width: 740px; margin-bottom: 30px; }
+    .eyebrow { display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--birria); margin-bottom: 6px; }
+    .section--char .eyebrow { color: #FFD166; }
+    .sec-title { font-size: clamp(1.85rem, 3.2vw, 2.55rem); font-weight: 800; margin-bottom: 8px; }
+    .sec-lead { margin: 0; font-size: 0.99rem; color: var(--ink-sec); }
+    .section--char .sec-lead { color: rgba(255, 251, 245, 0.82); }
+
+    /* ======================================================================
+       TWO-TIER MENU MODULE STYLES (Core Everyday vs. Specialty & Catering Vault)
+       ====================================================================== */
+    .tm-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .tm-tier-btn {
+      text-align: left;
+      padding: 18px 22px;
+      border-radius: 22px;
+      border: 2px solid rgba(36, 20, 15, 0.14);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: 4px;
+      transition: all 0.18s ease;
+    }
+    .tm-tier-btn:hover { border-color: var(--vermilion); }
+    .tm-tier-btn.is-active {
+      background: var(--bg-char);
+      color: #FFFBF5;
+      border-color: var(--bg-char);
+      box-shadow: 0 14px 34px rgba(36, 20, 15, 0.18);
+    }
+    .tm-tier-btn strong { font-family: var(--font-display); font-size: 1.2rem; }
+    .tm-tier-btn small { font-size: 0.84rem; opacity: 0.78; }
+    .tm-tier-badge {
+      align-self: flex-start;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--sakura); color: var(--vermilion);
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+    .tm-tier-badge--gold { background: #FFF0CC; color: #9C530A; }
+    .tm-tier-btn.is-active .tm-tier-badge { background: var(--vermilion); color: #FFF; }
+    .tm-tier-btn.is-active .tm-tier-badge--gold { background: var(--gold); color: #24140F; }
+
+    .tm-subbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px 16px; margin-bottom: 26px;
+    }
+    .tm-diets { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .tm-diet-lbl { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-sec); }
+    .tm-diet {
+      padding: 6px 13px; border-radius: 999px; border: 1.5px solid rgba(36, 20, 15, 0.16);
+      background: #FFF; color: var(--ink); font-size: 0.79rem; font-weight: 700; cursor: pointer;
+    }
+    .tm-diet.is-active { background: var(--vermilion); color: #FFF; border-color: var(--vermilion); }
+    .tm-uber-link { font-family: var(--font-display); font-weight: 800; font-size: 0.88rem; color: var(--vermilion); text-decoration: none; }
+
+    /* Birria Co-Star Spotlight */
+    .tm-birria-spotlight {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 26px; align-items: center;
+      background: linear-gradient(135deg, #2D150E 0%, #4A1C12 100%);
+      color: #FFFBF5;
+      border-radius: 28px; overflow: hidden;
+      margin-bottom: 34px;
+      box-shadow: 0 22px 54px rgba(36, 20, 15, 0.18);
+    }
+    .tm-birria-media { position: relative; height: 100%; min-height: 290px; }
+    .tm-birria-media img { width: 100%; height: 100%; object-fit: cover; }
+    .tm-birria-copy { padding: 28px 30px 28px 6px; display: flex; flex-direction: column; gap: 11px; }
+    .tm-kicker { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #FFD166; }
+    .tm-birria-copy h3 { font-size: 1.75rem; color: #FFF; }
+    .tm-birria-copy p { margin: 0; font-size: 0.95rem; color: rgba(255, 251, 245, 0.86); }
+    .tm-birria-highlights { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tm-birria-highlights span {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 209, 102, 0.3);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.77rem; font-weight: 700;
+    }
+    .tm-birria-acts { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 4px; }
+
+    .tm-group-head { margin-bottom: 16px; }
+    .tm-group-head h3 { font-size: 1.38rem; margin-bottom: 3px; }
+    .tm-group-head p { margin: 0; font-size: 0.88rem; color: var(--ink-sec); }
+
+    .tm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .tm-grid--2 { grid-template-columns: repeat(2, 1fr); }
+
+    .tm-card {
+      background: #FFFFFF; border: 1.5px solid rgba(36, 20, 15, 0.1);
+      border-radius: 22px; overflow: hidden;
+      box-shadow: 0 10px 28px rgba(36, 20, 15, 0.07);
+      display: flex; flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tm-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(36, 20, 15, 0.12); }
+    .tm-card--ube { background: linear-gradient(180deg, #FFFFFF 55%, var(--ube) 100%); border-color: rgba(134, 82, 184, 0.24); }
+    .tm-card--matcha { background: linear-gradient(180deg, #FFFFFF 55%, var(--matcha) 100%); border-color: rgba(78, 125, 56, 0.24); }
+
+    .tm-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-sand); }
+    .tm-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .tm-card:hover .tm-media img { transform: scale(1.05); }
+    .tm-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--ink-sec); padding: 18px; text-align: center; }
+
+    .tm-pill {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(36, 20, 15, 0.84); color: #FFFBF5;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.71rem; font-weight: 700;
+    }
+    .tm-pill--vault { background: #E69A28; color: #24140F; font-weight: 800; }
+
+    .tm-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .tm-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .tm-top h4 { font-size: 1.08rem; }
+    .tm-meta { font-size: 0.72rem; font-weight: 800; color: var(--birria); white-space: nowrap; }
+    .tm-body p { margin: 0; font-size: 0.87rem; color: var(--ink-sec); line-height: 1.5; }
+    .tm-foot { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .tm-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tm-tag { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg-sand); color: var(--ink); }
+    .tm-cta-link {
+      border: 0; background: transparent; color: var(--vermilion);
+      font-family: var(--font-display); font-weight: 800; font-size: 0.82rem;
+      text-decoration: none; cursor: pointer; padding: 3px 0;
+    }
+    .tm-cta-link:hover { text-decoration: underline; }
+
+    .tm-sauces {
+      margin-top: 16px; padding: 13px 16px; border-radius: 16px;
+      background: var(--bg-sand); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+      font-size: 0.82rem;
+    }
+    .tm-sauce-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #FFF; padding: 4px 11px; border-radius: 999px;
+      border: 1px solid rgba(36, 20, 15, 0.12); font-weight: 700; font-size: 0.78rem;
+    }
+    .tm-sauce-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.2); }
+
+    .tm-vault-banner {
+      background: linear-gradient(135deg, #FFF3D4 0%, #FCE6EC 100%);
+      border: 1.5px solid rgba(200, 75, 36, 0.25);
+      border-radius: 24px; padding: 24px 26px; margin-bottom: 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .tm-vault-banner .tm-kicker { color: var(--birria); }
+    .tm-vault-banner h3 { font-size: 1.38rem; margin: 4px 0 6px; }
+    .tm-vault-banner p { margin: 0; max-width: 66ch; font-size: 0.9rem; color: var(--ink-sec); }
+
+    .tm-empty { padding: 30px; text-align: center; background: var(--bg-sand); border-radius: 20px; color: var(--ink-sec); }
+
+    /* Story + Vibrant 4-Step Craft Strip */
+    .story-split { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 38px; align-items: center; }
+    .story-img { border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; border: 5px solid #FFF; box-shadow: 0 20px 48px rgba(36, 20, 15, 0.14); }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+    .story-copy p { margin: 0 0 13px; color: var(--ink-sec); font-size: 0.96rem; }
+    .craft-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .craft-card { background: #FFF; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 26px rgba(36, 20, 15, 0.08); }
+    .craft-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .craft-body { padding: 12px 14px 15px; }
+    .craft-step { display: inline-block; font-size: 0.68rem; font-weight: 800; color: var(--vermilion); text-transform: uppercase; letter-spacing: 0.06em; }
+    .craft-body strong { display: block; font-family: var(--font-display); font-size: 0.95rem; margin: 2px 0; }
+    .craft-body p { margin: 0; font-size: 0.82rem; color: var(--ink-sec); }
+
+    /* Footer */
+    .site-footer {
+      background: #1B0F0B; color: rgba(255, 251, 245, 0.78);
+      padding: 44px 0 34px; font-size: 0.87rem;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,251,245,0.1); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+    .footer-links a { text-decoration: none; font-weight: 700; color: #FFFBF5; }
+    .footer-links a:hover { color: #FFD166; }
+
+    /* Mobile Sticky Bottom Quick-Action Bar (Research-Backed Food Truck UX) */
+    .mobile-dock {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+      background: rgba(36, 20, 15, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 209, 102, 0.28);
+      padding: 8px 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .mobile-dock a {
+      text-decoration: none; color: #FFFBF5; text-align: center;
+      padding: 7px 4px; border-radius: 12px;
+      font-size: 0.7rem; font-weight: 800; line-height: 1.25;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .mobile-dock a.dock-hot { background: var(--vermilion); color: #FFF; }
+
+    @media (max-width: 1060px) {
+      .nav { display: none; }
+    }
+    @media (max-width: 980px) {
+      .hero-c-grid, .tm-birria-spotlight, .story-split { grid-template-columns: 1fr; }
+      .tm-birria-copy { padding: 22px; }
+      .tm-grid, .tm-grid--2 { grid-template-columns: repeat(2, 1fr); }
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      .trio-collage { height: 340px; }
+    }
+    @media (max-width: 768px) {
+      .mobile-dock { display: grid; }
+      body { padding-bottom: 66px; }
+    }
+    @media (max-width: 600px) {
+      .three-doors, .tm-switcher, .tm-grid, .tm-grid--2, .craft-grid { grid-template-columns: 1fr; }
+      .trio-collage { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 140px; height: auto; }
+      .col-shot--main { grid-row: auto; grid-column: span 2; }
+      .header-acts .btn-c--outline { display: none; }
+      .brand img { width: 40px; height: 40px; }
+      .brand-name { font-size: 1rem; }
+      .brand-sub { display: none; }
+      .section { padding: 54px 0; }
+    }
+
+    /* Small Orders (Instagram DM + Phone) Modal */
+    .order-modal-backdrop {
+      position: fixed; inset: 0; z-index: 95;
+      background: rgba(36, 20, 15, 0.72); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .order-modal-backdrop.is-open { display: flex; }
+    .order-modal-box {
+      width: min(460px, 100%); max-height: 92vh; overflow-y: auto;
+      background: #FFFBF5; color: var(--ink);
+      border: 1.5px solid rgba(217, 56, 72, 0.28);
+      border-radius: 26px; padding: 22px; text-align: left;
+      box-shadow: 0 28px 66px rgba(36, 20, 15, 0.34);
+    }
+    .order-modal-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--sakura); color: var(--vermilion);
+      border: 1px solid rgba(217, 56, 72, 0.25);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      margin-top: 8px;
+    }
+    .order-ticket-preview {
+      margin: 14px 0;
+      background: var(--bg-sand); border: 1px solid rgba(36, 20, 15, 0.14);
+      border-radius: 16px; padding: 12px 14px;
+    }
+    .order-ticket-preview small {
+      display: block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--birria); margin-bottom: 4px;
+    }
+    .order-ticket-preview p {
+      margin: 0; font-size: 0.84rem; font-weight: 700; color: var(--ink); line-height: 1.45;
+    }
+    .order-modal-actions {
+      display: flex; flex-direction: column; gap: 9px; margin-top: 12px;
+    }
+    .order-modal-actions .btn-c {
+      width: 100%; white-space: normal; text-align: center;
+      line-height: 1.25; padding: 12px 14px; font-size: 0.88rem;
+    }
+    .order-modal-footer {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(36, 20, 15, 0.12);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--ink-sec);
+    }
+    .order-modal-footer a { color: var(--vermilion); font-weight: 800; text-decoration: none; }
+    .order-modal-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="proto-bar">
+    <span><strong>New Prototype C · Sunlit Yatai Flagship</strong> — Research-backed appetite palette, vibrant real photos &amp; Core Menu vs. Specialty Catering Vault</span>
+    <span style="display:inline-flex;gap:10px;flex-wrap:wrap;align-items:center;"><a href="../">Compare Both</a> · <a href="../b-v2/">Website B v2</a> · <strong style="color:#FFF;">Prototype C</strong></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img id="nav-logo-img" src="../assets/images/brand/hachi-logo-transparent.png" alt="Hachi Takoyaki official logo" width="48" height="48">
+        <span>
+          <span class="brand-name">Hachi Takoyaki</span>
+          <span class="brand-sub">Takoyaki · Birria · Cloud Drinks</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#menu">Core Menu</a>
+        <a href="#menu" id="nav-vault-link">Specialty &amp; Catering</a>
+        <a class="nav-hot" href="#atelier">✨ Takoyaki Atelier</a>
+        <a href="#story">Our Craft</a>
+        <a href="#catering">Book Truck</a>
+      </nav>
+      <div class="header-acts">
+        <a class="btn-c btn-c--outline btn-c--sm" href="https://streetfoodapp.com/edmonton/hachi-takoyaki" target="_blank" rel="noopener">📍 Find Truck</a>
+        <a class="btn-c btn-c--primary btn-c--sm" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener" data-order-direct="Small Order">Order Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- APPETITE-FIRST 3-STAR HERO + 3-DOOR CONVERSION BAR -->
+    <section class="hero-c">
+      <div class="container hero-c-grid">
+        <div>
+          <span class="hero-eyebrow">🔥 Edmonton's Osaka Takoyaki &amp; Birria Truck</span>
+          <h1>Crispy <em>Takoyaki</em>, Sizzling <em>Quesabirria</em> &amp; Dreamy Cloud Drinks</h1>
+          <p class="hero-c-lead">
+            Handcrafted hot to order from Chef Lineth Joy's Edmonton trailer—golden cast-iron takoyaki, melty consommé-dipped birria tacos, and velvety strawberry ube &amp; matcha cloud drinks.
+          </p>
+
+          <!-- Research-Backed 3-Door Food Truck Conversion Strip -->
+          <div class="three-doors" aria-label="Quick ways to enjoy Hachi Takoyaki">
+            <a class="door-card door-card--hot" href="https://streetfoodapp.com/edmonton/hachi-takoyaki" target="_blank" rel="noopener">
+              <span>Door 01</span>
+              <strong>📍 Find the Truck</strong>
+              <small>Live YEG schedule &amp; stops</small>
+            </a>
+            <a class="door-card" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener" data-order-direct="Small Order">
+              <span>Door 02</span>
+              <strong>📸 Order Direct</strong>
+              <small>Small orders via IG DM or phone</small>
+            </a>
+            <a class="door-card" href="#catering">
+              <span>Door 03</span>
+              <strong>🎉 Book Catering</strong>
+              <small>Truck + Specialty Vault menu</small>
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span class="hero-trust-pill"><strong>4.9 ★</strong> Rated in Edmonton</span>
+            <span class="hero-trust-pill"><strong>Seafood · Cheese · Veg</strong></span>
+            <a class="hero-trust-pill" href="#atelier" style="background:var(--sakura); border-color:rgba(217,56,72,0.3); color:var(--vermilion); text-decoration:none; font-weight:800;">✨ Build Your Box Live →</a>
+          </div>
+        </div>
+
+        <!-- 3-Star Vibrant Photo Collage -->
+        <div class="trio-collage" aria-label="Hachi Takoyaki three core signatures">
+          <div class="col-shot col-shot--main">
+            <img src="../assets/images/photos-vibrant/hero-takoyaki.jpg" alt="Vibrant golden Hachi Takoyaki drizzled live with creamy Japanese mayo" width="1200" height="900">
+            <span class="col-badge">🐙 Signature Takoyaki</span>
+          </div>
+          <div class="col-shot">
+            <img src="../assets/images/photos-vibrant/menu-quesabirria.jpg" alt="Crispy red-gold Hachi Quesabirria tacos loaded with braised beef and melted cheese" width="640" height="640">
+            <span class="col-badge col-badge--gold">🌮 Quesabirria Tacos</span>
+          </div>
+          <div class="col-shot">
+            <img src="../assets/images/photos-vibrant/cloud-drinks.jpg" alt="Vibrant purple ube, green matcha, and strawberry cloud drinks" width="960" height="720">
+            <span class="col-badge col-badge--ube">🧋 Cloud Drinks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Press Ribbon -->
+    <section class="press-bar" aria-label="Edmonton press and vendor trust">
+      <div class="container press-row">
+        <span class="press-lbl">Edmonton Favorite Since 2023</span>
+        <div class="press-items">
+          <span>• Daily Hive Edmonton</span>
+          <span>• Edify Magazine</span>
+          <span>• Street Food App YEG</span>
+          <span>• City of Edmonton Approved Vendor</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-TIER MENU: CORE EVERYDAY vs. SPECIALTY & CATERING VAULT -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Two-Tier Menu Architecture</span>
+          <h2 class="sec-title">Everyday Truck Stars &amp; Specialty Catering Vault</h2>
+          <p class="sec-lead">
+            Our daily truck window focuses on piping-hot <strong>Takoyaki, Quesabirria &amp; Cloud Drinks</strong> so every batch hits your hands crisp and fast. Looking for <strong>Hachi Rolls, Soba, Glaze, Tiramisu, or Refreshers</strong>? Switch to the Specialty Vault—featured at pop-ups and <strong>always available for Catering!</strong>
+          </p>
+        </div>
+        <div id="tiered-menu-mount"></div>
+      </div>
+    </section>
+
+    <!-- FOUNDER-FAVORITE V3 INTERACTIVE TAKOYAKI ATELIER -->
+    <section class="section section--char" id="atelier">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Interactive Kitchen Counter · Takoyaki Builder V3</span>
+          <h2 class="sec-title">Design Your Takoyaki Box Before You Order</h2>
+          <p class="sec-lead">
+            Squeeze custom sauce ribbons, mix fillings ball-by-ball, stretch molten cheese with chopsticks, and save an Order Card to show right at our window—or attach it directly to your Catering Quote.
+          </p>
+        </div>
+        <div id="atelier-mount"></div>
+      </div>
+    </section>
+
+    <!-- OUR STORY & VIBRANT 4-STEP GRIDDLE CRAFT -->
+    <section class="section section--sand" id="story">
+      <div class="container">
+        <div class="story-split">
+          <div class="story-img">
+            <img src="../assets/images/photos-vibrant/takoyaki-griddle-steam.jpg" alt="Steaming golden takoyaki sizzling on cast iron under a Japanese lantern" loading="lazy">
+          </div>
+          <div class="story-copy">
+            <span class="eyebrow">Chef Lineth Joy · Edmonton, AB</span>
+            <h2 class="sec-title">Osaka Street Craft Meets Bold Edmonton Cravings</h2>
+            <p>
+              Founded in 2023 by lead chef <strong>Lineth Joy</strong>, Hachi Takoyaki pairs the sizzling cast-iron craft of Osaka night markets with crowd-favorite crispy Quesabirria tacos and dreamy handmade Cloud Drinks.
+            </p>
+            <p>
+              Nothing is ever frozen or pre-cooked—every batch is poured onto oiled cast iron, generously filled, and hand-turned to order so you come hungry and leave happy.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+              <a class="btn-c btn-c--primary btn-c--sm" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">Follow @hachitakoyaki_yeg</a>
+              <a class="btn-c btn-c--outline btn-c--sm" href="tel:+15879901391">📞 587-990-1391</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card">
+            <img src="../assets/images/photos-vibrant/craft-1-batter.jpg" alt="Pouring fresh batter into cast iron" loading="lazy">
+            <div class="craft-body"><span class="craft-step">Step 01</span><strong>Savory House Batter</strong><p>Poured fresh onto hot cast iron for crisp golden edges.</p></div>
+          </article>
+          <article class="craft-card">
+            <img src="../assets/images/photos-vibrant/craft-2-toppings.jpg" alt="Sprinkling pickled ginger and green onions" loading="lazy">
+            <div class="craft-body"><span class="craft-step">Step 02</span><strong>Fillings &amp; Ginger</strong><p>Loaded with octopus, cheese, crab or veggies + beni-shoga.</p></div>
+          </article>
+          <article class="craft-card">
+            <img src="../assets/images/photos-vibrant/craft-3-flip.jpg" alt="Lifting crispy takoyaki with chopsticks" loading="lazy">
+            <div class="craft-body"><span class="craft-step">Step 03</span><strong>Hand-Turned Crisp</strong><p>Flipped on cast iron until caramelized and round.</p></div>
+          </article>
+          <article class="craft-card">
+            <img src="../assets/images/photos-vibrant/craft-4-cutaway.jpg" alt="Halved takoyaki cutaway" loading="lazy">
+            <div class="craft-body"><span class="craft-step">Step 04</span><strong>Crispy Shell, Creamy Core</strong><p>Finished with glaze, Japanese mayo &amp; smoky bonito.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATERING, SPECIALTY VAULT PRE-ORDERS & PARTY PACKS -->
+    <section class="section" id="catering">
+      <div class="container">
+        <div class="sec-head">
+          <span class="eyebrow">Private Events · Weddings · Corporate Lunches</span>
+          <h2 class="sec-title">Book the Truck + Unlock the Full Specialty Menu</h2>
+          <p class="sec-lead">
+            Hire our trailer onsite or order 32-piece Party Packs across Edmonton—and guarantee crowd favorites like <strong>Hachi Rolls, Hachi Soba, Hachi Glaze, Tiramisu &amp; Refreshers</strong> for your guests!
+          </p>
+        </div>
+        <div id="catering-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="../assets/images/brand/hachi-logo-transparent.png" alt="Hachi Takoyaki official logo" width="44" height="44" style="width:44px;height:44px;object-fit:contain;flex-shrink:0;">
+          <div>
+            <strong style="font-family:var(--font-display); font-size:1.12rem; color:#FFFBF5;">Hachi Takoyaki Edmonton</strong>
+            <div style="font-size:0.8rem; margin-top:3px;">Takoyaki · Quesabirria · Cloud Drinks · Event Catering · 587-990-1391</div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#menu">Core Menu</a>
+          <a href="#atelier">Takoyaki Atelier</a>
+          <a href="#catering">Catering</a>
+          <a href="https://streetfoodapp.com/edmonton/hachi-takoyaki" target="_blank" rel="noopener">Street Food App</a>
+          <a href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">Instagram</a>
+          <a href="tel:+15879901391">Call 587-990-1391</a>
+        </div>
+      </div>
+      <div style="margin-top:16px; font-size:0.78rem; opacity:0.7; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+        <span>© Hachi Takoyaki Edmonton · hachitakoyaki.ca</span>
+        <span>New Prototype C · Sunlit Yatai Flagship (Research-Backed Edition)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <nav class="mobile-dock" aria-label="Quick mobile actions">
+    <a href="https://streetfoodapp.com/edmonton/hachi-takoyaki" target="_blank" rel="noopener">📍<br>Find Truck</a>
+    <a href="#atelier">✨<br>Build Box</a>
+    <a class="dock-hot" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener" data-order-direct="Small Order">📸<br>Order Now</a>
+    <a href="#catering">🎉<br>Catering</a>
+  </nav>
+
+  <!-- Small Orders Direct Modal (Instagram DM + Phone / Text) -->
+  <div class="order-modal-backdrop" id="order-modal" aria-hidden="true">
+    <div class="order-modal-box" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <span class="eyebrow" style="margin-bottom:2px;">Small Orders · Instagram DM or Phone</span>
+      <h3 id="order-modal-title" style="font-size:1.36rem;">Order Fresh From Hachi</h3>
+      <div class="order-modal-pill" id="order-modal-item">Direct Small Orders &amp; Pickups</div>
+      <p style="font-size:0.86rem;color:var(--ink-sec);margin:10px 0 0;">
+        Message <strong>@hachitakoyaki_yeg</strong> on Instagram or call/text us directly for today's small orders &amp; pickups.
+      </p>
+
+      <div class="order-ticket-preview">
+        <small>Your Current Custom Box Summary</small>
+        <p id="order-box-summary">8-pc (Original Octopus) · Classic + Mayo</p>
+        <button class="btn-c btn-c--outline btn-c--sm" type="button" id="btn-copy-order-dm" style="margin-top:9px;width:100%;">📋 Copy Order for DM / Text</button>
+      </div>
+
+      <div class="order-modal-actions">
+        <a class="btn-c btn-c--primary" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">📸 Instagram DM @hachitakoyaki_yeg</a>
+        <a class="btn-c btn-c--birria" href="tel:+15879901391">📞 Call 587-990-1391</a>
+        <a class="btn-c btn-c--outline" href="sms:+15879901391">💬 Text 587-990-1391</a>
+      </div>
+
+      <div class="order-modal-footer">
+        <span>Planning a larger event or party trays? <a href="#catering" id="order-to-catering">Book Catering Instead →</a></span>
+        <button class="btn-c btn-c--outline btn-c--sm" type="button" id="btn-close-order">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../modules/hachi-data.js"></script>
+  <script src="../modules/atelier-v3.js"></script>
+  <script src="../modules/tiered-menu.js"></script>
+  <script src="../modules/catering-studio.js"></script>
+  <script>
+    (function () {
+      const catering = window.mountHachiCatering(document.getElementById('catering-mount'));
+      const atelier = window.mountHachiAtelier(document.getElementById('atelier-mount'), {
+        defaultScene: 'night',
+        surfaceTheme: 'dark',
+        quoteBtnLabel: '📋 Use in Event Quote',
+        onSendToQuote: (summary) => {
+          if (catering) catering.setCustomBoxNote(summary);
+          document.getElementById('catering').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+
+      /* Small Orders Modal (IG DM + Call / Text) */
+      const orderModal = document.getElementById('order-modal');
+      const orderItemEl = document.getElementById('order-modal-item');
+      const orderSummaryEl = document.getElementById('order-box-summary');
+      const copyDmBtn = document.getElementById('btn-copy-order-dm');
+      let currentOrderNote = '';
+
+      function openOrderModal(itemName) {
+        const ticket = atelier && typeof atelier.getTicketSummary === 'function' ? atelier.getTicketSummary() : '';
+        const cleanItem = itemName && itemName !== 'Small Order' ? itemName : '';
+        orderItemEl.textContent = cleanItem ? `Selected: ${cleanItem}` : 'Direct Small Orders & Pickups';
+        currentOrderNote = cleanItem ? `${cleanItem}${ticket ? ' · Custom Box: ' + ticket : ''}` : (ticket || 'Custom Hachi Takoyaki Order');
+        orderSummaryEl.textContent = currentOrderNote;
+        copyDmBtn.textContent = '📋 Copy Order for DM / Text';
+        orderModal.classList.add('is-open');
+        orderModal.setAttribute('aria-hidden', 'false');
+      }
+      function closeOrderModal() {
+        orderModal.classList.remove('is-open');
+        orderModal.setAttribute('aria-hidden', 'true');
+      }
+      document.querySelectorAll('[data-order-direct]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openOrderModal(el.getAttribute('data-order-direct'));
+        });
+      });
+      copyDmBtn.addEventListener('click', () => {
+        const msg = `Hi Hachi! I'd like to order: ${currentOrderNote}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+        copyDmBtn.textContent = '✓ Copied! Paste in IG DM or Text';
+        setTimeout(() => { copyDmBtn.textContent = '📋 Copy Order for DM / Text'; }, 2400);
+      });
+      document.getElementById('btn-close-order').addEventListener('click', closeOrderModal);
+      document.getElementById('order-to-catering').addEventListener('click', closeOrderModal);
+      orderModal.addEventListener('click', (e) => { if (e.target === orderModal) closeOrderModal(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOrderModal(); });
+
+      const menu = window.mountHachiTieredMenu(document.getElementById('tiered-menu-mount'), {
+        photoDir: 'photos-vibrant',
+        onTryInAtelier: (fillingKey) => {
+          if (atelier) atelier.loadFilling(fillingKey);
+          document.getElementById('atelier').scrollIntoView({ behavior: 'smooth' });
+        },
+        onAddToQuote: (itemName) => {
+          if (catering) catering.setCustomBoxNote(`Specialty/Featured Item: ${itemName}`);
+        },
+        onOrderDirect: (itemName) => openOrderModal(itemName)
+      });
+
+      const vaultNav = document.getElementById('nav-vault-link');
+      if (vaultNav && menu) {
+        vaultNav.addEventListener('click', () => menu.openVault());
+      }
+    })();
+  </script>
+</body>
+</html>
