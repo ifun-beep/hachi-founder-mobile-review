@@ -10,19 +10,22 @@
 window.HACHI_DATA = {
   brand: {
     name: 'Hachi Takoyaki',
-    tagline: 'Edmonton, Alberta · Est. 2023',
-    founder: 'Chef Lineth Joy',
+    tagline: "Edmonton's favorite since 2021",
+    founder: 'Chef Lineth',
     phone: '587-990-1391',
     phoneHref: 'tel:+15879901391',
     smsHref: 'sms:+15879901391',
     email: 'talkabouttakoyaki.ltd@gmail.com',
+    website: 'https://hachitakoyaki.ca',
+    websiteLabel: 'hachitakoyaki.ca',
     ubereats: 'https://www.ubereats.com/ca/store/hachi-takoyaki/hEP6Y_AJWXylIkCkH1Eb7w',
     streetfood: 'https://streetfoodapp.com/edmonton/hachi-takoyaki',
     instagram: 'https://www.instagram.com/hachitakoyaki_yeg/',
     instagramHandle: '@hachitakoyaki_yeg',
     tiktok: 'https://www.tiktok.com/@HachiTakoyaki',
+    tiktokHandle: '@HachiTakoyaki',
     facebook: 'https://www.facebook.com/talk.about.takoyaki/',
-    rating: '4.9 ★',
+    rating: '5.0 ★',
     press: [
       'Daily Hive Edmonton',
       'Edify Magazine',
@@ -52,10 +55,10 @@ window.HACHI_DATA = {
     },
     {
       step: '02',
-      title: 'Generous Fillings & Ginger',
-      desc: 'Loaded with octopus, crab, cheese, or veggies plus crisp scallion & red pickled ginger.',
+      title: 'Generous Fillings & Pickled Ginger',
+      desc: 'Loaded with octopus, crab, cheese, or veggies plus vibrant red pickled ginger inside every bite.',
       img: '/assets/images/photos-vibrant/craft-2-toppings.jpg',
-      alt: 'Sprinkling vibrant red pickled ginger and green onion over sizzling takoyaki batter'
+      alt: 'Sprinkling vibrant red pickled ginger over sizzling takoyaki batter'
     },
     {
       step: '03',
@@ -74,11 +77,11 @@ window.HACHI_DATA = {
   ],
 
   sauces: [
-    { id: 'classic', name: 'Classic + Mayo', color: '#5A2616', desc: 'Sweet-savory Osaka takoyaki glaze & creamy Japanese mayo.' },
-    { id: 'mild', name: 'Mild Glaze', color: '#9C4B21', desc: 'Gentle, balanced warmth with a smooth savory finish.' },
+    { id: 'classic', name: 'Classic Kewpie Mayo', color: '#FFF4D2', desc: 'Sweet-savory Osaka takoyaki glaze & creamy Japanese Kewpie mayo.' },
+    { id: 'mild', name: 'Mild Mayo', color: '#F2A472', desc: 'Gentle, balanced warmth with a smooth, creamy savory finish.' },
     { id: 'spicy', name: 'Spicy Mayo', color: '#E64B28', desc: 'Zesty chili kick paired with rich creamy mayo drizzle.' },
-    { id: 'wasabi', name: 'Creamy Wasabi', color: '#8DC468', desc: 'Smooth Japanese mayo blended with bright aromatic wasabi.' },
-    { id: 'garlic', name: 'Garlic Mayo', color: '#F2C96B', desc: 'Best-selling roasted garlic mayo—rich, savory, unforgettable.' }
+    { id: 'garlic', name: 'Garlic Mayo', color: '#E9C265', desc: 'Savory roasted garlic mayo—rich, aromatic, and bold.' },
+    { id: 'sesame', name: 'Sesame Mayo', color: '#B88652', desc: 'Nutty toasted sesame mayo with a velvety savory finish.' }
   ],
 
   menu: [
@@ -88,12 +91,12 @@ window.HACHI_DATA = {
       cat: 'takoyaki',
       title: 'Original Takoyaki',
       meta: 'House Classic',
-      sizes: '4 · 6 · 8 · 15 · 32 pcs',
-      desc: 'Tender diced octopus, red pickled ginger, green onion, and sweet cabbage in crisp golden batter—dressed with takoyaki glaze, Japanese mayo, smoky bonito flakes, and aonori seaweed.',
-      tags: ['Seafood', 'Best Seller'],
+      sizes: '4 · 6 · 8 · 32 pcs',
+      desc: 'Tender diced octopus and red pickled ginger inside crisp golden batter—dressed with takoyaki glaze, Classic Kewpie Mayo, smoky bonito flakes, and aonori seaweed.',
+      tags: ['Seafood', 'House Classic'],
       diet: ['seafood', 'bestseller'],
       img: '/assets/images/photos-vibrant/menu-original.jpg',
-      alt: 'Original Takoyaki served in a checkered paper boat topped with glaze, Japanese mayo, and bonito',
+      alt: 'Original Takoyaki served in a checkered paper boat topped with glaze, Kewpie mayo, and bonito',
       atelierFilling: 'original'
     },
     {
@@ -101,8 +104,8 @@ window.HACHI_DATA = {
       cat: 'takoyaki',
       title: 'Chizuyaki',
       meta: 'Cheesy Favorite',
-      sizes: '4 · 6 · 8 · 15 · 32 pcs',
-      desc: 'Warm, gooey melted cheese nestled inside our crispy golden batter with green onion, cabbage, and pickled ginger—zero seafood, pure comfort.',
+      sizes: '4 · 6 · 8 · 32 pcs',
+      desc: 'Warm, gooey melted cheese nestled inside our crispy golden batter with red pickled ginger—zero seafood, pure comfort.',
       tags: ['No Seafood', 'Kid Friendly'],
       diet: ['no-seafood', 'bestseller'],
       img: '/assets/images/photos-vibrant/menu-chizuyaki.jpg',
@@ -114,8 +117,8 @@ window.HACHI_DATA = {
       cat: 'takoyaki',
       title: 'Kaniyaki',
       meta: 'Sweet Crab',
-      sizes: '4 · 6 · 8 · 15 · 32 pcs',
-      desc: 'Tender Japanese crab stick folded into hot crisp batter with ginger, cabbage, and scallion, finished with your choice of sauce and dancing bonito.',
+      sizes: '4 · 6 · 8 · 32 pcs',
+      desc: 'Tender Japanese crab stick folded into hot crisp batter with red pickled ginger, finished with your choice of sauce and dancing bonito.',
       tags: ['Seafood'],
       diet: ['seafood'],
       img: '/assets/images/photos-vibrant/menu-kaniyaki.jpg',
@@ -127,12 +130,12 @@ window.HACHI_DATA = {
       cat: 'takoyaki',
       title: 'Veggieyaki',
       meta: 'Vegetarian',
-      sizes: '4 · 6 · 8 · 15 · 32 pcs',
-      desc: 'Savory mushrooms, sweet golden corn, cabbage, green onion, and red pickled ginger. Ask for no bonito flakes to keep it 100% vegetarian!',
+      sizes: '4 · 6 · 8 · 32 pcs',
+      desc: 'Savory mushrooms, sweet golden corn, and red pickled ginger inside crisp golden batter. Ask for no bonito flakes to keep it 100% vegetarian!',
       tags: ['Vegetarian Friendly', 'No Seafood'],
       diet: ['vegetarian', 'no-seafood'],
       img: '/assets/images/photos-vibrant/menu-veggieyaki.jpg',
-      alt: 'Freshly poured Veggieyaki batter sprinkled with red pickled ginger and green onion on cast iron',
+      alt: 'Freshly poured Veggieyaki batter with red pickled ginger on cast iron',
       atelierFilling: 'veggieyaki'
     },
     {
@@ -140,9 +143,9 @@ window.HACHI_DATA = {
       cat: 'takoyaki',
       title: 'Loaded Takoyaki',
       meta: 'All-In House Special',
-      sizes: '4 · 6 · 8 · 15 · 32 pcs',
-      desc: 'Everything in one indulgent bite: octopus, crab stick, melty cheese, mushroom, and sweet corn—dressed generously with your favorite sauce and toppings.',
-      tags: ['Signature Loaded', 'Best Seller'],
+      sizes: '4 · 6 · 8 · 32 pcs',
+      desc: 'Everything in one indulgent bite: octopus, crab stick, melty cheese, mushroom, sweet corn, and red pickled ginger—dressed generously with your favorite sauce and toppings.',
+      tags: ['Signature Loaded', 'Fan Favorite'],
       diet: ['seafood', 'bestseller'],
       img: '/assets/images/photos-vibrant/menu-loaded.jpg',
       alt: 'Halved Loaded Takoyaki revealing crispy golden shell and creamy generously filled center',
@@ -151,28 +154,40 @@ window.HACHI_DATA = {
 
     /* Cloud Drinks & Refreshers */
     {
+      id: 'ube-matcha-cloud',
+      cat: 'drinks',
+      title: 'Ube Matcha Cloud',
+      meta: 'Signature Cloud',
+      sizes: 'Iced 16 oz',
+      desc: 'Earthy ceremonial Japanese matcha layered beneath a velvety, dreamy cloud of whipped purple ube cream—rich, balanced, and unmistakably Hachi.',
+      tags: ['Signature Cloud', 'Fan Favorite'],
+      diet: ['vegetarian', 'no-seafood', 'bestseller'],
+      img: '/assets/images/photos-vibrant/menu-ube-cloud.jpg',
+      alt: 'Ube Matcha Cloud Drink layered with whipped purple ube foam over iced matcha milk'
+    },
+    {
+      id: 'matcha-cloud',
+      cat: 'drinks',
+      title: 'Matcha Strawberry Cloud',
+      meta: 'Signature Cloud',
+      sizes: 'Iced 16 oz',
+      desc: 'Chilled strawberry milk crowned with rich, earthy whipped Japanese matcha foam—balanced, refreshing, and cooling alongside spicy takoyaki.',
+      tags: ['Matcha', 'Signature Cloud'],
+      diet: ['vegetarian', 'no-seafood', 'bestseller'],
+      img: '/assets/images/photos-vibrant/menu-matcha-cloud.jpg',
+      alt: 'Matcha Strawberry Cloud Drink layered with whipped green ceremonial matcha foam over strawberry milk'
+    },
+    {
       id: 'ube-cloud',
       cat: 'drinks',
       title: 'Strawberry Ube Cloud',
       meta: 'Crowd Favorite',
       sizes: 'Iced 16 oz',
-      desc: 'Chilled creamy strawberry milk layered beneath a thick, dreamy cloud of whipped purple ube cream. Sweet, velvety, and crafted to pair with savory takoyaki.',
-      tags: ['Signature Cloud', 'Best Seller'],
+      desc: 'Chilled creamy strawberry milk layered beneath a thick, dreamy cloud of whipped ube cream. Sweet, velvety, and crafted to pair with savory takoyaki.',
+      tags: ['Signature Cloud', 'Fan Favorite'],
       diet: ['vegetarian', 'no-seafood', 'bestseller'],
-      img: '/assets/images/photos-vibrant/menu-ube-cloud.jpg',
-      alt: 'Hachi Ube Cloud Drink layered with whipped purple ube foam'
-    },
-    {
-      id: 'matcha-cloud',
-      cat: 'drinks',
-      title: 'Strawberry Matcha Cloud',
-      meta: 'Signature Cloud',
-      sizes: 'Iced 16 oz',
-      desc: 'Fresh strawberry milk crowned with rich, earthy whipped Japanese matcha foam—balanced, refreshing, and cooling alongside spicy takoyaki.',
-      tags: ['Matcha', 'Signature Cloud'],
-      diet: ['vegetarian', 'no-seafood'],
-      img: '/assets/images/photos-vibrant/menu-matcha-cloud.jpg',
-      alt: 'Strawberry Matcha Cloud Drink layered with whipped green ceremonial matcha foam'
+      img: '/assets/images/photos-vibrant/menu-strawberry-ube.jpg',
+      alt: 'Strawberry Ube Cloud Drink layered with whipped ube cloud foam over strawberry milk'
     },
     {
       id: 'honeydew',
@@ -206,8 +221,8 @@ window.HACHI_DATA = {
       title: 'Hachi Rolls',
       meta: 'Crispy Favorite',
       sizes: 'Order Fresh',
-      desc: 'Golden fried spring rolls packed with seasoned pork and crisp veggies, finished with a generous zig-zag drizzle of our best-selling garlic mayo.',
-      tags: ['Best Seller', 'No Seafood'],
+      desc: 'Golden fried spring rolls packed with seasoned pork and crisp veggies, finished with a generous zig-zag drizzle of our creamy house garlic mayo.',
+      tags: ['Fan Favorite', 'No Seafood'],
       diet: ['no-seafood', 'bestseller'],
       img: '/assets/images/photos-vibrant/menu-rolls.jpg',
       alt: 'Crispy golden Hachi Rolls drizzled with rich creamy sauce'
@@ -267,7 +282,7 @@ window.HACHI_DATA = {
     {
       quote: 'The best takoyaki in town — hot, crispy on the outside, creamy inside, and packed with flavor!',
       author: 'Edmonton Customer',
-      source: '4.9 ★ Local Review'
+      source: '5.0 ★ Local Review'
     },
     {
       quote: 'The Garlic Mayo Chizuyaki + Strawberry Ube Cloud combo is unreal. We hunt down their truck every weekend!',

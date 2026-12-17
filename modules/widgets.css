@@ -92,7 +92,8 @@
 
 .hm-card-media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
+  padding: 8px;
   overflow: hidden;
   background: var(--hw-surface-alt);
   cursor: pointer;
@@ -101,12 +102,11 @@
 .hm-card-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 14px;
   display: block;
-  transition: transform 0.45s ease;
 }
-
-.hm-card:hover .hm-card-media img { transform: scale(1.05); }
 
 .hm-card-ph,
 .hm-placeholder-big {
@@ -308,7 +308,8 @@
   font-weight: 800;
   cursor: pointer;
 }
-.hm-modal-media img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 260px; }
+.hm-modal-media { background: var(--hw-surface-alt); padding: 12px; display: flex; align-items: center; justify-content: center; }
+.hm-modal-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; border-radius: 14px; display: block; min-height: 240px; }
 .hm-modal-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
 .hm-modal-meta { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--hw-accent); }
 .hm-modal-body h3 { margin: 0; font-size: 1.45rem; color: var(--hw-ink); }

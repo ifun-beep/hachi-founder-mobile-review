@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const CORE_IDS = new Set(['original', 'chizuyaki', 'kaniyaki', 'veggieyaki', 'loaded', 'quesabirria', 'ube-cloud', 'matcha-cloud']);
+  const CORE_IDS = new Set(['original', 'chizuyaki', 'kaniyaki', 'veggieyaki', 'loaded', 'quesabirria', 'ube-matcha-cloud', 'matcha-cloud', 'ube-cloud']);
 
   window.mountHachiTieredMenu = function mountHachiTieredMenu(container, options) {
     if (!container || !window.HACHI_DATA) return null;
@@ -63,10 +63,11 @@
     function cardHTML(item, isVault) {
       const imgSrc = swapPhoto(item.img);
       const isDrink = item.cat === 'drinks';
-      const toneClass = item.id === 'ube-cloud' ? 'tm-card--ube'
-        : item.id === 'matcha-cloud' ? 'tm-card--matcha'
+      const toneClass = item.id === 'ube-matcha-cloud' ? 'tm-card--ube tm-card--drink'
+        : item.id === 'ube-cloud' ? 'tm-card--berry tm-card--drink'
+        : item.id === 'matcha-cloud' ? 'tm-card--matcha tm-card--drink'
         : item.id === 'quesabirria' ? 'tm-card--birria'
-        : isDrink ? 'tm-card--fresh' : '';
+        : isDrink ? 'tm-card--fresh tm-card--drink' : '';
 
       return `
         <article class="tm-card ${toneClass}">
@@ -136,7 +137,7 @@
             <div class="tm-group-head">
               <div>
                 <h3>🐙 Signature Osaka-Style Takoyaki</h3>
-                <p>Available in 4 · 6 · 8 pcs · Solo (15 pcs) · Party Pack (32 pcs) · Choice of 5 house sauces</p>
+                <p>Available in 4 · 6 · 8 pcs · Party Pack (32 pcs) · Choice of 5 house sauces</p>
               </div>
             </div>
             <div class="tm-grid">${tako.map((it) => cardHTML(it, false)).join('')}</div>
@@ -153,10 +154,10 @@
             <div class="tm-group-head" style="margin-top:34px;">
               <div>
                 <h3>🧋 Signature Cloud Drinks</h3>
-                <p>Velvety whipped purple ube or ceremonial matcha foam layered over chilled strawberry milk</p>
+                <p>Velvety whipped clouds in all 3 signature flavors — Ube Matcha, Matcha Strawberry &amp; Strawberry Ube</p>
               </div>
             </div>
-            <div class="tm-grid tm-grid--2">${clouds.map((it) => cardHTML(it, false)).join('')}</div>
+            <div class="tm-grid">${clouds.map((it) => cardHTML(it, false)).join('')}</div>
           `;
         }
 
@@ -240,17 +241,20 @@
       });
     }
 
+    function setTier(tier) {
+      activeTier = tier;
+      container.querySelectorAll('[data-tier]').forEach((b) => {
+        const on = b.getAttribute('data-tier') === tier;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      render();
+    }
+
     render();
     return {
-      openVault: () => {
-        activeTier = 'vault';
-        container.querySelectorAll('[data-tier]').forEach((b) => {
-          const on = b.getAttribute('data-tier') === 'vault';
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-selected', String(on));
-        });
-        render();
-      }
+      openCore: () => setTier('core'),
+      openVault: () => setTier('vault')
     };
   };
 })();

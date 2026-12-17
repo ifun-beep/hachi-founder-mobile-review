@@ -41,7 +41,7 @@
           <div class="hc-field">
             <span class="hc-label">Optional Crowd-Pleaser Add-Ons</span>
             <div class="hc-checks">
-              <label class="hc-check"><input type="checkbox" data-addon="Cloud Drinks Bar (Ube & Matcha)" checked><span>🧋 Cloud Drinks Bar</span></label>
+              <label class="hc-check"><input type="checkbox" data-addon="Cloud Drinks Bar (Ube Matcha, Matcha Strawberry &amp; Strawberry Ube)" checked><span>🧋 Cloud Drinks Bar</span></label>
               <label class="hc-check"><input type="checkbox" data-addon="Crispy Hachi Rolls Platter"><span>🥢 Hachi Rolls Platter</span></label>
               <label class="hc-check"><input type="checkbox" data-addon="Quesabirria Taco Station"><span>🌮 Quesabirria Station</span></label>
               <label class="hc-check"><input type="checkbox" data-addon="Vegetarian & Seafood-Free Trays" checked><span>🌱 Veg &amp; Cheese Options</span></label>
@@ -116,7 +116,7 @@
         recDesc.textContent = `Ideal for ${guests} guests (~5 hot pieces per person) with mixed Original, Chizuyaki, Kaniyaki & Veggieyaki trays${addonStr}.`;
       } else if (style === 'hybrid') {
         recTitle.textContent = `Full Food Truck Service + Cloud Drinks Bar (${guests} guests)`;
-        recDesc.textContent = `Fresh takoyaki flipped live onsite (~${pieces} pcs) paired with Strawberry Ube & Matcha Cloud Drinks${addonStr}.`;
+        recDesc.textContent = `Fresh takoyaki flipped live onsite (~${pieces} pcs) paired with Ube Matcha, Matcha Strawberry & Strawberry Ube Cloud Drinks${addonStr}.`;
       } else {
         recTitle.textContent = guests < 40
           ? `Intimate Pop-Up or ${packs} × 32-Pc Party Packs`
@@ -158,7 +158,19 @@
         return;
       }
       statusEl.classList.remove('is-err');
-      statusEl.innerHTML = `🎉 Thanks, <strong>${name}</strong>! Your catering inquiry for ~${guests} guests is ready — our Edmonton team replies within 24–48 hours (or call <a href="${DATA.brand.phoneHref}">${DATA.brand.phone}</a>).`;
+      statusEl.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = name;
+      const phoneLink = document.createElement('a');
+      phoneLink.href = DATA.brand.phoneHref;
+      phoneLink.textContent = DATA.brand.phone;
+      statusEl.append(
+        '🎉 Thanks, ',
+        strong,
+        `! Your catering inquiry for ~${guests} guests is ready — Chef Lineth's Edmonton team replies within 24–48 hours (or call `,
+        phoneLink,
+        ').'
+      );
     });
 
     updateRecommendation();

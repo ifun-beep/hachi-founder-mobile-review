@@ -1,53 +1,81 @@
 /* ==========================================================================
    Hachi Takoyaki Atelier V3 — Reusable Embeddable Engine Module
-   Usage:
-     const atelier = window.mountHachiAtelier(document.getElementById('slot'), {
-       defaultScene: 'night' | 'day',
-       surfaceTheme: 'light' | 'dark' | 'bento',
-       quoteBtnLabel: '📋 Use Box in Quote',
-       onSendToQuote: (summary) => { ... }
-     });
+   Founder Revision Edition:
+   - 5 Exact Sauces: Classic Kewpie Mayo, Mild Mayo, Spicy Mayo, Garlic Mayo, Sesame Mayo
+   - 3 Physics Toppings: Bonito Flakes (3x), Aonori Seaweed (3x), + Cheese Sauce on top (1x)
+   - Box Sizes: 4 / 6 / 8 / 32 pcs + Box Quantity Stepper + Extra Dipping Sauces
+   - Half & Half / Special Note input
+   - Opt-in Cloud Drink / Refresher pairing (defaults to No Drink)
    ========================================================================== */
 (function () {
   'use strict';
 
   const FILLINGS = {
-    original:   { short: '🐙', name: 'Original Octopus', diet: 'Seafood · Classic', umami: 90, rich: 66, heat: 12, fresh: 72, coreLabel: 'Tender Diced Octopus', badgeBg: '#D64C6C' },
-    chizuyaki:  { short: '🧀', name: 'Chizuyaki',        diet: 'No Seafood · Cheesy', umami: 72, rich: 95, heat: 8,  fresh: 60, coreLabel: 'Molten Stretchy Cheese', badgeBg: '#E6A119' },
-    kaniyaki:   { short: '🦀', name: 'Kaniyaki',         diet: 'Seafood · Sweet Crab', umami: 82, rich: 74, heat: 10, fresh: 70, coreLabel: 'Sweet Japanese Crab', badgeBg: '#E25949' },
-    veggieyaki: { short: '🍄', name: 'Veggieyaki',       diet: 'Vegetarian Friendly', umami: 78, rich: 62, heat: 10, fresh: 92, coreLabel: 'Mushroom & Sweet Corn', badgeBg: '#588B4E' },
-    loaded:     { short: '✨', name: 'Loaded All-In',    diet: 'All-In House Special', umami: 98, rich: 94, heat: 18, fresh: 84, coreLabel: 'Octopus, Crab, Cheese & Corn', badgeBg: '#8652B8' }
+    original:   { short: '🐙', name: 'Original Octopus', diet: 'Seafood · Classic', umami: 86, rich: 85, heat: 12, fresh: 88, coreLabel: 'Octopus & Pickled Ginger', badgeBg: '#D64C6C' },
+    chizuyaki:  { short: '🧀', name: 'Chizuyaki',        diet: 'No Seafood · Cheesy', umami: 78, rich: 92, heat: 8,  fresh: 82, coreLabel: 'Molten Cheese & Ginger', badgeBg: '#E6A119' },
+    kaniyaki:   { short: '🦀', name: 'Kaniyaki',         diet: 'Seafood · Sweet Crab', umami: 84, rich: 84, heat: 10, fresh: 88, coreLabel: 'Sweet Crab & Pickled Ginger', badgeBg: '#E25949' },
+    veggieyaki: { short: '🍄', name: 'Veggieyaki',       diet: 'Vegetarian Friendly', umami: 80, rich: 76, heat: 10, fresh: 94, coreLabel: 'Mushroom, Corn & Ginger', badgeBg: '#588B4E' },
+    loaded:     { short: '✨', name: 'Loaded All-In',    diet: 'All-In House Special', umami: 92, rich: 93, heat: 16, fresh: 90, coreLabel: 'Octopus, Crab, Cheese & Corn', badgeBg: '#8652B8' }
   };
 
   const SAUCES = {
-    classic: { name: 'Classic + Mayo', glaze: '#4B1E10', ribbon: '#FFF7DF', shadow: '#D8C59B', highlight: '#FFFFFF', bottleBody: '#FFF6DC', cap: '#E14666', umami: 12, rich: 10, heat: 0,  fresh: 0 },
-    mild:    { name: 'Mild Glaze',     glaze: '#7A3818', ribbon: '#FBECC4', shadow: '#C9AE74', highlight: '#FFFFFF', bottleBody: '#F8E3B4', cap: '#C9662B', umami: 8,  rich: 8,  heat: 18, fresh: 0 },
-    spicy:   { name: 'Spicy Mayo',     glaze: '#7B1E13', ribbon: '#F2602E', shadow: '#A82F10', highlight: '#FFB494', bottleBody: '#F2602E', cap: '#9E1C10', umami: 10, rich: 10, heat: 72, fresh: 4 },
-    wasabi:  { name: 'Creamy Wasabi',  glaze: '#4B1E10', ribbon: '#93C76B', shadow: '#5D8E3C', highlight: '#E1F7CE', bottleBody: '#93C76B', cap: '#3B6D26', umami: 8,  rich: 14, heat: 50, fresh: 22 },
-    garlic:  { name: 'Garlic Mayo',    glaze: '#5E2B18', ribbon: '#FBE4A8', shadow: '#CBB06E', highlight: '#FFFDF4', bottleBody: '#FBE4A8', cap: '#B38028', umami: 16, rich: 22, heat: 8,  fresh: 2 },
-    cheese:  { name: 'Melted Cheese',  glaze: '#5E2B18', ribbon: '#F9C22B', shadow: '#C48A0E', highlight: '#FFF3B8', bottleBody: '#F9C22B', cap: '#D97214', umami: 10, rich: 28, heat: 5,  fresh: 0 }
+    classic: { name: 'Classic Kewpie Mayo', swatch: '#FFF4D2', glaze: '#4B1E10', ribbon: '#FFF7DF', shadow: '#D8C59B', highlight: '#FFFFFF', bottleBody: '#FFF6DC', cap: '#E14666', umami: 10, rich: 12, heat: 0,  fresh: 8 },
+    mild:    { name: 'Mild Mayo',           swatch: '#F2A472', glaze: '#662D16', ribbon: '#F7C292', shadow: '#C48A5A', highlight: '#FFF4E6', bottleBody: '#F7C292', cap: '#C9662B', umami: 9,  rich: 12, heat: 26, fresh: 8 },
+    spicy:   { name: 'Spicy Mayo',          swatch: '#E64B28', glaze: '#7B1E13', ribbon: '#F2602E', shadow: '#A82F10', highlight: '#FFB494', bottleBody: '#F2602E', cap: '#9E1C10', umami: 10, rich: 12, heat: 78, fresh: 8 },
+    garlic:  { name: 'Garlic Mayo',         swatch: '#E9C265', glaze: '#5E2B18', ribbon: '#F7DC88', shadow: '#C4A44D', highlight: '#FFFDF4', bottleBody: '#F7DC88', cap: '#B38028', umami: 14, rich: 16, heat: 8,  fresh: 7 },
+    sesame:  { name: 'Sesame Mayo',         swatch: '#B88652', glaze: '#5A2B18', ribbon: '#D9AE7E', shadow: '#9B7042', highlight: '#FCEBD5', bottleBody: '#D9AE7E', cap: '#7E542B', umami: 13, rich: 15, heat: 5,  fresh: 8 }
   };
 
+  const CHEESE_RIBBON = {
+    ribbon: '#F9C42B',
+    shadow: '#B97E0D',
+    highlight: '#FFF5BA'
+  };
+
+  const EXTRA_DIPS = [
+    { id: 'classic', name: 'Classic Kewpie Mayo', swatch: '#FFF4D2' },
+    { id: 'mild',    name: 'Mild Mayo',           swatch: '#F2A472' },
+    { id: 'spicy',   name: 'Spicy Mayo',          swatch: '#E64B28' },
+    { id: 'garlic',  name: 'Garlic Mayo',         swatch: '#E9C265' },
+    { id: 'sesame',  name: 'Sesame Mayo',         swatch: '#B88652' },
+    { id: 'cheese',  name: 'Cheese Sauce',        swatch: '#F9C42B' }
+  ];
+
   const DRINKS = {
-    ube: {
+    none: {
+      label: 'No Drink',
+      name: 'No Drink Added',
+      desc: 'Opt-in only — pick a Cloud Drink or Refresher below if you want to add one.'
+    },
+    ubeMatcha: {
+      label: 'Ube Matcha',
+      name: 'Ube Matcha Cloud',
+      desc: 'Velvety purple ube whipped cloud layered over smooth ceremonial matcha milk.',
+      baseTop: '#D1E8B0', baseBot: '#7BA852', foamTop: '#B272DF', foamBot: '#8345B8', straw: '#F2E4FA', garnish: 'none'
+    },
+    matchaStrawberry: {
+      label: 'Matcha Strawberry',
+      name: 'Matcha Strawberry Cloud',
+      desc: 'Cooling strawberry milk topped with earthy ceremonial green matcha cloud foam.',
+      baseTop: '#F9BCCB', baseBot: '#DE6E89', foamTop: '#9CD24B', foamBot: '#619C2B', straw: '#E4F5D6', garnish: 'strawberry'
+    },
+    strawberryUbe: {
+      label: 'Strawberry Ube',
       name: 'Strawberry Ube Cloud',
-      desc: 'Velvety purple ube foam balances savory takoyaki glaze & smoky bonito.',
-      baseTop: '#F9C2CE', baseBot: '#F28FA5', foamTop: '#9A69C7', foamBot: '#7B4BA8', straw: '#FCE8EC', garnish: 'strawberry'
-    },
-    matcha: {
-      name: 'Strawberry Matcha Cloud',
-      desc: 'Cooling strawberry milk + ceremonial matcha cloud foam tames spicy heat.',
-      baseTop: '#F9C2CE', baseBot: '#F28FA5', foamTop: '#76A659', foamBot: '#4E7D38', straw: '#E2F2D8', garnish: 'strawberry'
-    },
-    peach: {
-      name: 'Iced Peach Refresher',
-      desc: 'Bright, juicy iced peach cuts cleanly through melty cheese & rich mayo.',
-      baseTop: '#FFE3B3', baseBot: '#F79A5E', foamTop: '#FFF2D6', foamBot: '#FFD199', straw: '#FFF5E4', garnish: 'peach'
+      desc: 'Creamy strawberry milk crowned with sweet, velvety whipped ube cream.',
+      baseTop: '#F9B8C7', baseBot: '#E26A84', foamTop: '#F5D6EE', foamBot: '#DCA8DA', straw: '#FCE8F2', garnish: 'strawberry'
     },
     honeydew: {
+      label: 'Honeydew Refresher',
       name: 'Honeydew Refresher',
-      desc: 'Crisp, garden-fresh chilled honeydew complements sweet corn & mushroom.',
-      baseTop: '#E2F7C8', baseBot: '#9BD674', foamTop: '#F4FDE8', foamBot: '#C7ECAB', straw: '#F2FCE8', garnish: 'melon'
+      desc: 'Crisp, lightly sweet chilled honeydew melon refresher over ice.',
+      baseTop: '#DCF8B8', baseBot: '#56C445', foamTop: '#EFFCE0', foamBot: '#B4EC88', straw: '#EEFAE4', garnish: 'melon'
+    },
+    peach: {
+      label: 'Peach Refresher',
+      name: 'Peach Refresher',
+      desc: 'Bright, juicy iced peach refresher bursting with sunny fruit flavor.',
+      baseTop: '#FFE3AC', baseBot: '#F28636', foamTop: '#FFF4DA', foamBot: '#FFCC82', straw: '#FFF5E4', garnish: 'peach'
     }
   };
 
@@ -71,6 +99,21 @@
       + (opts.surfaceTheme === 'dark' ? ' hatelier--dark' : '')
       + (opts.surfaceTheme === 'bento' ? ' hatelier--bento' : '')
       + (opts.defaultScene === 'day' ? ' is-day' : '');
+
+    const dipItemsHTML = EXTRA_DIPS.map((d) => `
+      <div class="hatelier-dip" data-dip-row="${d.id}">
+        <span class="hatelier-dip-name"><span class="hatelier-swatch" style="background:${d.swatch};"></span>${d.name}</span>
+        <div class="hatelier-stepper hatelier-stepper--sm">
+          <button type="button" data-dip-dec="${d.id}" aria-label="Remove extra ${d.name}">−</button>
+          <span data-dip-qty="${d.id}">0</span>
+          <button type="button" data-dip-inc="${d.id}" aria-label="Add extra ${d.name}">+</button>
+        </div>
+      </div>
+    `).join('');
+
+    const drinkPillsHTML = Object.entries(DRINKS).map(([key, d]) => `
+      <button class="hatelier-dpill" type="button" data-drink="${key}" aria-pressed="${key === 'none'}">${d.label}</button>
+    `).join('');
 
     root.innerHTML = `
       <div class="hatelier-toolbar">
@@ -98,7 +141,7 @@
           </div>
 
           <div class="hatelier-viewport mode-inspect" data-role="viewport">
-            <canvas class="hatelier-canvas" data-role="canvas" aria-label="Live procedural 2.5D takoyaki boat and paired drink"></canvas>
+            <canvas class="hatelier-canvas" data-role="canvas" aria-label="Live procedural 2.5D takoyaki boat and optional drink"></canvas>
             <div class="hatelier-hud-tl">
               <span class="hatelier-hud-chip" data-role="hud-box">8-Piece Boat</span>
               <span class="hatelier-hud-chip hatelier-hud-chip--pink" data-role="hud-filling">Original Octopus</span>
@@ -113,13 +156,13 @@
             </div>
           </div>
 
-          <div class="hatelier-presets" aria-label="Chef signature presets">
+          <div class="hatelier-presets" aria-label="Chef sauce combos">
             <span class="hatelier-presets-lbl">Chef Combos:</span>
-            <button class="hatelier-pill" type="button" data-preset="osaka">🐙 Osaka Street Classic</button>
-            <button class="hatelier-pill" type="button" data-preset="cheese">🧀 Garlic Cheese Bomb</button>
-            <button class="hatelier-pill" type="button" data-preset="volcano">🌶 Spicy Wasabi Volcano</button>
-            <button class="hatelier-pill" type="button" data-preset="garden">🌱 100% Veggie Garden</button>
-            <button class="hatelier-pill" type="button" data-preset="sampler">✨ Half &amp; Half Sampler</button>
+            <button class="hatelier-pill" type="button" data-preset="classic">🐙 Classic Kewpie</button>
+            <button class="hatelier-pill" type="button" data-preset="mild">🦀 Mild Mayo</button>
+            <button class="hatelier-pill" type="button" data-preset="spicy">🌶 Spicy Mayo</button>
+            <button class="hatelier-pill" type="button" data-preset="garlic">🧀 Garlic Mayo</button>
+            <button class="hatelier-pill" type="button" data-preset="sesame">🍄 Sesame Mayo</button>
           </div>
 
           <div class="hatelier-telemetry">
@@ -129,27 +172,29 @@
                 <polygon points="65,32 98,65 65,98 32,65" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
                 <line x1="65" y1="15" x2="65" y2="115" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
                 <line x1="15" y1="65" x2="115" y2="65" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
-                <polygon data-role="radar-poly" points="65,25 102,65 65,85 28,65" fill="rgba(225,70,102,0.34)" stroke="#E14666" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon data-role="radar-poly" points="65,17 112.5,65 65,71 17,65" fill="rgba(225,70,102,0.34)" stroke="#E14666" stroke-width="2.2" stroke-linejoin="round"/>
                 <text x="65" y="10" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="8.5" font-weight="700">UMAMI</text>
                 <text x="123" y="68" text-anchor="end" fill="currentColor" opacity="0.7" font-size="8.5" font-weight="700">RICH</text>
                 <text x="65" y="126" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="8.5" font-weight="700">HEAT</text>
                 <text x="7" y="68" text-anchor="start" fill="currentColor" opacity="0.7" font-size="8.5" font-weight="700">FRESH</text>
               </svg>
               <div class="hatelier-radar-legend">
-                <div class="hatelier-rstat"><span>Umami</span><strong data-role="stat-umami">88</strong></div>
-                <div class="hatelier-rstat"><span>Richness</span><strong data-role="stat-rich">74</strong></div>
-                <div class="hatelier-rstat"><span>Heat</span><strong data-role="stat-heat">15</strong></div>
-                <div class="hatelier-rstat"><span>Fresh</span><strong data-role="stat-fresh">80</strong></div>
+                <div class="hatelier-rstat"><span>Umami</span><strong data-role="stat-umami">100</strong></div>
+                <div class="hatelier-rstat"><span>Richness</span><strong data-role="stat-rich">99</strong></div>
+                <div class="hatelier-rstat"><span>Heat</span><strong data-role="stat-heat">12</strong></div>
+                <div class="hatelier-rstat"><span>Fresh</span><strong data-role="stat-fresh">100</strong></div>
               </div>
             </div>
 
             <div class="hatelier-pairing">
-              <div>
-                <span class="hatelier-peye">Live Paired Cloud Drink</span>
-                <div class="hatelier-ptitle" data-role="pair-name">Strawberry Ube Cloud</div>
-                <p class="hatelier-pdesc" data-role="pair-desc">Velvety purple ube foam balances savory takoyaki glaze &amp; smoky bonito.</p>
+              <div class="hatelier-pairing-top">
+                <span class="hatelier-peye">Add a Cloud Drink or Refresher (Optional)</span>
+                <div class="hatelier-ptitle" data-role="pair-name">No Drink Added</div>
+                <p class="hatelier-pdesc" data-role="pair-desc">Opt-in only — pick a Cloud Drink or Refresher below if you want to add one.</p>
               </div>
-              <button class="hatelier-drink-btn" data-role="show-drink" type="button" aria-pressed="true">🥤 Cup On Table</button>
+              <div class="hatelier-drink-pills" role="group" aria-label="Optional paired drink">
+                ${drinkPillsHTML}
+              </div>
             </div>
           </div>
         </div>
@@ -157,16 +202,26 @@
         <aside class="hatelier-inspector" aria-label="Takoyaki customization controls">
           <div>
             <h3>Craft Your Custom Box</h3>
-            <p class="hatelier-intro">Squeeze pressure-reactive ribbons in <strong>Squeeze Bottle</strong> mode, paint balls in <strong>Mix Fillings</strong>, or lift any ball with chopsticks in <strong>Pick &amp; Bite</strong>.</p>
+            <p class="hatelier-intro">Pickled ginger is folded inside every fresh batch. Customize size, sauce, toppings, extra dips &amp; half-and-half notes below.</p>
           </div>
 
           <div>
-            <div class="hatelier-sechead"><span class="hatelier-sectitle">1. Box Size</span><span class="hatelier-secnote">3D Perspective Boat</span></div>
-            <div class="hatelier-chips">
-              <button class="hatelier-chip" type="button" data-size="4" aria-pressed="false">4 pcs</button>
-              <button class="hatelier-chip" type="button" data-size="6" aria-pressed="false">6 pcs</button>
-              <button class="hatelier-chip" type="button" data-size="8" aria-pressed="true">8 pcs Boat</button>
-              <button class="hatelier-chip" type="button" data-size="12" aria-pressed="false">12 pcs Feast</button>
+            <div class="hatelier-sechead"><span class="hatelier-sectitle">1. Box Size &amp; Quantity</span><span class="hatelier-secnote">4 · 6 · 8 · 32 pcs</span></div>
+            <div class="hatelier-size-qty">
+              <div class="hatelier-chips">
+                <button class="hatelier-chip" type="button" data-size="4" aria-pressed="false">4 pcs</button>
+                <button class="hatelier-chip" type="button" data-size="6" aria-pressed="false">6 pcs</button>
+                <button class="hatelier-chip" type="button" data-size="8" aria-pressed="true">8 pcs Boat</button>
+                <button class="hatelier-chip" type="button" data-size="32" aria-pressed="false">32 pcs Party</button>
+              </div>
+              <div class="hatelier-qty-bar">
+                <span class="hatelier-qty-lbl">How many boxes?</span>
+                <div class="hatelier-stepper">
+                  <button type="button" data-role="qty-dec" aria-label="Decrease box quantity">−</button>
+                  <strong data-role="qty-val">1</strong>
+                  <button type="button" data-role="qty-inc" aria-label="Increase box quantity">+</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -182,27 +237,35 @@
           </div>
 
           <div>
-            <div class="hatelier-sechead"><span class="hatelier-sectitle">3. Squeeze Bottle Sauce</span><span class="hatelier-secnote" data-role="sauce-note">3D Dome-Drape Nozzle</span></div>
+            <div class="hatelier-sechead"><span class="hatelier-sectitle">3. Signature Sauce (5 Choices)</span><span class="hatelier-secnote" data-role="sauce-note">3D Dome-Drape Nozzle</span></div>
             <div class="hatelier-chips">
-              <button class="hatelier-chip" type="button" data-sauce="classic" aria-pressed="true"><span class="hatelier-swatch" style="background:#5A2616;"></span>Classic + Mayo</button>
-              <button class="hatelier-chip" type="button" data-sauce="mild" aria-pressed="false"><span class="hatelier-swatch" style="background:#9C4B21;"></span>Mild Glaze</button>
+              <button class="hatelier-chip" type="button" data-sauce="classic" aria-pressed="true"><span class="hatelier-swatch" style="background:#FFF4D2;"></span>Classic Kewpie Mayo</button>
+              <button class="hatelier-chip" type="button" data-sauce="mild" aria-pressed="false"><span class="hatelier-swatch" style="background:#F2A472;"></span>Mild Mayo</button>
               <button class="hatelier-chip" type="button" data-sauce="spicy" aria-pressed="false"><span class="hatelier-swatch" style="background:#E64B28;"></span>Spicy Mayo</button>
-              <button class="hatelier-chip" type="button" data-sauce="wasabi" aria-pressed="false"><span class="hatelier-swatch" style="background:#8DC468;"></span>Creamy Wasabi</button>
-              <button class="hatelier-chip" type="button" data-sauce="garlic" aria-pressed="false"><span class="hatelier-swatch" style="background:#F7E0A3;"></span>Garlic Mayo</button>
-              <button class="hatelier-chip" type="button" data-sauce="cheese" aria-pressed="false"><span class="hatelier-swatch" style="background:#F7BF2C;"></span>Melted Cheese</button>
+              <button class="hatelier-chip" type="button" data-sauce="garlic" aria-pressed="false"><span class="hatelier-swatch" style="background:#E9C265;"></span>Garlic Mayo</button>
+              <button class="hatelier-chip" type="button" data-sauce="sesame" aria-pressed="false"><span class="hatelier-swatch" style="background:#B88652;"></span>Sesame Mayo</button>
             </div>
           </div>
 
           <div>
-            <div class="hatelier-sechead"><span class="hatelier-sectitle">4. Physics Toppings</span><span class="hatelier-secnote">Tap to Drop &amp; Layer!</span></div>
-            <div class="hatelier-drops">
-              <button class="hatelier-drop" type="button" data-drop="bonito"><span>✨ Dancing Bonito</span><span class="hatelier-dcount" data-cnt="bonito">0</span></button>
-              <button class="hatelier-drop" type="button" data-drop="onion"><span>🧅 Green Onions</span><span class="hatelier-dcount" data-cnt="onion">0</span></button>
-              <button class="hatelier-drop" type="button" data-drop="seaweed"><span>🌿 Aonori Seaweed</span><span class="hatelier-dcount" data-cnt="seaweed">0</span></button>
-              <button class="hatelier-drop" type="button" data-drop="ginger"><span>🌸 Pickled Ginger</span><span class="hatelier-dcount" data-cnt="ginger">0</span></button>
-              <button class="hatelier-drop" type="button" data-drop="chili"><span>🌶 Chili Threads</span><span class="hatelier-dcount" data-cnt="chili">0</span></button>
-              <button class="hatelier-drop" type="button" data-drop="sesame"><span>🤍 Toasted Sesame</span><span class="hatelier-dcount" data-cnt="sesame">0</span></button>
+            <div class="hatelier-sechead"><span class="hatelier-sectitle">4. Physics Toppings</span><span class="hatelier-secnote">Tap to Layer!</span></div>
+            <div class="hatelier-drops hatelier-drops--3">
+              <button class="hatelier-drop" type="button" data-drop="bonito" aria-pressed="true"><span>✨ Bonito Flakes</span><span class="hatelier-dcount" data-cnt="bonito">1/3</span></button>
+              <button class="hatelier-drop" type="button" data-drop="seaweed" aria-pressed="true"><span>🌿 Aonori Seaweed</span><span class="hatelier-dcount" data-cnt="seaweed">1/3</span></button>
+              <button class="hatelier-drop hatelier-drop--full" type="button" data-drop="cheese" aria-pressed="false"><span>🧀 + Cheese Sauce on top</span><span class="hatelier-dcount" data-cnt="cheese">0/1</span></button>
             </div>
+          </div>
+
+          <div>
+            <div class="hatelier-sechead"><span class="hatelier-sectitle">5. Extra Dipping Sauces</span><span class="hatelier-secnote">Add side cups</span></div>
+            <div class="hatelier-dips-grid">
+              ${dipItemsHTML}
+            </div>
+          </div>
+
+          <div>
+            <div class="hatelier-sechead"><span class="hatelier-sectitle">6. Half &amp; Half / Special Note</span><span class="hatelier-secnote">Optional</span></div>
+            <input class="hatelier-note-input" type="text" data-role="special-note" maxlength="140" placeholder="Want half &amp; half? Note which flavors you'd like">
           </div>
 
           <div class="hatelier-receipt">
@@ -289,14 +352,17 @@
 
     const state = {
       size: 8,
+      boxQty: 1,
       filling: 'original',
       mixedFillings: false,
       sauce: 'classic',
       scene: opts.defaultScene,
-      showDrink: true,
-      currentDrinkKey: 'ube',
+      selectedDrink: 'none',
+      showDrink: false,
+      specialNote: '',
       mode: 'inspect',
       autoProgress: 0,
+      cheeseTopProgress: 0,
       inspectedIndex: -1,
       inspectSpring: { y: 0, vy: 0 },
       pointer: { x: 0.5, y: 0.5, vx: 0, vy: 0, px: 0, py: 0, inside: false, down: false },
@@ -306,7 +372,8 @@
       particles: [],
       bonitos: [],
       steam: [],
-      counts: { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 }
+      counts: { bonito: 0, seaweed: 0, cheese: 0 },
+      extraDips: { classic: 0, mild: 0, spicy: 0, garlic: 0, sesame: 0, cheese: 0 }
     };
 
     let W = 820, H = 540, DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -322,30 +389,32 @@
 
     function computeBalls(preserveFillings) {
       const prevFillings = preserveFillings ? balls.map((b) => b.filling) : [];
-      const centerRatio = state.showDrink && W > 560 ? 0.43 : 0.5;
+      const hasCup = state.showDrink && state.selectedDrink !== 'none' && W > 560;
+      const centerRatio = hasCup ? 0.42 : 0.5;
       const cx = W * centerRatio;
-      const cy = H * 0.56;
-      const scale = Math.min((W * (state.showDrink && W > 560 ? 0.86 : 1)) / 760, H / 520);
+      const cy = H * 0.55;
+      const scale = Math.min((W * (hasCup ? 0.84 : 0.96)) / 760, H / 520);
       const layouts = {
         4:  { cols: 2, rows: 2, r: 57 * scale, gapX: 122 * scale, gapY: 84 * scale },
         6:  { cols: 3, rows: 2, r: 51 * scale, gapX: 108 * scale, gapY: 78 * scale },
         8:  { cols: 4, rows: 2, r: 45 * scale, gapX: 94 * scale,  gapY: 72 * scale },
-        12: { cols: 4, rows: 3, r: 38 * scale, gapX: 84 * scale,  gapY: 58 * scale }
+        32: { cols: 8, rows: 4, r: 23.5 * scale, gapX: 52 * scale, gapY: 45 * scale }
       };
-      const cfg = layouts[state.size];
+      const cfg = layouts[state.size] || layouts[8];
       balls = [];
       let id = 0;
       for (let row = 0; row < cfg.rows; row++) {
         for (let col = 0; col < cfg.cols; col++) {
-          const persp = 1 + (row - (cfg.rows - 1) / 2) * 0.04;
+          const persp = 1 + (row - (cfg.rows - 1) / 2) * 0.032;
           const x = cx + (col - (cfg.cols - 1) / 2) * cfg.gapX * persp;
-          const y = cy + (row - (cfg.rows - 1) / 2) * cfg.gapY - 8 * scale;
+          const y = cy + (row - (cfg.rows - 1) / 2) * cfg.gapY - 6 * scale;
           const rand = seededRand(200 + id * 41);
           const freckles = [];
-          for (let k = 0; k < 15; k++) {
+          const freckleCount = state.size === 32 ? 8 : 15;
+          for (let k = 0; k < freckleCount; k++) {
             const ang = rand() * Math.PI * 2;
             const dist = Math.sqrt(rand()) * cfg.r * 0.8;
-            freckles.push({ dx: Math.cos(ang) * dist, dy: Math.sin(ang) * dist, rad: (1.4 + rand() * 3.1) * scale, alpha: 0.14 + rand() * 0.22 });
+            freckles.push({ dx: Math.cos(ang) * dist, dy: Math.sin(ang) * dist, rad: (1.2 + rand() * 2.5) * scale, alpha: 0.14 + rand() * 0.22 });
           }
           balls.push({ id, x, y, r: cfg.r * persp, row, col, filling: prevFillings[id] || state.filling, dropY: 0, dropVy: 0, squash: 1, freckles });
           id++;
@@ -353,47 +422,104 @@
       }
     }
 
-    function spawnTopping(type, burstCount) {
+    function addToppingLayer(type, burstCount) {
       if (!balls.length) return;
-      const count = burstCount || (type === 'bonito' ? 12 : type === 'seaweed' || type === 'sesame' ? 28 : 14);
-      state.counts[type] = (state.counts[type] || 0) + 1;
-      for (let i = 0; i < count; i++) {
-        const b = balls[Math.floor(Math.random() * balls.length)];
-        const ang = Math.random() * Math.PI * 2;
-        const dist = Math.sqrt(Math.random()) * b.r * 0.72;
-        const tx = b.x + Math.cos(ang) * dist;
-        const ty = b.y + Math.sin(ang) * dist * 0.7 - b.r * 0.16;
-        if (type === 'bonito') {
+      if (type === 'cheese') {
+        if (state.counts.cheese >= 1) {
+          state.counts.cheese = 0;
+          state.cheeseTopProgress = 0;
+          foley('clack');
+          updateUI();
+          showToast('Removed Cheese Sauce drizzle');
+          return;
+        }
+        state.counts.cheese = 1;
+        state.cheeseTopProgress = 0.02;
+        foley('squeeze');
+        updateUI();
+        showToast('Added golden Cheese Sauce drizzle on top!');
+        return;
+      }
+
+      if (type === 'bonito') {
+        if (state.counts.bonito >= 3) {
+          state.counts.bonito = 0;
+          state.bonitos = [];
+          foley('clack');
+          updateUI();
+          showToast('Cleared Bonito Flakes (tap to layer 1–3×)');
+          return;
+        }
+        state.counts.bonito += 1;
+        const count = burstCount || (state.size === 32 ? 22 : 14);
+        const flakeScale = state.size === 32 ? 0.72 : 1;
+        for (let i = 0; i < count; i++) {
+          const b = balls[Math.floor(Math.random() * balls.length)];
+          const ang = Math.random() * Math.PI * 2;
+          const dist = Math.sqrt(Math.random()) * b.r * 0.72;
+          const tx = b.x + Math.cos(ang) * dist;
+          const ty = b.y + Math.sin(ang) * dist * 0.7 - b.r * 0.16;
           state.bonitos.push({
             ballId: b.id, ox: tx - b.x, oy: ty - b.y,
             x: tx + (Math.random() - 0.5) * 44, y: ty - 110 - Math.random() * 85,
             vy: 1.3 + Math.random() * 1.7, settled: false,
-            len: 15 + Math.random() * 12, wid: 6.5 + Math.random() * 5,
+            len: (14 + Math.random() * 11) * flakeScale, wid: (6 + Math.random() * 4.5) * flakeScale,
             phase: Math.random() * Math.PI * 2,
-            speed: 0.0018 + Math.random() * 0.0012, // gentler, smoother Version 3+ dance
+            speed: 0.0018 + Math.random() * 0.0012,
             rot: (Math.random() - 0.5) * Math.PI * 2,
             flip: Math.random() > 0.5 ? 1 : -1,
             bandPos: 0.25 + Math.random() * 0.45,
             crinkle: 0.65 + Math.random() * 0.75,
             windX: 0
           });
-        } else {
+        }
+        foley('drop');
+        updateUI();
+        return;
+      }
+
+      if (type === 'seaweed') {
+        if (state.counts.seaweed >= 3) {
+          state.counts.seaweed = 0;
+          state.particles = state.particles.filter((p) => p.type !== 'seaweed');
+          foley('clack');
+          updateUI();
+          showToast('Cleared Aonori Seaweed (tap to layer 1–3×)');
+          return;
+        }
+        state.counts.seaweed += 1;
+        const count = burstCount || (state.size === 32 ? 54 : 30);
+        const speckScale = state.size === 32 ? 0.8 : 1;
+        for (let i = 0; i < count; i++) {
+          const b = balls[Math.floor(Math.random() * balls.length)];
+          const ang = Math.random() * Math.PI * 2;
+          const dist = Math.sqrt(Math.random()) * b.r * 0.74;
+          const tx = b.x + Math.cos(ang) * dist;
+          const ty = b.y + Math.sin(ang) * dist * 0.7 - b.r * 0.14;
           state.particles.push({
-            type, ballId: b.id, ox: tx - b.x, oy: ty - b.y,
+            type: 'seaweed', ballId: b.id, ox: tx - b.x, oy: ty - b.y,
             x: tx + (Math.random() - 0.5) * 34, y: ty - 95 - Math.random() * 75,
             vy: 1.8 + Math.random() * 2.5, settled: false, rot: Math.random() * Math.PI * 2,
-            size: type === 'seaweed' ? 2.2 + Math.random() * 1.6 : type === 'sesame' ? 2.6 + Math.random() * 1.2 : type === 'onion' ? 5.2 + Math.random() * 2.4 : type === 'ginger' ? 7.2 + Math.random() * 3 : 12 + Math.random() * 6
+            size: (2.2 + Math.random() * 1.6) * speckScale
           });
         }
+        foley('drop');
+        updateUI();
       }
-      foley('drop');
-      updateUI();
     }
 
-    function seedDefaultToppings() {
-      state.particles = []; state.bonitos = [];
-      state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 };
-      spawnTopping('seaweed', 26); spawnTopping('onion', 12); spawnTopping('ginger', 8); spawnTopping('bonito', 18);
+    function seedDefaultToppings(optsSeed) {
+      const cfg = Object.assign({ bonito: 1, seaweed: 1, cheese: 0 }, optsSeed || {});
+      state.particles = [];
+      state.bonitos = [];
+      state.counts = { bonito: 0, seaweed: 0, cheese: 0 };
+      state.cheeseTopProgress = 0;
+      for (let i = 0; i < cfg.seaweed; i++) addToppingLayer('seaweed');
+      for (let i = 0; i < cfg.bonito; i++) addToppingLayer('bonito');
+      if (cfg.cheese > 0) {
+        state.counts.cheese = 1;
+        state.cheeseTopProgress = 1;
+      }
       state.particles.forEach((p) => { p.settled = true; });
       state.bonitos.forEach((p) => { p.settled = true; });
     }
@@ -407,16 +533,19 @@
 
     function triggerCookSequence() {
       state.inspectedIndex = -1; state.handStrokes = []; state.splats = []; state.autoProgress = 0;
-      balls.forEach((b, idx) => { b.dropY = -280 - idx * 55; b.dropVy = 0; b.squash = 1; });
+      balls.forEach((b, idx) => { b.dropY = -260 - Math.min(idx, 12) * 38; b.dropVy = 0; b.squash = 1; });
       const saved = { ...state.counts };
       state.particles = []; state.bonitos = [];
-      state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 };
+      state.counts = { bonito: 0, seaweed: 0, cheese: 0 };
+      state.cheeseTopProgress = 0;
       setSizzleLevel(0.035);
-      setTimeout(() => { state.autoProgress = 0.01; foley('squeeze'); }, 680);
+      setTimeout(() => { state.autoProgress = 0.01; foley('squeeze'); }, 650);
       setTimeout(() => {
-        Object.entries(saved).forEach(([k, cnt]) => { for (let c = 0; c < cnt; c++) spawnTopping(k); });
+        for (let c = 0; c < saved.seaweed; c++) addToppingLayer('seaweed');
+        for (let c = 0; c < saved.bonito; c++) addToppingLayer('bonito');
+        if (saved.cheese > 0) addToppingLayer('cheese');
         setSizzleLevel(0.012);
-      }, 1150);
+      }, 1100);
     }
 
     function drawEnvironment(px, py, time) {
@@ -454,36 +583,40 @@
     function getBoatBounds() {
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       balls.forEach((b) => { minX = Math.min(minX, b.x - b.r); maxX = Math.max(maxX, b.x + b.r); minY = Math.min(minY, b.y - b.r); maxY = Math.max(maxY, b.y + b.r); });
-      return { bx1: minX - 38, bx2: maxX + 38, by1: minY - 16, by2: maxY + 26 };
+      const padX = state.size === 32 ? Math.max(18, W * 0.035) : Math.max(22, W * 0.045);
+      const padTop = state.size === 32 ? 12 : 16;
+      const padBot = state.size === 32 ? 18 : 26;
+      return { bx1: minX - padX, bx2: maxX + padX, by1: minY - padTop, by2: maxY + padBot };
     }
 
     function drawPaperBoat(px, py, layer) {
       if (!balls.length) return;
       const { bx1, bx2, by1, by2 } = getBoatBounds();
       const cx = (bx1 + bx2) * 0.5;
+      const flare = state.size === 32 ? 10 : 16;
       if (layer === 'back') {
         ctx.save();
         ctx.fillStyle = state.scene === 'night' ? 'rgba(0, 0, 0, 0.46)' : 'rgba(68, 36, 16, 0.18)';
-        ctx.beginPath(); ctx.ellipse(cx - px * 14, by2 + 13 - py * 7, (bx2 - bx1) * 0.48, 25, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx - px * 14, by2 + 13 - py * 7, (bx2 - bx1) * 0.48, 24, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
         const backGrad = ctx.createLinearGradient(0, by1, 0, by2);
         backGrad.addColorStop(0, '#C29060'); backGrad.addColorStop(1, '#92643D');
         ctx.fillStyle = backGrad;
         ctx.beginPath();
-        ctx.moveTo(bx1 - 16, by1 + 26); ctx.lineTo(bx1 + 22, by1 - 8); ctx.lineTo(bx2 - 22, by1 - 8);
-        ctx.lineTo(bx2 + 16, by1 + 26); ctx.lineTo(bx2 - 12, by2); ctx.lineTo(bx1 + 12, by2); ctx.closePath();
+        ctx.moveTo(bx1 - flare, by1 + 24); ctx.lineTo(bx1 + 20, by1 - 8); ctx.lineTo(bx2 - 20, by1 - 8);
+        ctx.lineTo(bx2 + flare, by1 + 24); ctx.lineTo(bx2 - 12, by2); ctx.lineTo(bx1 + 12, by2); ctx.closePath();
         ctx.fill(); ctx.strokeStyle = 'rgba(47, 25, 20, 0.52)'; ctx.lineWidth = 2; ctx.stroke();
         ctx.strokeStyle = 'rgba(47, 25, 20, 0.18)'; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(bx1 + 22, by1 - 8); ctx.lineTo(bx1 + 36, by2 - 10); ctx.moveTo(bx2 - 22, by1 - 8); ctx.lineTo(bx2 - 36, by2 - 10); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx1 + 20, by1 - 8); ctx.lineTo(bx1 + 34, by2 - 10); ctx.moveTo(bx2 - 20, by1 - 8); ctx.lineTo(bx2 - 34, by2 - 10); ctx.stroke();
       } else {
-        const frontGrad = ctx.createLinearGradient(0, by2 - 46, 0, by2 + 24);
+        const frontGrad = ctx.createLinearGradient(0, by2 - 42, 0, by2 + 22);
         frontGrad.addColorStop(0, '#ECC79B'); frontGrad.addColorStop(1, '#CC9B68');
         ctx.fillStyle = frontGrad;
         ctx.beginPath();
-        ctx.moveTo(bx1 - 16, by1 + 26); ctx.lineTo(bx1 + 24, by2 - 14); ctx.lineTo(bx2 - 24, by2 - 14);
-        ctx.lineTo(bx2 + 16, by1 + 26); ctx.lineTo(bx2 - 8, by2 + 22); ctx.lineTo(bx1 + 8, by2 + 22); ctx.closePath();
+        ctx.moveTo(bx1 - flare, by1 + 24); ctx.lineTo(bx1 + 22, by2 - 14); ctx.lineTo(bx2 - 22, by2 - 14);
+        ctx.lineTo(bx2 + flare, by1 + 24); ctx.lineTo(bx2 - 8, by2 + 20); ctx.lineTo(bx1 + 8, by2 + 20); ctx.closePath();
         ctx.fill(); ctx.strokeStyle = 'rgba(47, 25, 20, 0.45)'; ctx.lineWidth = 2; ctx.stroke();
-        const my = by2 + 5;
+        const my = by2 + 4;
         ctx.fillStyle = '#3B2019';
         ctx.beginPath(); ctx.arc(cx - 17, my - 2, 2.5, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(cx + 17, my - 2, 2.5, 0, Math.PI * 2); ctx.fill();
@@ -496,8 +629,9 @@
     }
 
     function drawDrinkCompanion(px, py, time) {
-      if (!state.showDrink || W <= 560) return;
-      const drink = DRINKS[state.currentDrinkKey] || DRINKS.ube;
+      if (!state.showDrink || state.selectedDrink === 'none' || W <= 560) return;
+      const drink = DRINKS[state.selectedDrink];
+      if (!drink || !drink.baseTop) return;
       const cx = W * 0.855, cy = H * 0.56, topW = 46, botW = 35, cupH = 128;
       const yTop = cy - cupH * 0.52, yBot = cy + cupH * 0.48, yFoam = yTop + cupH * 0.34;
       ctx.save();
@@ -551,17 +685,17 @@
       }
       ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
       [[-16, 48], [14, 64], [-6, 86], [19, 36]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(cx + dx, yTop + dy, 1.6, 0, Math.PI * 2); ctx.fill(); });
-      ctx.fillStyle = state.scene === 'night' ? 'rgba(24,14,12,0.75)' : 'rgba(255,255,255,0.85)';
-      ctx.beginPath(); ctx.roundRect(cx - 56, yBot + 17, 112, 20, 10); ctx.fill();
+      ctx.fillStyle = state.scene === 'night' ? 'rgba(24,14,12,0.75)' : 'rgba(255,255,255,0.88)';
+      ctx.beginPath(); ctx.roundRect(cx - 60, yBot + 17, 120, 20, 10); ctx.fill();
       ctx.fillStyle = state.scene === 'night' ? '#F7B0BF' : '#C22F50';
       ctx.font = '700 10px -apple-system, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('Paired Drink', cx, yBot + 30.5);
+      ctx.fillText(drink.label, cx, yBot + 30.5);
       ctx.restore();
     }
 
     function drawTakoyakiBall(b, px, py, liftY, isCutaway, time) {
       const x = b.x, y = b.y + b.dropY - liftY, r = b.r;
-      const sauce = SAUCES[state.sauce];
+      const sauce = SAUCES[state.sauce] || SAUCES.classic;
       const ballFillKey = b.filling || state.filling;
       const ballFill = FILLINGS[ballFillKey];
 
@@ -589,10 +723,10 @@
         ctx.globalAlpha = 1;
       }
       ctx.restore();
-      ctx.strokeStyle = 'rgba(42, 18, 10, 0.55)'; ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(42, 18, 10, 0.55)'; ctx.lineWidth = state.size === 32 ? 1.2 : 1.6;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
 
-      if ((state.mode === 'fill' || state.mixedFillings) && !isCutaway) {
+      if ((state.mode === 'fill' || state.mixedFillings) && !isCutaway && state.size !== 32) {
         ctx.fillStyle = 'rgba(24, 14, 12, 0.82)';
         ctx.beginPath(); ctx.arc(x + r * 0.56, y + r * 0.56, 11, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = ballFill.badgeBg; ctx.lineWidth = 1.5; ctx.stroke();
@@ -601,7 +735,7 @@
       }
 
       if (isCutaway) {
-        if ((ballFillKey === 'chizuyaki' || ballFillKey === 'loaded' || state.sauce === 'cheese') && liftY > 10) {
+        if ((ballFillKey === 'chizuyaki' || ballFillKey === 'loaded' || state.counts.cheese > 0) && liftY > 10) {
           const sg = ctx.createLinearGradient(0, y + r * 0.4, 0, b.y + 8);
           sg.addColorStop(0, '#FFE37A'); sg.addColorStop(1, '#F5B82E');
           ctx.fillStyle = sg;
@@ -611,41 +745,48 @@
           ctx.lineTo(x + 6, b.y + 8);
           ctx.bezierCurveTo(x + 4, b.y - 6, x + 3 + sway, y + liftY * 0.55, x + 9, y + r * 0.45); ctx.closePath(); ctx.fill();
         }
-        const inGrad = ctx.createRadialGradient(x, y + 3, 3, x, y + 3, r * 0.72);
+        const cutR = Math.max(r, 34);
+        const inGrad = ctx.createRadialGradient(x, y + 3, 3, x, y + 3, cutR * 0.72);
         inGrad.addColorStop(0, '#FFF8E2'); inGrad.addColorStop(0.75, '#F6D896'); inGrad.addColorStop(1, '#D89A3F');
-        ctx.fillStyle = inGrad; ctx.beginPath(); ctx.arc(x, y + 2, r * 0.72, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = inGrad; ctx.beginPath(); ctx.arc(x, y + 2, cutR * 0.72, 0, Math.PI * 2); ctx.fill();
 
         if (ballFillKey === 'original' || ballFillKey === 'loaded') {
-          ctx.fillStyle = '#D64C6C'; ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 9 : 0), y + 2, r * 0.33, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#D64C6C'; ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 8 : 0), y + 2, cutR * 0.32, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#FFF2F4';
-          ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 12 : 4), y - 2, 3.8, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 5 : -4), y + 6, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 11 : 4), y - 2, 3.4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x - (ballFillKey === 'loaded' ? 4 : -4), y + 6, 2.7, 0, Math.PI * 2); ctx.fill();
         }
         if (ballFillKey === 'chizuyaki' || ballFillKey === 'loaded') {
-          ctx.fillStyle = '#F8C536'; ctx.beginPath(); ctx.arc(x + (ballFillKey === 'loaded' ? 10 : 0), y + 4, r * 0.34, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#F8C536'; ctx.beginPath(); ctx.arc(x + (ballFillKey === 'loaded' ? 9 : 0), y + 4, cutR * 0.33, 0, Math.PI * 2); ctx.fill();
         }
         if (ballFillKey === 'kaniyaki') {
-          ctx.fillStyle = '#FFF5F3'; ctx.strokeStyle = '#E14E42'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.roundRect(x - 16, y - 9, 32, 20, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FFF5F3'; ctx.strokeStyle = '#E14E42'; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.roundRect(x - 14, y - 8, 28, 18, 6); ctx.fill(); ctx.stroke();
         }
         if (ballFillKey === 'veggieyaki') {
-          ctx.fillStyle = '#987255'; ctx.beginPath(); ctx.arc(x, y + 2, 14, Math.PI, 0); ctx.fill();
-          ctx.fillStyle = '#E8D5C0'; ctx.fillRect(x - 4.5, y + 2, 9, 9);
+          ctx.fillStyle = '#987255'; ctx.beginPath(); ctx.arc(x, y + 2, 12, Math.PI, 0); ctx.fill();
+          ctx.fillStyle = '#E8D5C0'; ctx.fillRect(x - 4, y + 2, 8, 8);
           ctx.fillStyle = '#F5C73A';
-          ctx.beginPath(); ctx.arc(x - 12, y + 10, 4.5, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(x + 12, y + 9, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x - 10, y + 9, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(x + 10, y + 8, 4, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.strokeStyle = '#DEB075'; ctx.lineWidth = 5.8; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(x - r * 0.92, y + 5); ctx.lineTo(x + r * 2.4, y - r * 1.65); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x + r * 0.85, y + 13); ctx.lineTo(x + r * 2.6, y - r * 1.05); ctx.stroke();
+        /* Subtle red pickled ginger (beni-shoga) flecks inside every cutaway */
+        ctx.fillStyle = '#E14666';
+        ctx.beginPath(); ctx.roundRect(x - 14, y - 10, 7, 2.8, 1.4); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x + 7, y - 8, 6.5, 2.6, 1.3); ctx.fill();
 
-        const tagW = 204, tagH = 29;
-        const tagY = Math.max(46, y - r - 40);
+        ctx.strokeStyle = '#DEB075'; ctx.lineWidth = 5.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x - cutR * 0.92, y + 5); ctx.lineTo(x + cutR * 2.3, y - cutR * 1.55); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + cutR * 0.85, y + 13); ctx.lineTo(x + cutR * 2.5, y - cutR * 0.95); ctx.stroke();
+
+        const tagW = 210, tagH = 29;
+        const tagX = Math.max(tagW / 2 + 10, Math.min(W - tagW / 2 - 10, x));
+        const tagY = Math.max(46, y - cutR - 38);
         ctx.fillStyle = 'rgba(24, 14, 12, 0.92)';
-        ctx.beginPath(); ctx.roundRect(x - tagW / 2, tagY, tagW, tagH, 14.5); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(tagX - tagW / 2, tagY, tagW, tagH, 14.5); ctx.fill();
         ctx.strokeStyle = '#F58CA2'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = '#FCF4EC'; ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(ballFill.coreLabel, x, tagY + 19);
+        ctx.fillText(ballFill.coreLabel, tagX, tagY + 19);
       }
       ctx.restore();
     }
@@ -656,27 +797,28 @@
         const b = balls[i];
         if (b.id === state.inspectedIndex && state.inspectSpring.y > 8) continue;
         const dx = px - b.x, dy = py - (b.y + b.dropY), d2 = dx * dx + dy * dy;
-        if (d2 < b.r * b.r) lift = Math.max(lift, (Math.sqrt(b.r * b.r - d2) / b.r) * 11);
+        if (d2 < b.r * b.r) lift = Math.max(lift, (Math.sqrt(b.r * b.r - d2) / b.r) * (state.size === 32 ? 7 : 11));
       }
       return { x: px, y: py - lift };
     }
 
-    function drawAutoDrizzle() {
-      if (!balls.length || state.autoProgress <= 0) return;
-      const sauce = SAUCES[state.sauce];
+    function drawRowRibbon(ribbonStyle, progress, phaseShift, widthMult) {
+      if (!balls.length || progress <= 0) return;
       const rows = {};
       balls.forEach((b) => { (rows[b.row] = rows[b.row] || []).push(b); });
+      const baseW = state.size === 32 ? 4.2 : 6.2;
+      const rw = baseW * widthMult;
       ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       Object.values(rows).forEach((rowBalls) => {
         if (!rowBalls.length) return;
         const first = rowBalls[0], last = rowBalls[rowBalls.length - 1];
-        const startX = first.x - first.r * 0.82, endX = last.x + last.r * 0.82, baseRowY = first.y - first.r * 0.14;
-        const samples = 56, pts = [], waves = rowBalls.length * 2.5;
+        const startX = first.x - first.r * 0.82, endX = last.x + last.r * 0.82, baseRowY = first.y - first.r * (0.14 - phaseShift * 0.08);
+        const samples = state.size === 32 ? 72 : 56, pts = [], waves = rowBalls.length * 2.5;
         for (let i = 0; i <= samples; i++) {
           const t = i / samples;
-          pts.push(projectOntoDomes(startX + (endX - startX) * t, baseRowY + Math.sin(t * Math.PI * waves) * (first.r * 0.34)));
+          pts.push(projectOntoDomes(startX + (endX - startX) * t, baseRowY + Math.sin(t * Math.PI * waves + phaseShift) * (first.r * 0.34)));
         }
-        const count = Math.max(2, Math.floor(pts.length * state.autoProgress));
+        const count = Math.max(2, Math.floor(pts.length * progress));
         const traceSmooth = (yOff) => {
           ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y + yOff);
           for (let i = 1; i < count - 1; i++) {
@@ -684,11 +826,19 @@
           }
           ctx.lineTo(pts[count - 1].x, pts[count - 1].y + yOff);
         };
-        ctx.strokeStyle = 'rgba(24, 10, 4, 0.28)'; ctx.lineWidth = 8.5; traceSmooth(2.4); ctx.stroke();
-        ctx.strokeStyle = sauce.ribbon; ctx.lineWidth = 6.2; traceSmooth(0); ctx.stroke();
-        ctx.strokeStyle = sauce.highlight; ctx.globalAlpha = 0.58; ctx.lineWidth = 1.9; traceSmooth(-1.4); ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.strokeStyle = 'rgba(24, 10, 4, 0.28)'; ctx.lineWidth = rw + 2.2; traceSmooth(2.2); ctx.stroke();
+        ctx.strokeStyle = ribbonStyle.ribbon; ctx.lineWidth = rw; traceSmooth(0); ctx.stroke();
+        ctx.strokeStyle = ribbonStyle.highlight; ctx.globalAlpha = 0.58; ctx.lineWidth = Math.max(1.2, rw * 0.3); traceSmooth(-1.2); ctx.stroke(); ctx.globalAlpha = 1;
       });
       ctx.restore();
+    }
+
+    function drawAutoDrizzle() {
+      const sauce = SAUCES[state.sauce] || SAUCES.classic;
+      drawRowRibbon(sauce, state.autoProgress, 0, 1);
+      if (state.counts.cheese > 0 && state.cheeseTopProgress > 0) {
+        drawRowRibbon(CHEESE_RIBBON, state.cheeseTopProgress, 1.35, 0.88);
+      }
     }
 
     function drawHandStrokesAndSplats() {
@@ -711,7 +861,7 @@
 
     function drawSqueezeBottleTool() {
       if (state.mode !== 'drizzle' || !state.pointer.inside) return;
-      const s = SAUCES[state.sauce], x = state.pointer.px, y = state.pointer.py;
+      const s = SAUCES[state.sauce] || SAUCES.classic, x = state.pointer.px, y = state.pointer.py;
       const tilt = -0.45 + Math.max(-0.25, Math.min(0.25, state.pointer.vx * 0.015));
       const squeezeScale = state.pointer.down ? 0.88 : 1.0;
       ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
@@ -733,11 +883,7 @@
         else { p.x = targetX; p.y = targetY; }
         if (b.id === state.inspectedIndex && state.inspectSpring.y > 8) return;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        if (p.type === 'seaweed') { ctx.fillStyle = '#336B3B'; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.75); }
-        else if (p.type === 'sesame') { ctx.fillStyle = '#FFF2D6'; ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2); ctx.fill(); }
-        else if (p.type === 'onion') { ctx.fillStyle = '#53A647'; ctx.strokeStyle = '#2B5B25'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-        else if (p.type === 'ginger') { ctx.fillStyle = '#E14666'; ctx.beginPath(); ctx.roundRect(-p.size / 2, -2, p.size, 3.8, 2); ctx.fill(); }
-        else if (p.type === 'chili') { ctx.strokeStyle = '#DF2E20'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-p.size / 2, 0); ctx.quadraticCurveTo(0, -5, p.size / 2, 1); ctx.stroke(); }
+        if (p.type === 'seaweed') { ctx.fillStyle = '#2F6B36'; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.75); }
         ctx.restore();
       });
 
@@ -753,7 +899,6 @@
         }
         f.windX *= 0.94;
 
-        // Smooth C-infinity breathing lift (zero abrupt bounces)
         const ph = time * f.speed + f.phase;
         const wave = Math.sin(ph);
         const wave2 = Math.cos(ph * 0.68 + f.phase * 1.4);
@@ -818,6 +963,9 @@
         b.squash += (1 - b.squash) * 0.18;
       });
       if (state.autoProgress > 0 && state.autoProgress < 1) state.autoProgress = Math.min(1, state.autoProgress + 0.032);
+      if (state.counts.cheese > 0 && state.cheeseTopProgress > 0 && state.cheeseTopProgress < 1) {
+        state.cheeseTopProgress = Math.min(1, state.cheeseTopProgress + 0.036);
+      }
       const targetLift = state.inspectedIndex >= 0 ? 64 : 0;
       state.inspectSpring.vy = (state.inspectSpring.vy + (targetLift - state.inspectSpring.y) * 0.16) * 0.72;
       state.inspectSpring.y += state.inspectSpring.vy;
@@ -842,7 +990,7 @@
     function resizeCanvas(preserve) {
       const rect = viewport.getBoundingClientRect();
       if (rect.width < 40 || rect.height < 40) return;
-      W = Math.max(320, rect.width); H = Math.max(260, rect.height);
+      W = Math.max(300, rect.width); H = Math.max(250, rect.height);
       DPR = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -857,7 +1005,7 @@
     function hitTestBall(pt) {
       for (let i = balls.length - 1; i >= 0; i--) {
         const b = balls[i];
-        if (Math.hypot(pt.x - b.x, pt.y - (b.y + b.dropY)) <= b.r * 1.08) return b;
+        if (Math.hypot(pt.x - b.x, pt.y - (b.y + b.dropY)) <= b.r * 1.12) return b;
       }
       return null;
     }
@@ -874,7 +1022,7 @@
         if (dist > 3.5) {
           const targetW = Math.max(3.6, Math.min(9.8, 9.2 - dist * 0.16));
           pts.push({ x: pt.x, y: pt.y, w: prev ? prev.w * 0.55 + targetW * 0.45 : 6.5 });
-          if (Math.random() > 0.88) state.splats.push({ x: pt.x + (Math.random() - 0.5) * 18, y: pt.y + (Math.random() - 0.5) * 18, r: 1.4 + Math.random() * 2.2, color: SAUCES[state.sauce].ribbon });
+          if (Math.random() > 0.88) state.splats.push({ x: pt.x + (Math.random() - 0.5) * 18, y: pt.y + (Math.random() - 0.5) * 18, r: 1.4 + Math.random() * 2.2, color: (SAUCES[state.sauce] || SAUCES.classic).ribbon });
         }
       }
     });
@@ -892,7 +1040,7 @@
       state.pointer.px = pt.x; state.pointer.py = pt.y; state.pointer.inside = true; state.pointer.down = true;
       if (state.mode === 'drizzle') {
         state.activeStroke = { sauceKey: state.sauce, points: [{ x: pt.x, y: pt.y, w: 7.2 }] };
-        state.splats.push({ x: pt.x + 6, y: pt.y + 4, r: 2.2, color: SAUCES[state.sauce].ribbon });
+        state.splats.push({ x: pt.x + 6, y: pt.y + 4, r: 2.2, color: (SAUCES[state.sauce] || SAUCES.classic).ribbon });
         foley('squeeze');
       } else if (state.mode === 'fill') {
         const hit = hitTestBall(pt);
@@ -912,32 +1060,99 @@
       }
     });
 
+    function getOrderParts() {
+      const s = SAUCES[state.sauce] || SAUCES.classic;
+      const tally = {};
+      balls.forEach((b) => { tally[b.filling] = (tally[b.filling] || 0) + 1; });
+      const uniqueKeys = Object.keys(tally);
+      const isMixed = uniqueKeys.length > 1;
+      const fillingSummary = isMixed
+        ? uniqueKeys.map((k) => `${tally[k]}× ${FILLINGS[k].name}`).join(' + ')
+        : FILLINGS[state.filling].name;
+
+      const tops = [];
+      if (state.counts.bonito > 0) tops.push(`Bonito Flakes (${state.counts.bonito}×)`);
+      if (state.counts.seaweed > 0) tops.push(`Aonori Seaweed (${state.counts.seaweed}×)`);
+      if (state.counts.cheese > 0) tops.push('+ Cheese Sauce on top');
+
+      const dips = EXTRA_DIPS
+        .filter((d) => (state.extraDips[d.id] || 0) > 0)
+        .map((d) => `${state.extraDips[d.id]}× ${d.name}`);
+
+      const drinkObj = state.selectedDrink !== 'none' ? DRINKS[state.selectedDrink] : null;
+      const note = state.specialNote.trim();
+
+      return {
+        boxLabel: `${state.boxQty} × ${state.size}-pc ${state.size === 32 ? 'Party Pack' : 'Box'} (${fillingSummary})`,
+        sauceLabel: state.handStrokes.length ? `${s.name} + Hand-Squeezed` : s.name,
+        toppingsLabel: tops.length ? tops.join(', ') : 'No toppings',
+        dipsLabel: dips.length ? dips.join(', ') : '',
+        drinkLabel: drinkObj ? drinkObj.name : '',
+        note
+      };
+    }
+
     function getTicketSummary() {
-      return $('[data-role="ticket-line"]').textContent;
+      const p = getOrderParts();
+      const parts = [p.boxLabel, p.sauceLabel, p.toppingsLabel];
+      if (p.dipsLabel) parts.push(`Extra Dips: ${p.dipsLabel}`);
+      if (p.note) parts.push(`Note: ${p.note}`);
+      if (p.drinkLabel) parts.push(`Drink: ${p.drinkLabel}`);
+      return parts.join(' · ');
+    }
+
+    function getOrderDetailsText() {
+      const p = getOrderParts();
+      const lines = [
+        `• Box: ${p.boxLabel}`,
+        `• Sauce: ${p.sauceLabel}`,
+        `• Toppings: ${p.toppingsLabel}`
+      ];
+      if (p.dipsLabel) lines.push(`• Extra Dips: ${p.dipsLabel}`);
+      if (p.note) lines.push(`• Half & Half / Note: ${p.note}`);
+      if (p.drinkLabel) lines.push(`• Drink: ${p.drinkLabel}`);
+      return lines.join('\n');
     }
 
     function updateUI() {
-      const s = SAUCES[state.sauce];
+      const s = SAUCES[state.sauce] || SAUCES.classic;
       const tally = {};
       balls.forEach((b) => { tally[b.filling] = (tally[b.filling] || 0) + 1; });
       const uniqueKeys = Object.keys(tally);
       state.mixedFillings = uniqueKeys.length > 1;
-      const fillingSummary = state.mixedFillings
-        ? uniqueKeys.map((k) => `${tally[k]}× ${FILLINGS[k].name}`).join(' + ')
-        : FILLINGS[state.filling].name;
 
-      $('[data-role="hud-box"]').textContent = `${state.size}-Piece Boat`;
+      const qtyPrefix = state.boxQty > 1 ? `${state.boxQty} × ` : '';
+      $('[data-role="hud-box"]').textContent = `${qtyPrefix}${state.size}-Piece ${state.size === 32 ? 'Party Pack' : 'Boat'}`;
       $('[data-role="hud-filling"]').textContent = state.mixedFillings ? 'Custom Mixed Box' : FILLINGS[state.filling].name;
+      $('[data-role="qty-val"]').textContent = String(state.boxQty);
 
-      Object.keys(state.counts).forEach((k) => { const el = $(`[data-cnt="${k}"]`); if (el) el.textContent = state.counts[k]; });
+      /* Topping counters (3x bonito, 3x seaweed, 1x cheese) */
+      const maxMap = { bonito: 3, seaweed: 3, cheese: 1 };
+      Object.keys(maxMap).forEach((k) => {
+        const cnt = state.counts[k] || 0;
+        const el = $(`[data-cnt="${k}"]`);
+        if (el) el.textContent = `${cnt}/${maxMap[k]}`;
+        const btn = $(`[data-drop="${k}"]`);
+        if (btn) btn.setAttribute('aria-pressed', String(cnt > 0));
+      });
 
+      /* Extra dip quantities */
+      EXTRA_DIPS.forEach((d) => {
+        const qty = state.extraDips[d.id] || 0;
+        const qEl = $(`[data-dip-qty="${d.id}"]`);
+        if (qEl) qEl.textContent = String(qty);
+        const row = $(`[data-dip-row="${d.id}"]`);
+        if (row) row.classList.toggle('is-active', qty > 0);
+      });
+
+      /* Tuned Flavor Profile Radar */
       let avgU = 0, avgR = 0, avgH = 0, avgF = 0;
       balls.forEach((b) => { const bf = FILLINGS[b.filling]; avgU += bf.umami; avgR += bf.rich; avgH += bf.heat; avgF += bf.fresh; });
       const n = Math.max(1, balls.length);
-      const umami = Math.min(100, Math.round(avgU / n + s.umami + (state.counts.bonito ? 8 : 0) + (state.counts.seaweed ? 4 : 0)));
-      const rich  = Math.min(100, Math.round(avgR / n + s.rich + (state.handStrokes.length ? 6 : 0)));
-      const heat  = Math.min(100, Math.round(avgH / n + s.heat + (state.counts.chili ? 22 : 0)));
-      const fresh = Math.min(100, Math.round(avgF / n + s.fresh + (state.counts.onion ? 10 : 0) + (state.counts.ginger ? 8 : 0)));
+      const umami = Math.min(100, Math.round(avgU / n + s.umami + state.counts.bonito * 4 + state.counts.seaweed * 2 + (state.counts.cheese ? 2 : 0)));
+      const rich  = Math.min(100, Math.round(avgR / n + s.rich + (state.counts.bonito ? 2 : 0) + (state.counts.cheese ? 6 : 0) + (state.handStrokes.length ? 2 : 0)));
+      const heat  = Math.min(100, Math.round(avgH / n + s.heat));
+      const fresh = Math.min(100, Math.round(avgF / n + s.fresh + Math.min(2, state.counts.seaweed) * 4));
 
       $('[data-role="stat-umami"]').textContent = umami;
       $('[data-role="stat-rich"]').textContent = rich;
@@ -948,23 +1163,19 @@
         `65,${(65 - (umami / 100) * rMax).toFixed(1)} ${(65 + (rich / 100) * rMax).toFixed(1)},65 65,${(65 + (heat / 100) * rMax).toFixed(1)} ${(65 - (fresh / 100) * rMax).toFixed(1)},65`
       );
 
-      let dKey = 'ube';
-      if (heat >= 55) dKey = 'matcha';
-      else if (rich >= 90) dKey = 'peach';
-      else if (uniqueKeys.length === 1 && uniqueKeys[0] === 'veggieyaki') dKey = 'honeydew';
-      state.currentDrinkKey = dKey;
-      $('[data-role="pair-name"]').textContent = DRINKS[dKey].name;
-      $('[data-role="pair-desc"]').textContent = DRINKS[dKey].desc;
+      /* Opt-in Drink Pairing Panel (never auto-selects a drink) */
+      const activeDrink = DRINKS[state.selectedDrink] || DRINKS.none;
+      $('[data-role="pair-name"]').textContent = activeDrink.name;
+      $('[data-role="pair-desc"]').textContent = activeDrink.desc;
+      $$('[data-drink]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-drink') === state.selectedDrink));
+      });
 
       const allVeg = balls.every((b) => b.filling === 'veggieyaki') && state.counts.bonito === 0;
       const noSeafood = balls.every((b) => b.filling === 'chizuyaki' || b.filling === 'veggieyaki') && state.counts.bonito === 0;
       $('[data-role="ticket-diet"]').textContent = allVeg ? '🌱 100% Vegetarian' : noSeafood ? '🧀 Seafood-Free' : state.mixedFillings ? '✨ Custom Assorted' : FILLINGS[state.filling].diet;
 
-      const activeTops = Object.entries(state.counts).filter(([, c]) => c > 0).map(([k]) => ({
-        bonito: 'Bonito', onion: 'Green Onion', seaweed: 'Seaweed', ginger: 'Ginger', chili: 'Chili Threads', sesame: 'Sesame'
-      }[k]));
-      const drizzleNote = state.handStrokes.length ? `${s.name} + Hand-Squeezed Art` : s.name;
-      $('[data-role="ticket-line"]').textContent = `${state.size}-pc (${fillingSummary}) · ${drizzleNote} · ${activeTops.length ? activeTops.join(', ') : 'No toppings'} · Paired w/ ${DRINKS[dKey].name}`;
+      $('[data-role="ticket-line"]').textContent = getTicketSummary();
 
       const showUndo = state.handStrokes.length > 0;
       $('[data-role="undo-stroke"]').style.display = showUndo ? 'inline-flex' : 'none';
@@ -989,15 +1200,29 @@
 
     function applyPreset(key) {
       state.handStrokes = []; state.splats = []; state.inspectedIndex = -1;
-      if (key === 'osaka') { state.size = 8; state.filling = 'original'; state.sauce = 'classic'; computeBalls(false); seedDefaultToppings(); }
-      else if (key === 'cheese') { state.size = 8; state.filling = 'chizuyaki'; state.sauce = 'garlic'; computeBalls(false); state.particles = []; state.bonitos = []; state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 }; spawnTopping('onion', 16); spawnTopping('seaweed', 24); spawnTopping('sesame', 24); state.particles.forEach((p) => { p.settled = true; }); }
-      else if (key === 'volcano') { state.size = 8; state.filling = 'loaded'; state.sauce = 'spicy'; computeBalls(false); seedDefaultToppings(); spawnTopping('chili', 18); state.particles.forEach((p) => { p.settled = true; }); }
-      else if (key === 'garden') { state.size = 6; state.filling = 'veggieyaki'; state.sauce = 'wasabi'; computeBalls(false); state.particles = []; state.bonitos = []; state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 }; spawnTopping('onion', 16); spawnTopping('seaweed', 26); spawnTopping('ginger', 12); spawnTopping('sesame', 22); state.particles.forEach((p) => { p.settled = true; }); }
-      else if (key === 'sampler') { state.size = 8; state.sauce = 'classic'; computeBalls(false); const cycle = ['original', 'chizuyaki', 'kaniyaki', 'veggieyaki']; balls.forEach((b, i) => { b.filling = cycle[i % 4]; }); state.mixedFillings = true; seedDefaultToppings(); }
+      if (key === 'classic') {
+        state.size = 8; state.filling = 'original'; state.sauce = 'classic';
+        computeBalls(false); seedDefaultToppings({ bonito: 1, seaweed: 1, cheese: 0 });
+      } else if (key === 'mild') {
+        state.size = 8; state.filling = 'kaniyaki'; state.sauce = 'mild';
+        computeBalls(false); seedDefaultToppings({ bonito: 1, seaweed: 1, cheese: 0 });
+      } else if (key === 'spicy') {
+        state.size = 8; state.filling = 'loaded'; state.sauce = 'spicy';
+        computeBalls(false); seedDefaultToppings({ bonito: 1, seaweed: 1, cheese: 0 });
+      } else if (key === 'garlic') {
+        state.size = 8; state.filling = 'chizuyaki'; state.sauce = 'garlic';
+        computeBalls(false); seedDefaultToppings({ bonito: 0, seaweed: 1, cheese: 1 });
+      } else if (key === 'sesame') {
+        state.size = 6; state.filling = 'veggieyaki'; state.sauce = 'sesame';
+        computeBalls(false); seedDefaultToppings({ bonito: 0, seaweed: 2, cheese: 0 });
+      }
       $$('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.getAttribute('data-size')) === state.size)));
       $$('[data-filling]').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-filling') === state.filling)));
       $$('[data-sauce]').forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute('data-sauce') === state.sauce)));
-      state.autoProgress = 0.01; foley('squeeze'); updateUI(); showToast('Loaded Chef Signature Combo!');
+      state.autoProgress = 0.01;
+      if (state.counts.cheese > 0) state.cheeseTopProgress = 0.01;
+      foley('squeeze'); updateUI();
+      showToast(`Loaded ${(SAUCES[state.sauce] || SAUCES.classic).name} combo!`);
     }
 
     function loadFilling(fillingKey) {
@@ -1016,21 +1241,26 @@
       const ectx = exp.getContext('2d');
       ectx.fillStyle = '#FFF9F2'; ectx.fillRect(0, 0, 920, 1060);
       ectx.fillStyle = '#2E1B16'; ectx.fillRect(0, 0, 920, 150);
-      ectx.fillStyle = '#F58CA2'; ectx.font = '800 18px -apple-system, sans-serif'; ectx.fillText('HACHI TAKOYAKI · EDMONTON, ALBERTA', 54, 58);
+      ectx.fillStyle = '#F58CA2'; ectx.font = '800 18px -apple-system, sans-serif'; ectx.fillText('HACHI TAKOYAKI · EDMONTON, ALBERTA · SINCE 2021', 54, 58);
       ectx.fillStyle = '#FCF4EC'; ectx.font = '800 40px ui-rounded, -apple-system, sans-serif'; ectx.fillText('My Custom Hachi Order Card', 54, 108);
       ectx.save(); ectx.beginPath(); ectx.roundRect(48, 184, 824, 540, 28); ectx.clip();
       ectx.drawImage(canvas, 0, 0, canvas.width, canvas.height, 48, 184, 824, 540); ectx.restore();
-      ectx.fillStyle = '#2F1914'; ectx.font = '800 27px ui-rounded, -apple-system, sans-serif';
-      ectx.fillText(`${state.size}-Piece ${state.mixedFillings ? 'Custom Mixed Box' : FILLINGS[state.filling].name}`, 54, 780);
-      ectx.fillStyle = '#6A4C44'; ectx.font = '600 20px -apple-system, sans-serif';
-      ectx.fillText(getTicketSummary().slice(0, 74), 54, 820);
+      ectx.fillStyle = '#2F1914'; ectx.font = '800 26px ui-rounded, -apple-system, sans-serif';
+      const p = getOrderParts();
+      ectx.fillText(p.boxLabel.slice(0, 56), 54, 780);
+      ectx.fillStyle = '#6A4C44'; ectx.font = '600 19px -apple-system, sans-serif';
+      ectx.fillText(`${p.sauceLabel} · ${p.toppingsLabel}`.slice(0, 74), 54, 818);
       ectx.fillStyle = '#FCE8EC'; ectx.beginPath(); ectx.roundRect(54, 854, 812, 86, 20); ectx.fill();
-      ectx.fillStyle = '#E14666'; ectx.font = '800 15px -apple-system, sans-serif'; ectx.fillText('PAIRED HACHI DRINK', 80, 888);
-      ectx.fillStyle = '#2F1914'; ectx.font = '800 24px ui-rounded, -apple-system, sans-serif';
-      ectx.fillText(DRINKS[state.currentDrinkKey].name + '  ·  hachitakoyaki.ca', 80, 922);
+      ectx.fillStyle = '#E14666'; ectx.font = '800 15px -apple-system, sans-serif';
+      ectx.fillText(p.drinkLabel ? 'PAIRED HACHI DRINK' : 'EXTRA DIPS & NOTES', 80, 888);
+      ectx.fillStyle = '#2F1914'; ectx.font = '800 22px ui-rounded, -apple-system, sans-serif';
+      const footerLine = p.drinkLabel
+        ? `${p.drinkLabel}  ·  hachitakoyaki.ca`
+        : `${p.dipsLabel || p.note || 'No drink added'}  ·  hachitakoyaki.ca`;
+      ectx.fillText(footerLine.slice(0, 62), 80, 922);
       ectx.fillStyle = '#876C65'; ectx.font = '600 18px -apple-system, sans-serif';
-      ectx.fillText('Show this card at the Hachi Takoyaki truck window · @hachitakoyaki_yeg', 54, 1005);
-      const a = document.createElement('a'); a.download = `hachi-takoyaki-${state.size}pcs-order.png`; a.href = exp.toDataURL('image/png'); a.click();
+      ectx.fillText('Show this card at the Hachi Takoyaki window or DM @hachitakoyaki_yeg', 54, 1005);
+      const a = document.createElement('a'); a.download = `hachi-takoyaki-${state.boxQty}x${state.size}pcs-order.png`; a.href = exp.toDataURL('image/png'); a.click();
       foley('clack'); showToast('Saved your Hachi Order Card PNG!');
     }
 
@@ -1040,8 +1270,21 @@
       state.size = Number(b.getAttribute('data-size'));
       $$('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       state.inspectedIndex = -1; state.handStrokes = []; state.splats = [];
-      computeBalls(false); seedDefaultToppings(); state.autoProgress = 0.01; foley('clack'); updateUI();
+      const savedCounts = { ...state.counts };
+      computeBalls(false);
+      seedDefaultToppings(savedCounts);
+      state.autoProgress = 0.01;
+      if (state.counts.cheese > 0) state.cheeseTopProgress = 0.01;
+      foley('clack'); updateUI();
     }));
+
+    $('[data-role="qty-dec"]').addEventListener('click', () => {
+      if (state.boxQty > 1) { state.boxQty -= 1; foley('clack'); updateUI(); }
+    });
+    $('[data-role="qty-inc"]').addEventListener('click', () => {
+      if (state.boxQty < 20) { state.boxQty += 1; foley('clack'); updateUI(); }
+    });
+
     $$('[data-filling]').forEach((b) => b.addEventListener('click', () => {
       state.filling = b.getAttribute('data-filling');
       $$('[data-filling]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -1054,7 +1297,36 @@
       if (state.mode !== 'drizzle') state.autoProgress = 0.01;
       foley('squeeze'); updateUI();
     }));
-    $$('[data-drop]').forEach((b) => b.addEventListener('click', () => spawnTopping(b.getAttribute('data-drop'))));
+    $$('[data-drop]').forEach((b) => b.addEventListener('click', () => addToppingLayer(b.getAttribute('data-drop'))));
+
+    $$('[data-dip-inc]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-dip-inc');
+      state.extraDips[id] = Math.min(10, (state.extraDips[id] || 0) + 1);
+      foley('clack'); updateUI();
+    }));
+    $$('[data-dip-dec]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-dip-dec');
+      state.extraDips[id] = Math.max(0, (state.extraDips[id] || 0) - 1);
+      foley('clack'); updateUI();
+    }));
+
+    $$('[data-drink]').forEach((b) => b.addEventListener('click', () => {
+      const key = b.getAttribute('data-drink');
+      if (!DRINKS[key]) return;
+      state.selectedDrink = key;
+      state.showDrink = key !== 'none';
+      computeBalls(true);
+      foley('clack');
+      updateUI();
+    }));
+
+    const noteInput = $('[data-role="special-note"]');
+    if (noteInput) {
+      noteInput.addEventListener('input', () => {
+        state.specialNote = noteInput.value;
+        updateUI();
+      });
+    }
 
     $('[data-role="scene"]').addEventListener('click', (e) => {
       state.scene = state.scene === 'night' ? 'day' : 'night';
@@ -1064,17 +1336,20 @@
       e.currentTarget.textContent = isDay ? '☀️ Scene: YEG Market' : '🏮 Scene: Osaka Night';
       foley('clack');
     });
-    $('[data-role="show-drink"]').addEventListener('click', (e) => {
-      state.showDrink = !state.showDrink;
-      e.currentTarget.setAttribute('aria-pressed', String(state.showDrink));
-      e.currentTarget.textContent = state.showDrink ? '🥤 Cup On Table' : '🥤 Show Drink Cup';
-      computeBalls(true); foley('clack');
-    });
     $('[data-role="cook"]').addEventListener('click', () => { triggerCookSequence(); showToast('Fresh batch sizzling off the griddle!'); });
-    $('[data-role="clear-toppings"]').addEventListener('click', () => { state.particles = []; state.bonitos = []; state.counts = { bonito: 0, onion: 0, seaweed: 0, ginger: 0, chili: 0, sesame: 0 }; foley('clack'); updateUI(); });
+    $('[data-role="clear-toppings"]').addEventListener('click', () => {
+      state.particles = []; state.bonitos = [];
+      state.counts = { bonito: 0, seaweed: 0, cheese: 0 };
+      state.cheeseTopProgress = 0;
+      foley('clack'); updateUI();
+    });
     $('[data-role="undo-stroke"]').addEventListener('click', () => { state.handStrokes.pop(); foley('clack'); updateUI(); });
     $('[data-role="clear-strokes"]').addEventListener('click', () => { state.handStrokes = []; state.splats = []; foley('clack'); updateUI(); });
-    $('[data-role="replay-auto"]').addEventListener('click', () => { state.autoProgress = 0.01; foley('squeeze'); });
+    $('[data-role="replay-auto"]').addEventListener('click', () => {
+      state.autoProgress = 0.01;
+      if (state.counts.cheese > 0) state.cheeseTopProgress = 0.01;
+      foley('squeeze');
+    });
     $('[data-role="audio"]').addEventListener('click', (e) => {
       audioEnabled = !audioEnabled;
       e.currentTarget.setAttribute('aria-pressed', String(audioEnabled));
@@ -1082,7 +1357,7 @@
       if (audioEnabled) { ensureAudio(); setSizzleLevel(0.012); foley('clack'); } else setSizzleLevel(0);
     });
     $('[data-role="surprise"]').addEventListener('click', () => {
-      const presets = ['osaka', 'cheese', 'volcano', 'garden', 'sampler'];
+      const presets = ['classic', 'mild', 'spicy', 'garlic', 'sesame'];
       applyPreset(presets[Math.floor(Math.random() * presets.length)]);
     });
     $('[data-role="download"]').addEventListener('click', exportOrderCard);
@@ -1109,11 +1384,18 @@
 
     resizeCanvas(false);
     initSteam();
-    seedDefaultToppings();
+    seedDefaultToppings({ bonito: 1, seaweed: 1, cheese: 0 });
     state.autoProgress = 0.01;
     updateUI();
     rafId = requestAnimationFrame(renderFrame);
 
-    return { loadFilling, applyPreset, getTicketSummary, resize: () => resizeCanvas(true), destroy: () => { if (rafId) cancelAnimationFrame(rafId); if (ro) ro.disconnect(); } };
+    return {
+      loadFilling,
+      applyPreset,
+      getTicketSummary,
+      getOrderDetailsText,
+      resize: () => resizeCanvas(true),
+      destroy: () => { if (rafId) cancelAnimationFrame(rafId); if (ro) ro.disconnect(); }
+    };
   };
 })();

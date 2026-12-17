@@ -306,29 +306,43 @@
   background: rgba(252, 244, 236, 0.05);
   border: 1px solid rgba(252, 244, 236, 0.11);
   border-radius: 16px;
-  padding: 11px 14px;
+  padding: 12px 14px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  gap: 9px;
 }
+.hatelier-pairing-top { display: flex; flex-direction: column; gap: 2px; }
 .hatelier.is-day .hatelier-pairing { background: #FFF; border-color: rgba(47, 25, 20, 0.1); }
 .hatelier-peye { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #F58CA2; display: block; }
 .hatelier.is-day .hatelier-peye { color: #E14666; }
 .hatelier-ptitle { font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; font-size: 0.98rem; font-weight: 800; }
-.hatelier-pdesc { font-size: 0.76rem; opacity: 0.84; margin-top: 2px; line-height: 1.4; }
-.hatelier-drink-btn {
-  padding: 6px 11px;
-  border-radius: 999px;
-  border: 1.5px solid #E14666;
-  background: transparent;
-  color: #F7B0BF;
-  font-size: 0.73rem;
-  font-weight: 800;
-  white-space: nowrap;
+.hatelier-pdesc { font-size: 0.76rem; opacity: 0.84; margin: 2px 0 0; line-height: 1.4; }
+.hatelier-drink-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
-.hatelier.is-day .hatelier-drink-btn { color: #E14666; }
-.hatelier-drink-btn[aria-pressed="true"] { background: #E14666; color: #FFF; }
+.hatelier-dpill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 244, 236, 0.2);
+  background: rgba(252, 244, 236, 0.06);
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+.hatelier.is-day .hatelier-dpill {
+  background: #FFF9F2;
+  border-color: rgba(47, 25, 20, 0.18);
+  color: #2F1914;
+}
+.hatelier-dpill:hover { border-color: #E14666; }
+.hatelier-dpill[aria-pressed="true"] {
+  background: #E14666;
+  border-color: #E14666;
+  color: #FFF;
+}
 
 /* Right Inspector Controls */
 .hatelier-inspector {
@@ -386,7 +400,7 @@
 
 .hatelier-drops { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .hatelier-drop {
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 12px;
   border: 1.5px solid rgba(47, 25, 20, 0.14);
   background: #FFFFFF;
@@ -399,8 +413,95 @@
   gap: 6px;
   transition: all 0.15s ease;
 }
+.hatelier-drop--full { grid-column: 1 / -1; }
 .hatelier-drop:hover { border-color: #E14666; background: #FCE8EC; transform: translateY(-1px); }
-.hatelier-dcount { background: #FBEFE3; color: #8A4A1C; padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+.hatelier-drop[aria-pressed="true"] { border-color: #E14666; }
+.hatelier-dcount { background: #FBEFE3; color: #8A4A1C; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+
+/* Box Quantity Stepper + Extra Dipping Sauces + Half & Half Note */
+.hatelier-size-qty { display: flex; flex-direction: column; gap: 8px; }
+.hatelier-qty-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 11px;
+  border-radius: 13px;
+  background: #FBEFE3;
+  border: 1px solid rgba(47, 25, 20, 0.12);
+}
+.hatelier-qty-lbl { font-size: 0.78rem; font-weight: 700; color: #6A4C44; }
+.hatelier-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hatelier-stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(47, 25, 20, 0.2);
+  background: #FFFFFF;
+  color: #2F1914;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.14s ease;
+}
+.hatelier-stepper button:hover { background: #E14666; border-color: #E14666; color: #FFF; }
+.hatelier-stepper strong,
+.hatelier-stepper span { min-width: 18px; text-align: center; font-size: 0.84rem; font-weight: 800; }
+.hatelier-stepper--sm { gap: 5px; }
+.hatelier-stepper--sm button { width: 24px; height: 24px; font-size: 0.84rem; }
+.hatelier-stepper--sm span { min-width: 15px; font-size: 0.76rem; }
+
+.hatelier-dips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.hatelier-dip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(47, 25, 20, 0.12);
+  background: #FFFFFF;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hatelier-dip.is-active {
+  border-color: #E14666;
+  background: #FCE8EC;
+}
+.hatelier-dip-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  min-width: 0;
+}
+.hatelier-dip-name .hatelier-swatch { flex-shrink: 0; }
+
+.hatelier-note-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(47, 25, 20, 0.16);
+  background: #FFFFFF;
+  color: #2F1914;
+  font: inherit;
+  font-size: 0.82rem;
+  transition: border-color 0.15s ease;
+}
+.hatelier-note-input:focus { outline: none; border-color: #E14666; }
 
 /* Receipt Box */
 .hatelier-receipt {
@@ -458,7 +559,7 @@
 }
 @media (max-width: 640px) {
   .hatelier-telemetry { grid-template-columns: 1fr; }
-  .hatelier-pairing { flex-direction: column; align-items: flex-start; }
-  .hatelier-drops { grid-template-columns: 1fr; }
+  .hatelier-drops,
+  .hatelier-dips-grid { grid-template-columns: 1fr; }
   .hatelier-viewport { aspect-ratio: 4 / 3; min-height: 295px; }
 }
