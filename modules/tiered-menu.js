@@ -12,13 +12,19 @@
     if (!container || !window.HACHI_DATA) return null;
     const opts = Object.assign({
       photoDir: 'photos-vibrant',
+      photoOverrides: null,
       onTryInAtelier: null,
       onAddToQuote: null,
       onOrderDirect: null
     }, options || {});
 
     const DATA = window.HACHI_DATA;
-    const swapPhoto = (p) => p ? p.replace('/assets/images/photos/', `/assets/images/${opts.photoDir}/`) : '';
+    const swapPhoto = (p, itemId) => {
+      if (itemId && opts.photoOverrides && opts.photoOverrides[itemId]) {
+        return opts.photoOverrides[itemId];
+      }
+      return p ? p.replace('/assets/images/photos/', `/assets/images/${opts.photoDir}/`) : '';
+    };
 
     const coreItems = DATA.menu.filter((m) => CORE_IDS.has(m.id));
     const vaultItems = DATA.menu.filter((m) => !CORE_IDS.has(m.id));
@@ -61,7 +67,7 @@
     }
 
     function cardHTML(item, isVault) {
-      const imgSrc = swapPhoto(item.img);
+      const imgSrc = swapPhoto(item.img, item.id);
       const isDrink = item.cat === 'drinks';
       const toneClass = item.id === 'ube-matcha-cloud' ? 'tm-card--ube tm-card--drink'
         : item.id === 'ube-cloud' ? 'tm-card--berry tm-card--drink'
@@ -110,15 +116,15 @@
           html += `
             <div class="tm-birria-spotlight">
               <div class="tm-birria-media">
-                <img src="${swapPhoto(b.img)}" alt="${b.alt}" loading="lazy">
-                <span class="tm-pill">Co-Signature Star · Always on Truck</span>
+                <img src="${swapPhoto(b.img, b.id)}" alt="${b.alt}" loading="lazy">
+                <span class="tm-pill">Co-Signature Star · Halal Beef</span>
               </div>
               <div class="tm-birria-copy">
                 <span class="tm-kicker">🔥 Co-Star Alongside Takoyaki</span>
                 <h3>${b.title}</h3>
                 <p>${b.desc}</p>
                 <div class="tm-birria-highlights">
-                  <span>🌶 Slow-Braised Savory Beef</span>
+                  <span>🥩 Made w/ Halal Beef</span>
                   <span>🧀 Crispy Melted Cheese Crust</span>
                   <span>🥣 Served Hot w/ Rich Consommé</span>
                 </div>
