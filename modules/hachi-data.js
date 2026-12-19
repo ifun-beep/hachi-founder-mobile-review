@@ -233,8 +233,8 @@ window.HACHI_DATA = {
       title: 'Hachi Quesabirria Tacos',
       meta: 'Truck Special',
       sizes: 'Served w/ Consommé',
-      desc: 'Rich, savory, melty slow-braised beef street tacos griddled crisp and served with warm consommé—featured at select truck pop-ups and seasonal events.',
-      tags: ['Rotating Special', 'No Seafood'],
+      desc: 'Rich, savory, melty slow-braised Halal beef street tacos griddled crisp and gluten-free, served hot with warm consommé—featured at select truck pop-ups and seasonal events.',
+      tags: ['Halal & Gluten-Free', 'No Seafood'],
       diet: ['no-seafood', 'bestseller'],
       img: '/assets/images/photos-vibrant/menu-quesabirria.jpg',
       alt: 'Four crispy golden Hachi Quesabirria Tacos filled with braised beef, melted cheese, onion, and cilantro'

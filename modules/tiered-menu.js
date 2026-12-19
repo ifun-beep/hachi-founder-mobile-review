@@ -117,14 +117,15 @@
             <div class="tm-birria-spotlight">
               <div class="tm-birria-media">
                 <img src="${swapPhoto(b.img, b.id)}" alt="${b.alt}" loading="lazy">
-                <span class="tm-pill">Co-Signature Star · Halal Beef</span>
+                <span class="tm-pill">Co-Signature Star · Halal &amp; Gluten-Free</span>
               </div>
               <div class="tm-birria-copy">
                 <span class="tm-kicker">Co-Star Alongside Takoyaki</span>
                 <h3>${b.title}</h3>
                 <p>${b.desc}</p>
                 <div class="tm-birria-highlights">
-                  <span>Made w/ Halal Beef</span>
+                  <span>Halal Beef</span>
+                  <span>Gluten-Free</span>
                   <span>Crispy Melted Cheese Crust</span>
                   <span>Served Hot w/ Rich Consommé</span>
                 </div>
