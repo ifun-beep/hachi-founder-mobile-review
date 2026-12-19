@@ -1014,7 +1014,7 @@
         <div class="reel-shell">
           <div class="reel-steps" id="reel-steps"></div>
           <div class="reel-viewer">
-            <img id="reel-img" src="../assets/images/photos-vibrant/craft-1-batter.jpg" alt="Pouring fresh batter">
+            <img id="reel-img" src="../assets/images/photos-v3/craft-1-batter.jpg" alt="Pouring fresh batter">
             <div class="reel-caption" id="reel-caption"><strong>Step 01 · Savory House Batter:</strong> Poured fresh onto oiled cast-iron pans for a crisp, delicate golden crust.</div>
           </div>
         </div>
@@ -1065,7 +1065,7 @@
 
           <article class="seo-card">
             <div class="seo-card__img">
-              <img src="../assets/images/photos-vibrant/takoyaki-all-fillings.jpg" alt="32-piece mixed takoyaki party pan prepared for Edmonton office catering" loading="lazy">
+              <img src="../assets/images/photos-v3/craft-all-fillings.jpg" alt="Cast-iron takoyaki pan loaded with octopus, crab stick, cheese cubes, mushroom, corn, and red pickled ginger" loading="lazy">
               <span class="seo-card__tag">Downtown YEG · Catering Proof</span>
             </div>
             <div class="seo-card__body">
@@ -1198,7 +1198,7 @@
   <script>
     (function () {
       const DATA = window.HACHI_DATA;
-      const toVibrant = (p) => !p ? '' : (p.includes('/photos-vibrant/') ? p : p.replace('/assets/images/photos/', '/assets/images/photos-vibrant/'));
+      const toVibrant = (p) => !p ? '' : (p.includes('/photos-v3/') || p.includes('/photos-vibrant/') ? p : p.replace('/assets/images/photos/', '/assets/images/photos-vibrant/'));
 
       const catering = window.mountHachiCatering(document.getElementById('catering-mount'));
       const atelier = window.mountHachiAtelier(document.getElementById('atelier-mount'), {

@@ -50,9 +50,9 @@
         <div class="tm-diets" role="group" aria-label="Dietary filter">
           <span class="tm-diet-lbl">Dietary:</span>
           <button class="tm-diet is-active" type="button" data-diet="any" aria-pressed="true">Everything</button>
-          <button class="tm-diet" type="button" data-diet="bestseller" aria-pressed="false">★ Best Sellers</button>
-          <button class="tm-diet" type="button" data-diet="no-seafood" aria-pressed="false">🧀 No Seafood</button>
-          <button class="tm-diet" type="button" data-diet="vegetarian" aria-pressed="false">🌱 Vegetarian</button>
+          <button class="tm-diet" type="button" data-diet="bestseller" aria-pressed="false">Fan Favorites</button>
+          <button class="tm-diet" type="button" data-diet="no-seafood" aria-pressed="false">No Seafood</button>
+          <button class="tm-diet" type="button" data-diet="vegetarian" aria-pressed="false">Vegetarian</button>
         </div>
         <a class="tm-uber-link" href="${DATA.brand.instagram}" target="_blank" rel="noopener" data-order-direct="Small Order">Order via IG DM or Phone →</a>
       </div>
@@ -94,7 +94,7 @@
               ${isVault
                 ? `<button class="tm-cta-link" type="button" data-add-quote="${item.title}">+ Add to Event Quote</button>`
                 : item.atelierFilling
-                  ? `<button class="tm-cta-link" type="button" data-try="${item.atelierFilling}">✨ Build in Atelier →</button>`
+                  ? `<button class="tm-cta-link" type="button" data-try="${item.atelierFilling}">Build in Atelier →</button>`
                   : `<a class="tm-cta-link" href="${DATA.brand.instagram}" target="_blank" rel="noopener" data-order-direct="${item.title}">Order via IG / Phone →</a>`}
             </div>
           </div>
@@ -120,13 +120,13 @@
                 <span class="tm-pill">Co-Signature Star · Halal Beef</span>
               </div>
               <div class="tm-birria-copy">
-                <span class="tm-kicker">🔥 Co-Star Alongside Takoyaki</span>
+                <span class="tm-kicker">Co-Star Alongside Takoyaki</span>
                 <h3>${b.title}</h3>
                 <p>${b.desc}</p>
                 <div class="tm-birria-highlights">
-                  <span>🥩 Made w/ Halal Beef</span>
-                  <span>🧀 Crispy Melted Cheese Crust</span>
-                  <span>🥣 Served Hot w/ Rich Consommé</span>
+                  <span>Made w/ Halal Beef</span>
+                  <span>Crispy Melted Cheese Crust</span>
+                  <span>Served Hot w/ Rich Consommé</span>
                 </div>
                 <div class="tm-birria-acts">
                   <a class="btn-c btn-c--primary btn-c--sm" href="${DATA.brand.instagram}" target="_blank" rel="noopener" data-order-direct="Hachi Quesabirria Tacos">Order via IG / Phone</a>
@@ -142,7 +142,7 @@
           html += `
             <div class="tm-group-head">
               <div>
-                <h3>🐙 Signature Osaka-Style Takoyaki</h3>
+                <h3>Signature Osaka-Style Takoyaki</h3>
                 <p>Available in 4 · 6 · 8 pcs · Party Pack (32 pcs) · Choice of 5 house sauces</p>
               </div>
             </div>
@@ -159,7 +159,7 @@
           html += `
             <div class="tm-group-head" style="margin-top:34px;">
               <div>
-                <h3>🧋 Signature Cloud Drinks</h3>
+                <h3>Signature Cloud Drinks</h3>
                 <p>Velvety whipped clouds in all 3 signature flavors — Ube Matcha, Matcha Strawberry &amp; Strawberry Ube</p>
               </div>
             </div>
@@ -178,14 +178,14 @@
         bodyEl.innerHTML = `
           <div class="tm-vault-banner">
             <div>
-              <span class="tm-kicker">✨ Specialty &amp; Catering Vault</span>
+              <span class="tm-kicker">Specialty &amp; Catering Vault</span>
               <h3>Rotating Pop-Up Drops · Always Guaranteed for Private Events</h3>
               <p>At our daily truck window, we focus on piping-hot Takoyaki, Quesabirria &amp; Cloud Drinks so your line moves fast. Our Specialty Vault dishes &amp; Refreshers appear at select pop-ups—and are <strong>100% available anytime for Catering &amp; Group Pre-Orders!</strong></p>
             </div>
             <a class="btn-c btn-c--primary btn-c--sm" href="#catering">Plan a Catering Menu ↓</a>
           </div>
-          ${foods.length ? `<div class="tm-group-head"><div><h3>🥢 Specialty Street Foods &amp; Sweets</h3><p>Tap "+ Add to Event Quote" on any dish to include it in your catering inquiry</p></div></div><div class="tm-grid">${foods.map((it) => cardHTML(it, true)).join('')}</div>` : ''}
-          ${refreshers.length ? `<div class="tm-group-head" style="margin-top:32px;"><div><h3>🧊 Chilled Fruit Refreshers</h3><p>Crisp iced Honeydew &amp; Peach Refreshers — seasonal pop-ups &amp; full-time catering bar option</p></div></div><div class="tm-grid tm-grid--2">${refreshers.map((it) => cardHTML(it, true)).join('')}</div>` : ''}
+          ${foods.length ? `<div class="tm-group-head"><div><h3>Specialty Street Foods &amp; Sweets</h3><p>Tap "+ Add to Event Quote" on any dish to include it in your catering inquiry</p></div></div><div class="tm-grid">${foods.map((it) => cardHTML(it, true)).join('')}</div>` : ''}
+          ${refreshers.length ? `<div class="tm-group-head" style="margin-top:32px;"><div><h3>Chilled Fruit Refreshers</h3><p>Crisp iced Honeydew &amp; Peach Refreshers — seasonal pop-ups &amp; full-time catering bar option</p></div></div><div class="tm-grid tm-grid--2">${refreshers.map((it) => cardHTML(it, true)).join('')}</div>` : ''}
           ${!list.length ? `<div class="tm-empty">No specialty items match that dietary filter—try <strong>Everything</strong>.</div>` : ''}
         `;
       }

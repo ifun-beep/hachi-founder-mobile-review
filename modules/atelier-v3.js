@@ -11,11 +11,11 @@
   'use strict';
 
   const FILLINGS = {
-    original:   { short: '🐙', name: 'Original Octopus', diet: 'Seafood · Classic', umami: 86, rich: 85, heat: 12, fresh: 88, coreLabel: 'Octopus & Pickled Ginger', badgeBg: '#D64C6C' },
-    chizuyaki:  { short: '🧀', name: 'Chizuyaki',        diet: 'No Seafood · Cheesy', umami: 78, rich: 92, heat: 8,  fresh: 82, coreLabel: 'Molten Cheese & Ginger', badgeBg: '#E6A119' },
-    kaniyaki:   { short: '🦀', name: 'Kaniyaki',         diet: 'Seafood · Sweet Crab', umami: 84, rich: 84, heat: 10, fresh: 88, coreLabel: 'Sweet Crab & Pickled Ginger', badgeBg: '#E25949' },
-    veggieyaki: { short: '🍄', name: 'Veggieyaki',       diet: 'Vegetarian Friendly', umami: 80, rich: 76, heat: 10, fresh: 94, coreLabel: 'Mushroom, Corn & Ginger', badgeBg: '#588B4E' },
-    loaded:     { short: '✨', name: 'Loaded All-In',    diet: 'All-In House Special', umami: 92, rich: 93, heat: 16, fresh: 90, coreLabel: 'Octopus, Crab, Cheese & Corn', badgeBg: '#8652B8' }
+    original:   { short: 'O', name: 'Original Octopus', diet: 'Seafood · Classic', umami: 86, rich: 85, heat: 12, fresh: 88, coreLabel: 'Octopus & Pickled Ginger', badgeBg: '#D64C6C' },
+    chizuyaki:  { short: 'C', name: 'Chizuyaki',        diet: 'No Seafood · Cheesy', umami: 78, rich: 92, heat: 8,  fresh: 82, coreLabel: 'Molten Cheese & Ginger', badgeBg: '#E6A119' },
+    kaniyaki:   { short: 'K', name: 'Kaniyaki',         diet: 'Seafood · Sweet Crab', umami: 84, rich: 84, heat: 10, fresh: 88, coreLabel: 'Sweet Crab & Pickled Ginger', badgeBg: '#E25949' },
+    veggieyaki: { short: 'V', name: 'Veggieyaki',       diet: 'Vegetarian Friendly', umami: 80, rich: 76, heat: 10, fresh: 94, coreLabel: 'Mushroom, Corn & Ginger', badgeBg: '#588B4E' },
+    loaded:     { short: 'L', name: 'Loaded All-In',    diet: 'All-In House Special', umami: 92, rich: 93, heat: 16, fresh: 90, coreLabel: 'Octopus, Crab, Cheese & Corn', badgeBg: '#8652B8' }
   };
 
   const SAUCES = {
@@ -90,7 +90,7 @@
     const opts = Object.assign({
       defaultScene: 'night',
       surfaceTheme: 'light', // 'light' | 'dark' | 'bento'
-      quoteBtnLabel: '📋 Use in Event Quote',
+      quoteBtnLabel: 'Use in Event Quote',
       onSendToQuote: null
     }, options || {});
 
@@ -118,13 +118,13 @@
     root.innerHTML = `
       <div class="hatelier-toolbar">
         <div class="hatelier-brand">
-          <span class="hatelier-badge">🐙 Interactive Takoyaki Atelier</span>
+          <span class="hatelier-badge">Interactive Takoyaki Atelier</span>
         </div>
         <div class="hatelier-tools">
-          <button class="hatelier-btn" data-role="scene" type="button" aria-pressed="${opts.defaultScene === 'day'}">${opts.defaultScene === 'day' ? '☀️ Scene: YEG Market' : '🏮 Scene: Osaka Night'}</button>
-          <button class="hatelier-btn" data-role="audio" type="button" aria-pressed="false">🔇 Foley FX: Off</button>
-          <button class="hatelier-btn" data-role="cook" type="button">🔥 Cook Fresh Batch</button>
-          <button class="hatelier-btn hatelier-btn--accent" data-role="download-top" type="button">⬇ Save Order Card</button>
+          <button class="hatelier-btn" data-role="scene" type="button" aria-pressed="${opts.defaultScene === 'day'}">${opts.defaultScene === 'day' ? 'Scene: YEG Market' : 'Scene: Osaka Night'}</button>
+          <button class="hatelier-btn" data-role="audio" type="button" aria-pressed="false">Foley FX: Off</button>
+          <button class="hatelier-btn" data-role="cook" type="button">Cook Fresh Batch</button>
+          <button class="hatelier-btn hatelier-btn--accent" data-role="download-top" type="button">Save Order Card</button>
         </div>
       </div>
 
@@ -132,10 +132,10 @@
         <div class="hatelier-stage">
           <div class="hatelier-modebar">
             <div class="hatelier-seg" role="group" aria-label="Interaction mode">
-              <button class="hatelier-mbtn" type="button" data-mode="inspect" aria-pressed="true">🥢 Pick &amp; Bite</button>
-              <button class="hatelier-mbtn" type="button" data-mode="drizzle" aria-pressed="false">🧴 Squeeze Bottle</button>
-              <button class="hatelier-mbtn" type="button" data-mode="fill" aria-pressed="false">🎨 Mix Fillings</button>
-              <button class="hatelier-mbtn" type="button" data-mode="auto" aria-pressed="false">✨ Auto-Chef</button>
+              <button class="hatelier-mbtn" type="button" data-mode="inspect" aria-pressed="true">Pick &amp; Bite</button>
+              <button class="hatelier-mbtn" type="button" data-mode="drizzle" aria-pressed="false">Squeeze Bottle</button>
+              <button class="hatelier-mbtn" type="button" data-mode="fill" aria-pressed="false">Mix Fillings</button>
+              <button class="hatelier-mbtn" type="button" data-mode="auto" aria-pressed="false">Auto-Chef</button>
             </div>
             <span class="hatelier-hint" data-role="hint"><strong>Pick &amp; Bite:</strong> Click any ball to lift with chopsticks &amp; stretch molten cheese!</span>
           </div>
@@ -152,17 +152,17 @@
                 <button class="hatelier-mini" data-role="clear-strokes" type="button" style="display:none;">✕ Clear Hand Sauce</button>
                 <button class="hatelier-mini hatelier-mini--gold" data-role="replay-auto" type="button">▶ Replay Chef Drizzle</button>
               </div>
-              <button class="hatelier-mini" data-role="clear-toppings" type="button">🧹 Clear Toppings</button>
+              <button class="hatelier-mini" data-role="clear-toppings" type="button">Clear Toppings</button>
             </div>
           </div>
 
           <div class="hatelier-presets" aria-label="Chef sauce combos">
             <span class="hatelier-presets-lbl">Chef Combos:</span>
-            <button class="hatelier-pill" type="button" data-preset="classic">🐙 Classic Kewpie</button>
-            <button class="hatelier-pill" type="button" data-preset="mild">🦀 Mild Mayo</button>
-            <button class="hatelier-pill" type="button" data-preset="spicy">🌶 Spicy Mayo</button>
-            <button class="hatelier-pill" type="button" data-preset="garlic">🧀 Garlic Mayo</button>
-            <button class="hatelier-pill" type="button" data-preset="sesame">🍄 Sesame Mayo</button>
+            <button class="hatelier-pill" type="button" data-preset="classic">Classic Kewpie</button>
+            <button class="hatelier-pill" type="button" data-preset="mild">Mild Mayo</button>
+            <button class="hatelier-pill" type="button" data-preset="spicy">Spicy Mayo</button>
+            <button class="hatelier-pill" type="button" data-preset="garlic">Garlic Mayo</button>
+            <button class="hatelier-pill" type="button" data-preset="sesame">Sesame Mayo</button>
           </div>
 
           <div class="hatelier-telemetry">
@@ -228,11 +228,11 @@
           <div>
             <div class="hatelier-sechead"><span class="hatelier-sectitle">2. Filling Inside</span><span class="hatelier-secnote" data-role="filling-note">Applies to Whole Box</span></div>
             <div class="hatelier-chips">
-              <button class="hatelier-chip" type="button" data-filling="original" aria-pressed="true">🐙 Original Octopus</button>
-              <button class="hatelier-chip" type="button" data-filling="chizuyaki" aria-pressed="false">🧀 Chizuyaki</button>
-              <button class="hatelier-chip" type="button" data-filling="kaniyaki" aria-pressed="false">🦀 Kaniyaki</button>
-              <button class="hatelier-chip" type="button" data-filling="veggieyaki" aria-pressed="false">🍄 Veggieyaki</button>
-              <button class="hatelier-chip" type="button" data-filling="loaded" aria-pressed="false">✨ Loaded All-In</button>
+              <button class="hatelier-chip" type="button" data-filling="original" aria-pressed="true">Original Octopus</button>
+              <button class="hatelier-chip" type="button" data-filling="chizuyaki" aria-pressed="false">Chizuyaki</button>
+              <button class="hatelier-chip" type="button" data-filling="kaniyaki" aria-pressed="false">Kaniyaki</button>
+              <button class="hatelier-chip" type="button" data-filling="veggieyaki" aria-pressed="false">Veggieyaki</button>
+              <button class="hatelier-chip" type="button" data-filling="loaded" aria-pressed="false">Loaded All-In</button>
             </div>
           </div>
 
@@ -248,11 +248,11 @@
           </div>
 
           <div>
-            <div class="hatelier-sechead"><span class="hatelier-sectitle">4. Physics Toppings</span><span class="hatelier-secnote">Tap to Layer!</span></div>
+            <div class="hatelier-sechead"><span class="hatelier-sectitle">4. Physics Toppings</span><span class="hatelier-secnote">Tap to Layer</span></div>
             <div class="hatelier-drops hatelier-drops--3">
-              <button class="hatelier-drop" type="button" data-drop="bonito" aria-pressed="true"><span>✨ Bonito Flakes</span><span class="hatelier-dcount" data-cnt="bonito">1/3</span></button>
-              <button class="hatelier-drop" type="button" data-drop="seaweed" aria-pressed="true"><span>🌿 Aonori Seaweed</span><span class="hatelier-dcount" data-cnt="seaweed">1/3</span></button>
-              <button class="hatelier-drop hatelier-drop--full" type="button" data-drop="cheese" aria-pressed="false"><span>🧀 + Cheese Sauce on top</span><span class="hatelier-dcount" data-cnt="cheese">0/1</span></button>
+              <button class="hatelier-drop" type="button" data-drop="bonito" aria-pressed="true"><span>Bonito Flakes</span><span class="hatelier-dcount" data-cnt="bonito">1/3</span></button>
+              <button class="hatelier-drop" type="button" data-drop="seaweed" aria-pressed="true"><span>Aonori Seaweed</span><span class="hatelier-dcount" data-cnt="seaweed">1/3</span></button>
+              <button class="hatelier-drop hatelier-drop--full" type="button" data-drop="cheese" aria-pressed="false"><span>+ Cheese Sauce on top</span><span class="hatelier-dcount" data-cnt="cheese">0/1</span></button>
             </div>
           </div>
 
@@ -275,9 +275,9 @@
             </div>
             <div class="hatelier-rline" data-role="ticket-line"></div>
             <div class="hatelier-rcta">
-              <button class="hatelier-export" data-role="download" type="button">⬇ Save Order Card</button>
-              <button class="hatelier-subbtn" data-role="surprise" type="button">🎲 Surprise</button>
-              ${opts.onSendToQuote ? `<button class="hatelier-subbtn" data-role="send-quote" type="button">${opts.quoteBtnLabel}</button>` : `<button class="hatelier-subbtn" data-role="share" type="button">🔗 Copy Ticket</button>`}
+              <button class="hatelier-export" data-role="download" type="button">Save Order Card</button>
+              <button class="hatelier-subbtn" data-role="surprise" type="button">Surprise</button>
+              ${opts.onSendToQuote ? `<button class="hatelier-subbtn" data-role="send-quote" type="button">${opts.quoteBtnLabel}</button>` : `<button class="hatelier-subbtn" data-role="share" type="button">Copy Ticket</button>`}
             </div>
           </div>
         </aside>
@@ -727,10 +727,11 @@
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
 
       if ((state.mode === 'fill' || state.mixedFillings) && !isCutaway && state.size !== 32) {
-        ctx.fillStyle = 'rgba(24, 14, 12, 0.82)';
+        ctx.fillStyle = 'rgba(24, 14, 12, 0.86)';
         ctx.beginPath(); ctx.arc(x + r * 0.56, y + r * 0.56, 11, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = ballFill.badgeBg; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.strokeStyle = ballFill.badgeBg; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.fillStyle = '#FCF4EC';
+        ctx.font = '800 10px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(ballFill.short, x + r * 0.56, y + r * 0.57); ctx.textBaseline = 'alphabetic';
       }
 
@@ -1173,7 +1174,7 @@
 
       const allVeg = balls.every((b) => b.filling === 'veggieyaki') && state.counts.bonito === 0;
       const noSeafood = balls.every((b) => b.filling === 'chizuyaki' || b.filling === 'veggieyaki') && state.counts.bonito === 0;
-      $('[data-role="ticket-diet"]').textContent = allVeg ? '🌱 100% Vegetarian' : noSeafood ? '🧀 Seafood-Free' : state.mixedFillings ? '✨ Custom Assorted' : FILLINGS[state.filling].diet;
+      $('[data-role="ticket-diet"]').textContent = allVeg ? '100% Vegetarian' : noSeafood ? 'Seafood-Free' : state.mixedFillings ? 'Custom Assorted' : FILLINGS[state.filling].diet;
 
       $('[data-role="ticket-line"]').textContent = getTicketSummary();
 
@@ -1333,7 +1334,7 @@
       const isDay = state.scene === 'day';
       root.classList.toggle('is-day', isDay);
       e.currentTarget.setAttribute('aria-pressed', String(isDay));
-      e.currentTarget.textContent = isDay ? '☀️ Scene: YEG Market' : '🏮 Scene: Osaka Night';
+      e.currentTarget.textContent = isDay ? 'Scene: YEG Market' : 'Scene: Osaka Night';
       foley('clack');
     });
     $('[data-role="cook"]').addEventListener('click', () => { triggerCookSequence(); showToast('Fresh batch sizzling off the griddle!'); });
@@ -1353,7 +1354,7 @@
     $('[data-role="audio"]').addEventListener('click', (e) => {
       audioEnabled = !audioEnabled;
       e.currentTarget.setAttribute('aria-pressed', String(audioEnabled));
-      e.currentTarget.textContent = audioEnabled ? '🔊 Foley FX: On' : '🔇 Foley FX: Off';
+      e.currentTarget.textContent = audioEnabled ? 'Foley FX: On' : 'Foley FX: Off';
       if (audioEnabled) { ensureAudio(); setSizzleLevel(0.012); foley('clack'); } else setSizzleLevel(0);
     });
     $('[data-role="surprise"]').addEventListener('click', () => {

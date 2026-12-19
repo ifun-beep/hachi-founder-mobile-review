@@ -32,19 +32,19 @@
           <div class="hc-field">
             <span class="hc-label">Service Style</span>
             <div class="hc-pills" role="group" aria-label="Service style">
-              <button class="hc-pill is-active" type="button" data-style="truck" aria-pressed="true">🚚 Onsite Food Truck</button>
-              <button class="hc-pill" type="button" data-style="packs" aria-pressed="false">📦 32-Pc Party Packs</button>
-              <button class="hc-pill" type="button" data-style="hybrid" aria-pressed="false">✨ Truck + Cloud Drinks</button>
+              <button class="hc-pill is-active" type="button" data-style="truck" aria-pressed="true">Onsite Food Truck</button>
+              <button class="hc-pill" type="button" data-style="packs" aria-pressed="false">32-Pc Party Packs</button>
+              <button class="hc-pill" type="button" data-style="hybrid" aria-pressed="false">Truck + Cloud Drinks</button>
             </div>
           </div>
 
           <div class="hc-field">
             <span class="hc-label">Optional Crowd-Pleaser Add-Ons</span>
             <div class="hc-checks">
-              <label class="hc-check"><input type="checkbox" data-addon="Cloud Drinks Bar (Ube Matcha, Matcha Strawberry &amp; Strawberry Ube)" checked><span>🧋 Cloud Drinks Bar</span></label>
-              <label class="hc-check"><input type="checkbox" data-addon="Crispy Hachi Rolls Platter"><span>🥢 Hachi Rolls Platter</span></label>
-              <label class="hc-check"><input type="checkbox" data-addon="Quesabirria Taco Station"><span>🌮 Quesabirria Station</span></label>
-              <label class="hc-check"><input type="checkbox" data-addon="Vegetarian & Seafood-Free Trays" checked><span>🌱 Veg &amp; Cheese Options</span></label>
+              <label class="hc-check"><input type="checkbox" data-addon="Cloud Drinks Bar (Ube Matcha, Matcha Strawberry &amp; Strawberry Ube)" checked><span>Cloud Drinks Bar</span></label>
+              <label class="hc-check"><input type="checkbox" data-addon="Crispy Hachi Rolls Platter"><span>Hachi Rolls Platter</span></label>
+              <label class="hc-check"><input type="checkbox" data-addon="Quesabirria Taco Station"><span>Quesabirria Station</span></label>
+              <label class="hc-check"><input type="checkbox" data-addon="Vegetarian & Seafood-Free Trays" checked><span>Veg &amp; Cheese Options</span></label>
             </div>
           </div>
 
@@ -165,9 +165,9 @@
       phoneLink.href = DATA.brand.phoneHref;
       phoneLink.textContent = DATA.brand.phone;
       statusEl.append(
-        '🎉 Thanks, ',
+        'Thanks, ',
         strong,
-        `! Your catering inquiry for ~${guests} guests is ready — Chef Lineth's Edmonton team replies within 24–48 hours (or call `,
+        ` — your catering inquiry for ~${guests} guests is ready. Chef Lineth's Edmonton team replies within 24–48 hours (or call `,
         phoneLink,
         ').'
       );

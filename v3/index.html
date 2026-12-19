@@ -107,7 +107,7 @@
     }
     h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; line-height: 1.08; letter-spacing: -0.025em; }
     a { color: inherit; }
-    img { max-width: 100%; display: block; }
+    img { max-width: 100%; height: auto; display: block; }
     :focus-visible { outline: 2.5px solid var(--ember); outline-offset: 2px; }
 
     .skip-link {
@@ -614,8 +614,8 @@
     .story-stat span { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); }
 
     .craft-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .craft-card { background: #FFF; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: 0 10px 26px rgba(27, 18, 14, 0.06); }
-    .craft-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+    .craft-card { background: #FFF; border-radius: 20px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: 0 10px 26px rgba(27, 18, 14, 0.06); display: flex; flex-direction: column; }
+    .craft-card img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center; }
     .craft-body { padding: 13px 15px 16px; }
     .craft-step { display: inline-block; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; color: var(--ember); text-transform: uppercase; letter-spacing: 0.06em; }
     .craft-body strong { display: block; font-family: var(--font-display); font-size: 0.96rem; margin: 3px 0; color: var(--ink-dark); }
@@ -681,9 +681,9 @@
       grid-template-columns: repeat(4, 1fr); gap: 6px;
     }
     .mobile-dock a {
-      text-align: center; text-decoration: none; font-size: 0.71rem; font-weight: 800;
-      color: #FCF6EF; padding: 6px 4px; border-radius: 12px;
-      background: rgba(252, 246, 239, 0.07); line-height: 1.25;
+      text-align: center; text-decoration: none; font-size: 0.76rem; font-weight: 800;
+      color: #FCF6EF; padding: 11px 6px; border-radius: 12px;
+      background: rgba(252, 246, 239, 0.07); line-height: 1.15;
     }
     .mobile-dock a.dock-hot { background: var(--ember); color: #FFF; }
 
@@ -779,7 +779,7 @@
       </a>
       <nav class="nav" aria-label="Primary navigation">
         <a href="#gallery">Studio Shoot</a>
-        <a class="nav-accent" href="#build">✨ Build Box</a>
+        <a class="nav-accent" href="#build">Build Box</a>
         <a href="#menu">Menu</a>
         <a href="#craft">Chef Lineth</a>
         <a href="#catering">Catering</a>
@@ -798,7 +798,7 @@
     <section class="hero-v3" id="top">
       <div class="container hero-grid">
         <div>
-          <span class="hero-kicker">🔥 Edmonton's favorite since 2021</span>
+          <span class="hero-kicker">Edmonton's favorite since 2021</span>
           <h1>Crispy <em>takoyaki</em>, indulgent <em>Birria</em> &amp; dreamy cloud drinks</h1>
           <p class="hero-lead">
             Hand-turned cast-iron takoyaki with red pickled ginger inside, sizzling Halal beef Quesabirria tacos dipped in hot consommé, and velvety Ube Matcha, Matcha Strawberry &amp; Strawberry Ube cloud drinks—crafted fresh to order by Chef Lineth.
@@ -808,17 +808,17 @@
           <div class="doors-grid" aria-label="Quick actions">
             <button class="door-card door-card--hot" type="button" id="door-contact-btn" aria-expanded="false" aria-controls="door-contact-panel">
               <span>Door 01</span>
-              <strong>📞 Contact &amp; Order Direct</strong>
+              <strong>Contact &amp; Order Direct</strong>
               <small>All 6 channels · Order via IG / FB</small>
             </button>
             <a class="door-card" href="#catering">
               <span>Door 02</span>
-              <strong>🎉 Book Catering &amp; Events</strong>
+              <strong>Book Catering &amp; Events</strong>
               <small>Chef Lineth truck &amp; party packs</small>
             </a>
             <button class="door-card" type="button" id="door-menu-btn" aria-expanded="false" aria-controls="door-menu-panel">
               <span>Door 03</span>
-              <strong>✨ Menu Highlights</strong>
+              <strong>Menu Highlights</strong>
               <small>Cloud Drinks, Rolls, Birria &amp; more</small>
             </button>
           </div>
@@ -830,17 +830,17 @@
               <button class="door-drawer__close" type="button" data-close-drawer>Close ✕</button>
             </div>
             <div class="door-quick-row">
-              <button class="btn-v3 btn-v3--ember btn-v3--sm" type="button" data-order-direct="Small Order">📝 Build &amp; Copy DM Order</button>
-              <a class="btn-v3 btn-v3--gold btn-v3--sm" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">📸 Order via IG DM</a>
-              <a class="btn-v3 btn-v3--ghost-dark btn-v3--sm" href="https://www.facebook.com/talk.about.takoyaki/" target="_blank" rel="noopener">💙 Order via Facebook</a>
+              <button class="btn-v3 btn-v3--ember btn-v3--sm" type="button" data-order-direct="Small Order">Build &amp; Copy DM Order</button>
+              <a class="btn-v3 btn-v3--gold btn-v3--sm" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">Order via IG DM</a>
+              <a class="btn-v3 btn-v3--ghost-dark btn-v3--sm" href="https://www.facebook.com/talk.about.takoyaki/" target="_blank" rel="noopener">Order via Facebook</a>
             </div>
             <div class="door-channels-grid">
-              <a class="door-channel-chip" href="tel:+15879901391">📞 <span><small>Phone</small><b>587-990-1391</b></span></a>
-              <a class="door-channel-chip" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">📸 <span><small>Instagram</small><b>@hachitakoyaki_yeg</b></span></a>
-              <a class="door-channel-chip" href="https://www.facebook.com/talk.about.takoyaki/" target="_blank" rel="noopener">💙 <span><small>Facebook</small><b>Hachi Takoyaki Page</b></span></a>
-              <a class="door-channel-chip" href="mailto:talkabouttakoyaki.ltd@gmail.com">✉️ <span><small>Email</small><b>talkabouttakoyaki.ltd@gmail.com</b></span></a>
-              <a class="door-channel-chip" href="https://www.tiktok.com/@HachiTakoyaki" target="_blank" rel="noopener">🎵 <span><small>TikTok</small><b>@HachiTakoyaki</b></span></a>
-              <a class="door-channel-chip" href="https://hachitakoyaki.ca" target="_blank" rel="noopener">🌐 <span><small>Website</small><b>hachitakoyaki.ca</b></span></a>
+              <a class="door-channel-chip" href="tel:+15879901391"><span><small>Phone</small><b>587-990-1391</b></span></a>
+              <a class="door-channel-chip" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener"><span><small>Instagram</small><b>@hachitakoyaki_yeg</b></span></a>
+              <a class="door-channel-chip" href="https://www.facebook.com/talk.about.takoyaki/" target="_blank" rel="noopener"><span><small>Facebook</small><b>Hachi Takoyaki Page</b></span></a>
+              <a class="door-channel-chip" href="mailto:talkabouttakoyaki.ltd@gmail.com"><span><small>Email</small><b>talkabouttakoyaki.ltd@gmail.com</b></span></a>
+              <a class="door-channel-chip" href="https://www.tiktok.com/@HachiTakoyaki" target="_blank" rel="noopener"><span><small>TikTok</small><b>@HachiTakoyaki</b></span></a>
+              <a class="door-channel-chip" href="https://hachitakoyaki.ca" target="_blank" rel="noopener"><span><small>Website</small><b>hachitakoyaki.ca</b></span></a>
             </div>
           </div>
 
@@ -851,19 +851,19 @@
               <button class="door-drawer__close" type="button" data-close-drawer>Close ✕</button>
             </div>
             <div class="door-highlights-grid">
-              <button class="door-hl-btn" type="button" data-jump-menu="core"><strong>🧋 Cloud Drinks</strong><small>Ube Matcha · Matcha Strawberry · Strawberry Ube</small></button>
-              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>🥢 Hachi Rolls</strong><small>Crispy golden rolls &amp; garlic mayo</small></button>
-              <button class="door-hl-btn" type="button" data-jump-menu="core"><strong>🌮 Quesabirria</strong><small>Halal beef tacos w/ hot consommé</small></button>
-              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>🍚 Hachi Glaze</strong><small>Hearty glazed savory rice bowl</small></button>
-              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>🍜 Hachi Soba</strong><small>Osaka stir-fried yakisoba bowl</small></button>
-              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>🧊 Hachi Refreshers</strong><small>Iced Honeydew &amp; Peach over ice</small></button>
+              <button class="door-hl-btn" type="button" data-jump-menu="core"><strong>Cloud Drinks</strong><small>Ube Matcha · Matcha Strawberry · Strawberry Ube</small></button>
+              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>Hachi Rolls</strong><small>Crispy golden rolls &amp; garlic mayo</small></button>
+              <button class="door-hl-btn" type="button" data-jump-menu="core"><strong>Quesabirria</strong><small>Halal beef tacos w/ hot consommé</small></button>
+              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>Hachi Glaze</strong><small>Hearty glazed savory rice bowl</small></button>
+              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>Hachi Soba</strong><small>Osaka stir-fried yakisoba bowl</small></button>
+              <button class="door-hl-btn" type="button" data-jump-menu="vault"><strong>Hachi Refreshers</strong><small>Iced Honeydew &amp; Peach over ice</small></button>
             </div>
           </div>
 
           <div class="hero-meta-strip">
             <span class="meta-pill"><strong>5.0 ★</strong> Rated in Edmonton</span>
             <span class="meta-pill"><strong>Halal Beef</strong> Quesabirria</span>
-            <a class="meta-pill meta-pill--cta" href="#build">✨ Build Your Custom Box ↓</a>
+            <a class="meta-pill meta-pill--cta" href="#build">Build Your Custom Box ↓</a>
           </div>
         </div>
 
@@ -872,15 +872,15 @@
           <div class="bento-frame bento-frame--hero">
             <span class="bento-tag bento-tag--top">たこ焼き · CHEF LINETH · YEG</span>
             <img src="../assets/images/photos-v3/takoyaki-3.jpg" alt="Chopsticks lifting a piping hot golden Hachi Takoyaki glazed with Kewpie mayo, spicy mayo, and dancing bonito flakes" width="1080" height="1080" fetchpriority="high" decoding="async">
-            <span class="bento-tag">🐙 Hand-Turned Takoyaki</span>
+            <span class="bento-tag">Hand-Turned Takoyaki</span>
           </div>
           <div class="bento-frame">
             <img src="../assets/images/photos-v3/birria-2.jpg" alt="Dipping a crispy Halal beef Quesabirria taco into steaming rich consommé" width="1080" height="1080" decoding="async">
-            <span class="bento-tag">🌮 Halal Beef Birria</span>
+            <span class="bento-tag">Halal Beef Birria</span>
           </div>
           <div class="bento-frame">
             <img src="../assets/images/photos-v3/matcha-strawberry-2.jpg" alt="Pouring velvety green matcha cloud foam over chilled strawberry milk" width="1080" height="1080" decoding="async">
-            <span class="bento-tag">🧋 Cloud Drinks</span>
+            <span class="bento-tag">Cloud Drinks</span>
           </div>
         </div>
       </div>
@@ -996,7 +996,7 @@
             <h2 class="sec-title">Design Your Takoyaki Box Before You Order</h2>
             <p class="sec-lead">Pick <strong>4</strong>, <strong>6</strong>, <strong>8</strong>, or <strong>32 pcs</strong>, choose how many boxes &amp; extra dip cups, layer Bonito, Aonori, or <strong>+ Cheese Sauce on top</strong>, add a Half &amp; Half note, and opt into a Cloud Drink only if you want one.</p>
           </div>
-          <button class="btn-v3 btn-v3--ember btn-v3--sm" type="button" data-order-direct="Small Order">📸 Send Box via DM Order</button>
+          <button class="btn-v3 btn-v3--ember btn-v3--sm" type="button" data-order-direct="Small Order">Send Box via DM Order</button>
         </div>
         <div id="atelier-mount"></div>
       </div>
@@ -1046,19 +1046,19 @@
 
         <div class="craft-grid" data-reveal>
           <article class="craft-card">
-            <img src="../assets/images/photos-vibrant/craft-1-batter.jpg" alt="Pouring fresh savory dashi batter into a hot cast-iron takoyaki pan" width="720" height="540" loading="lazy" decoding="async">
+            <img src="../assets/images/photos-v3/craft-1-batter.jpg" alt="Pouring fresh savory dashi batter into a hot cast-iron takoyaki pan" width="1200" height="900" loading="lazy" decoding="async">
             <div class="craft-body"><span class="craft-step">Step 01</span><strong>Savory House Batter</strong><p>Poured fresh onto oiled cast-iron pans for a crisp, delicate golden crust.</p></div>
           </article>
           <article class="craft-card">
-            <img src="../assets/images/photos-vibrant/craft-2-toppings.jpg" alt="Sprinkling vibrant red pickled ginger over sizzling takoyaki batter" width="720" height="540" loading="lazy" decoding="async">
+            <img src="../assets/images/photos-v3/craft-2-ginger.jpg" alt="Sprinkling vibrant red pickled ginger over sizzling takoyaki batter on cast iron" width="1080" height="1080" loading="lazy" decoding="async">
             <div class="craft-body"><span class="craft-step">Step 02</span><strong>Fillings &amp; Pickled Ginger</strong><p>Loaded with octopus, crab, cheese, or veggies plus red pickled ginger inside.</p></div>
           </article>
           <article class="craft-card">
-            <img src="../assets/images/photos-vibrant/craft-3-flip.jpg" alt="Lifting a crisp golden takoyaki ball off the sizzling cast-iron griddle" width="720" height="540" loading="lazy" decoding="async">
+            <img src="../assets/images/photos-v3/craft-3-flip.jpg" alt="Lifting a crisp golden takoyaki ball off the sizzling cast-iron griddle with wooden chopsticks" width="1080" height="1080" loading="lazy" decoding="async">
             <div class="craft-body"><span class="craft-step">Step 03</span><strong>Hand-Turned Crisp</strong><p>Flipped carefully on cast iron until caramelized, round, and piping hot.</p></div>
           </article>
           <article class="craft-card">
-            <img src="../assets/images/photos-vibrant/craft-4-cutaway.jpg" alt="Halved takoyaki showing crisp golden exterior and soft creamy interior" width="720" height="540" loading="lazy" decoding="async">
+            <img src="../assets/images/photos-v3/craft-4-drizzle.jpg" alt="Drizzling creamy Kewpie mayo from a triple-nozzle bottle over steaming golden takoyaki on slate" width="1080" height="1080" loading="lazy" decoding="async">
             <div class="craft-body"><span class="craft-step">Step 04</span><strong>Crowned to Order</strong><p>Finished with glaze, your choice of 5 house mayos, bonito, aonori, or cheese.</p></div>
           </article>
         </div>
@@ -1109,7 +1109,7 @@
 
           <article class="seo-card">
             <div class="seo-card__img">
-              <img src="../assets/images/photos-vibrant/takoyaki-all-fillings.jpg" alt="32-piece mixed takoyaki party pan prepared for Edmonton office catering" width="1000" height="750" loading="lazy" decoding="async">
+              <img src="../assets/images/photos-v3/craft-all-fillings.jpg" alt="Cast-iron takoyaki pan loaded with octopus, crab stick, cheese cubes, mushroom, corn, and red pickled ginger" width="1080" height="1080" loading="lazy" decoding="async">
               <span class="seo-card__tag">Downtown YEG · Catering Proof</span>
             </div>
             <div class="seo-card__body">
@@ -1166,10 +1166,10 @@
 
   <!-- Mobile Sticky Bottom Action Bar -->
   <nav class="mobile-dock" aria-label="Quick mobile actions">
-    <a href="#top" id="dock-contact-link">📞<br>Contact</a>
-    <a href="#build">✨<br>Build Box</a>
-    <a class="dock-hot" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener" data-order-direct="Small Order">📸<br>Order Now</a>
-    <a href="#catering">🎉<br>Catering</a>
+    <a href="#top" id="dock-contact-link">Contact</a>
+    <a href="#build">Build Box</a>
+    <a class="dock-hot" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener" data-order-direct="Small Order">Order Now</a>
+    <a href="#catering">Catering</a>
   </nav>
 
   <!-- Social-Media-First "Order Now" Modal -->
@@ -1197,16 +1197,16 @@
           <span>Order Details (Auto-filled from Builder · Editable)</span>
           <textarea id="order-details" rows="5"></textarea>
         </label>
-        <button class="btn-v3 btn-v3--ember" type="button" id="btn-copy-order-dm" style="width:100%;">📋 Copy Order for DM / Text</button>
+        <button class="btn-v3 btn-v3--ember" type="button" id="btn-copy-order-dm" style="width:100%;">Copy Order for DM / Text</button>
         <div class="order-copy-status" id="order-copy-status" aria-live="polite"></div>
       </div>
 
       <div class="order-modal-actions">
-        <a class="btn-v3 btn-v3--gold" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">📸 Paste in Instagram DM (@hachitakoyaki_yeg)</a>
-        <a class="btn-v3 btn-v3--ghost-light" href="https://www.facebook.com/talk.about.takoyaki/" target="_blank" rel="noopener">💙 Paste in Facebook Messenger</a>
+        <a class="btn-v3 btn-v3--gold" href="https://www.instagram.com/hachitakoyaki_yeg/" target="_blank" rel="noopener">Paste in Instagram DM (@hachitakoyaki_yeg)</a>
+        <a class="btn-v3 btn-v3--ghost-light" href="https://www.facebook.com/talk.about.takoyaki/" target="_blank" rel="noopener">Paste in Facebook Messenger</a>
         <div class="order-modal-actions-row">
-          <a class="btn-v3 btn-v3--ghost-light" href="sms:+15879901391">💬 SMS Text 587-990-1391</a>
-          <a class="btn-v3 btn-v3--ghost-light" href="tel:+15879901391">📞 Call 587-990-1391</a>
+          <a class="btn-v3 btn-v3--ghost-light" href="sms:+15879901391">SMS Text 587-990-1391</a>
+          <a class="btn-v3 btn-v3--ghost-light" href="tel:+15879901391">Call 587-990-1391</a>
         </div>
       </div>
 
@@ -1227,7 +1227,7 @@
       const atelier = window.mountHachiAtelier(document.getElementById('atelier-mount'), {
         defaultScene: 'night',
         surfaceTheme: 'dark',
-        quoteBtnLabel: '📋 Add Box to Event Quote',
+        quoteBtnLabel: 'Add Box to Event Quote',
         onSendToQuote: (summary) => {
           if (catering) catering.setCustomBoxNote(summary);
           document.getElementById('catering').scrollIntoView({ behavior: 'smooth' });
@@ -1272,7 +1272,7 @@
         orderDetailsEl.value = cleanItem
           ? `• Featured Item: ${cleanItem}\n${boxDetails}`
           : (boxDetails || '• Custom Hachi Takoyaki Order');
-        copyDmBtn.textContent = '📋 Copy Order for DM / Text';
+        copyDmBtn.textContent = 'Copy Order for DM / Text';
         copyStatusEl.textContent = '';
         orderModal.classList.add('is-open');
         orderModal.setAttribute('aria-hidden', 'false');
@@ -1303,7 +1303,7 @@
         copyTextSafe(msg);
         copyDmBtn.textContent = '✓ Copied Order! Ready to Paste';
         copyStatusEl.textContent = 'Copied! Now tap Instagram DM, Facebook Messenger, or SMS Text below to paste.';
-        setTimeout(() => { copyDmBtn.textContent = '📋 Copy Order for DM / Text'; }, 2800);
+        setTimeout(() => { copyDmBtn.textContent = 'Copy Order for DM / Text'; }, 2800);
       });
       document.getElementById('btn-close-order').addEventListener('click', closeOrderModal);
       document.getElementById('order-to-catering').addEventListener('click', closeOrderModal);

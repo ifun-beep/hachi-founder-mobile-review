@@ -39,7 +39,7 @@ window.HACHI_DATA = {
     hero: '/assets/images/photos-vibrant/hero-takoyaki.jpg',
     boat: '/assets/images/photos-vibrant/takoyaki-boat.jpg',
     griddleSteam: '/assets/images/photos-vibrant/takoyaki-griddle-steam.jpg',
-    allFillings: '/assets/images/photos-vibrant/takoyaki-all-fillings.jpg',
+    allFillings: '/assets/images/photos-v3/craft-all-fillings.jpg',
     cloudDrinks: '/assets/images/photos-vibrant/cloud-drinks.jpg',
     rollsBanner: '/assets/images/photos-vibrant/hachi-rolls.jpg',
     foodTruck: '/assets/images/photos-vibrant/takoyaki-boat.jpg'
@@ -50,29 +50,29 @@ window.HACHI_DATA = {
       step: '01',
       title: 'Savory House Batter',
       desc: 'Poured fresh onto oiled cast-iron pans for a crisp, delicate golden crust.',
-      img: '/assets/images/photos-vibrant/craft-1-batter.jpg',
+      img: '/assets/images/photos-v3/craft-1-batter.jpg',
       alt: 'Pouring fresh savory dashi batter into a hot cast-iron takoyaki pan'
     },
     {
       step: '02',
       title: 'Generous Fillings & Pickled Ginger',
       desc: 'Loaded with octopus, crab, cheese, or veggies plus vibrant red pickled ginger inside every bite.',
-      img: '/assets/images/photos-vibrant/craft-2-toppings.jpg',
-      alt: 'Sprinkling vibrant red pickled ginger over sizzling takoyaki batter'
+      img: '/assets/images/photos-v3/craft-2-ginger.jpg',
+      alt: 'Sprinkling vibrant red pickled ginger over sizzling takoyaki batter on cast iron'
     },
     {
       step: '03',
       title: 'Hand-Turned on Cast Iron',
       desc: 'Flipped carefully until perfectly round, piping hot, and caramelized all around.',
-      img: '/assets/images/photos-vibrant/craft-3-flip.jpg',
-      alt: 'Lifting a crisp golden takoyaki ball off the sizzling cast-iron griddle with bamboo chopsticks'
+      img: '/assets/images/photos-v3/craft-3-flip.jpg',
+      alt: 'Lifting a crisp golden takoyaki ball off the sizzling cast-iron griddle with wooden chopsticks'
     },
     {
       step: '04',
-      title: 'Crispy Outside, Gooey Inside',
-      desc: 'Creamy Osaka-style interior crowned with glaze, Japanese mayo & dancing bonito.',
-      img: '/assets/images/photos-vibrant/craft-4-cutaway.jpg',
-      alt: 'Halved takoyaki showing crisp golden exterior and soft creamy interior with generous filling'
+      title: 'Crowned to Order',
+      desc: 'Finished with dark takoyaki glaze, your choice of 5 house mayos, smoky bonito & aonori.',
+      img: '/assets/images/photos-v3/craft-4-drizzle.jpg',
+      alt: 'Drizzling creamy Kewpie mayo from a triple-nozzle bottle over steaming golden takoyaki on slate'
     }
   ],
 
