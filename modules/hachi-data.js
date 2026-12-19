@@ -22,8 +22,8 @@ window.HACHI_DATA = {
     streetfood: 'https://streetfoodapp.com/edmonton/hachi-takoyaki',
     instagram: 'https://www.instagram.com/hachitakoyaki_yeg/',
     instagramHandle: '@hachitakoyaki_yeg',
-    tiktok: 'https://www.tiktok.com/@HachiTakoyaki',
-    tiktokHandle: '@HachiTakoyaki',
+    tiktok: 'https://www.tiktok.com/@hachitakoyaki_yeg',
+    tiktokHandle: '@hachitakoyaki_yeg',
     facebook: 'https://www.facebook.com/talk.about.takoyaki/',
     rating: '5.0 ★',
     press: [
